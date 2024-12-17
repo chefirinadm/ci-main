@@ -96,7 +96,6 @@ const foodIcons = [
 export default function Hero() {
   const controls = useAnimation()
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   
   const locations = [
     { name: 'Arjan', delay: 0 },
@@ -116,25 +115,48 @@ export default function Hero() {
     return () => clearInterval(timer)
   }, [controls])
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: (e.clientX - window.innerWidth / 2) / 50,
-        y: (e.clientY - window.innerHeight / 2) / 50,
-      })
-    }
-
-    window.addEventListener('mousemove', handleMouseMove)
-    return () => window.removeEventListener('mousemove', handleMouseMove)
-  }, [])
-
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Gradient */}
       <div className="absolute inset-0">
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_0%_0%,_#4338ca_0%,_transparent_50%)]" />
-          <div className="absolute bottom-0 right-0 w-full h-full bg-[radial-gradient(circle_at_100%_100%,_#3b82f6_0%,_transparent_50%)]" />
+        <div 
+          className="absolute inset-0 opacity-30"
+        >
+          <motion.div 
+            className="absolute top-0 left-0 w-full h-full"
+            animate={{
+              background: [
+                'radial-gradient(circle at 0% 0%, rgb(59, 130, 246) 0%, transparent 50%)',  // blue-500
+                'radial-gradient(circle at 0% 0%, rgb(37, 99, 235) 0%, transparent 50%)',   // blue-600
+                'radial-gradient(circle at 0% 0%, rgb(29, 78, 216) 0%, transparent 50%)',   // blue-700
+                'radial-gradient(circle at 0% 0%, rgb(37, 99, 235) 0%, transparent 50%)',   // blue-600
+                'radial-gradient(circle at 0% 0%, rgb(59, 130, 246) 0%, transparent 50%)',  // blue-500
+              ]
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "linear"
+            }}
+          />
+          <motion.div 
+            className="absolute bottom-0 right-0 w-full h-full"
+            animate={{
+              background: [
+                'radial-gradient(circle at 100% 100%, rgb(96, 165, 250) 0%, transparent 50%)',  // blue-400
+                'radial-gradient(circle at 100% 100%, rgb(59, 130, 246) 0%, transparent 50%)',  // blue-500
+                'radial-gradient(circle at 100% 100%, rgb(37, 99, 235) 0%, transparent 50%)',   // blue-600
+                'radial-gradient(circle at 100% 100%, rgb(59, 130, 246) 0%, transparent 50%)',  // blue-500
+                'radial-gradient(circle at 100% 100%, rgb(96, 165, 250) 0%, transparent 50%)',  // blue-400
+              ]
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "linear",
+              delay: 4 // Offset to create alternating effect
+            }}
+          />
         </div>
       </div>
 
@@ -222,7 +244,7 @@ export default function Hero() {
             </motion.div>
 
             {/* Enhanced Title Animation */}
-            <div className="mb-4 relative h-[280px] md:h-[340px]">
+            <div className="mb-4 relative h-[240px] md:h-[300px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentIndex}
@@ -259,78 +281,24 @@ export default function Hero() {
                   </motion.h1>
 
                   <motion.p 
-                    className="text-xl text-gray-600 mb-8 leading-relaxed max-w-xl"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.4 }}
+                    className="text-xl text-gray-600 mb-4 leading-relaxed max-w-xl"
                   >
-                    {titles[currentIndex].description}
+                    {titles[currentIndex].description.split(' ').map((word, i) => (
+                      <motion.span
+                        key={i}
+                        className="inline-block mr-1"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ 
+                          delay: 0.4 + (i * 0.03),
+                          duration: 0.5,
+                          ease: "easeOut"
+                        }}
+                      >
+                        {word}
+                      </motion.span>
+                    ))}
                   </motion.p>
-
-                  <div className="flex items-center gap-6">
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.6, duration: 0.8 }}
-                    >
-                      <Link href="#menu">
-                        <motion.button
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          className="group relative inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-full transition-all"
-                        >
-                          <span className="relative">View menu</span>
-                          <motion.svg 
-                            width="20" 
-                            height="20" 
-                            viewBox="0 0 20 20" 
-                            fill="none"
-                            className="relative"
-                            animate={{ x: [0, 5, 0] }}
-                            transition={{ duration: 1.5, repeat: Infinity }}
-                          >
-                            <path 
-                              d="M4.16666 10H15.8333" 
-                              stroke="currentColor" 
-                              strokeWidth="1.5" 
-                              strokeLinecap="round" 
-                              strokeLinejoin="round"
-                            />
-                            <path 
-                              d="M10.8333 5L15.8333 10L10.8333 15" 
-                              stroke="currentColor" 
-                              strokeWidth="1.5" 
-                              strokeLinecap="round" 
-                              strokeLinejoin="round"
-                            />
-                          </motion.svg>
-                        </motion.button>
-                      </Link>
-                    </motion.div>
-
-                    <div className="flex gap-2">
-                      {titles.map((_, index) => (
-                        <motion.div
-                          key={index}
-                          className="h-1 rounded-full bg-primary/20 overflow-hidden"
-                          style={{ width: 24 }}
-                        >
-                          <motion.div
-                            className="h-full bg-primary"
-                            initial={{ scaleX: 0 }}
-                            animate={{ 
-                              scaleX: index === currentIndex ? 1 : 0,
-                              transition: index === currentIndex ? {
-                                duration: 5,
-                                ease: "linear"
-                              } : { duration: 0.3 }
-                            }}
-                            style={{ originX: 0 }}
-                          />
-                        </motion.div>
-                      ))}
-                    </div>
-                  </div>
                 </motion.div>
               </AnimatePresence>
 
@@ -343,17 +311,125 @@ export default function Hero() {
                 transition={{ duration: 3, repeat: Infinity }}
               />
             </div>
+
+            {/* Button and Navigation - Moved outside animation container */}
+            <div className="flex items-center gap-6 mt-2">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6, duration: 0.8 }}
+              >
+                <motion.a
+                  href="#menu"
+                  whileHover={{ 
+                    scale: 1.05,
+                    boxShadow: "0 20px 40px -15px rgba(30, 30, 75, 0.25)"
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  className="group relative inline-flex items-center gap-3 bg-primary text-white px-8 py-4 rounded-full 
+                            transition-all cursor-pointer select-none"
+                >
+                  {/* Button content */}
+                  <div className="relative z-10 flex items-center gap-3">
+                    <span className="font-semibold text-lg">View menu</span>
+                    
+                    {/* Arrow icon */}
+                    <motion.div
+                      animate={{ x: [0, 4, 0] }}
+                      transition={{
+                        duration: 1.5,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                    >
+                      <svg 
+                        width="24" 
+                        height="24" 
+                        viewBox="0 0 24 24" 
+                        fill="none" 
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="transform group-hover:translate-x-1 transition-transform duration-200"
+                      >
+                        <path 
+                          d="M5 12H19M19 12L12 5M19 12L12 19" 
+                          stroke="currentColor" 
+                          strokeWidth="2.5" 
+                          strokeLinecap="round" 
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </motion.div>
+                  </div>
+
+                  {/* Button effects */}
+                  <div className="absolute inset-0 overflow-hidden rounded-full z-0">
+                    <motion.div
+                      className="w-[200%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-45 absolute"
+                      animate={{ x: ['-100%', '100%'] }}
+                      transition={{
+                        duration: 2.5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        repeatDelay: 0.5
+                      }}
+                    />
+                  </div>
+                  <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 
+                                transition-opacity duration-300 bg-gradient-to-r from-white/0 
+                                via-white/10 to-white/0 z-0" />
+                </motion.a>
+              </motion.div>
+
+              {/* Navigation dots */}
+              <div className="flex gap-2">
+                {titles.map((_, index) => (
+                  <motion.div
+                    key={index}
+                    className="h-1 rounded-full bg-primary/20 overflow-hidden"
+                    style={{ width: 24 }}
+                  >
+                    <motion.div
+                      className="h-full bg-primary"
+                      initial={{ scaleX: 0 }}
+                      animate={{ 
+                        scaleX: index === currentIndex ? 1 : 0,
+                        transition: index === currentIndex ? {
+                          duration: 5,
+                          ease: "linear"
+                        } : { duration: 0.3 }
+                      }}
+                      style={{ originX: 0 }}
+                    />
+                  </motion.div>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Keep your existing right image section */}
           <div className="hidden md:block relative">
             <motion.div 
-              className="relative w-full aspect-square animate-float-slow"
-              animate={{
-                x: mousePosition.x,
-                y: mousePosition.y,
+              className="relative w-full aspect-square"
+              whileHover={{ 
+                scale: 1.02,
+                rotateX: 5,
+                rotateY: 5
               }}
-              transition={{ type: "spring", stiffness: 50, damping: 30 }}
+              animate={{
+                rotateX: [0, 2, 0],
+                rotateY: [0, 2, 0],
+              }}
+              style={{
+                perspective: 1000,
+              }}
+              transition={{ 
+                type: "spring", 
+                stiffness: 400, 
+                damping: 30,
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
             >
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-white/90 rounded-full blur-2xl scale-95 -z-10" />
               <Image
