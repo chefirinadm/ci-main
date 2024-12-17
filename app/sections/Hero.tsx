@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion, useAnimation, AnimatePresence } from 'framer-motion'
+import { GiCookingPot, GiBowlOfRice, GiCook, GiKnifeFork, GiCoffeeCup } from 'react-icons/gi'
+import { IoRestaurant } from 'react-icons/io5'
 
 const titles = [
   {
@@ -27,6 +29,68 @@ const decorativeElements = [
   { icon: '●', size: 'text-sm', position: 'top-20 -left-10', delay: 0.2 },
   { icon: '◆', size: 'text-lg', position: '-bottom-10 left-40', delay: 0.4 },
   { icon: '○', size: 'text-base', position: 'top-40 right-10', delay: 0.6 },
+]
+
+// Food particles configuration
+const foodParticles = [
+  { src: '/images/food/particles/borsh.png', alt: 'Borsh' },
+  { src: '/images/food/particles/cheburek.png', alt: 'Cheburek' },
+  { src: '/images/food/particles/crepe.png', alt: 'Crepe' },
+  // Add more food images
+]
+
+const particlePositions = [
+  { x: '10%', y: '20%', delay: 0, scale: 0.6 },
+  { x: '85%', y: '15%', delay: 0.5, scale: 0.4 },
+  { x: '70%', y: '70%', delay: 1, scale: 0.5 },
+  { x: '15%', y: '80%', delay: 1.5, scale: 0.3 },
+  // Add more positions
+]
+
+// Food Icons configuration with react-icons
+const foodIcons = [
+  { 
+    Icon: GiCookingPot,
+    position: { x: '15%', y: '20%' },
+    size: 32,
+    delay: 0,
+    rotate: 15
+  },
+  { 
+    Icon: GiBowlOfRice,
+    position: { x: '85%', y: '15%' },
+    size: 28,
+    delay: 0.5,
+    rotate: -15
+  },
+  { 
+    Icon: GiKnifeFork,
+    position: { x: '75%', y: '75%' },
+    size: 30,
+    delay: 1,
+    rotate: 20
+  },
+  { 
+    Icon: GiCoffeeCup,
+    position: { x: '10%', y: '70%' },
+    size: 26,
+    delay: 1.5,
+    rotate: -10
+  },
+  { 
+    Icon: GiCook,
+    position: { x: '90%', y: '45%' },
+    size: 34,
+    delay: 2,
+    rotate: 25
+  },
+  { 
+    Icon: IoRestaurant,
+    position: { x: '5%', y: '45%' },
+    size: 30,
+    delay: 2.5,
+    rotate: -20
+  }
 ]
 
 export default function Hero() {
@@ -66,32 +130,40 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
+      {/* Background Gradient */}
       <div className="absolute inset-0">
         <div className="absolute inset-0 opacity-30">
           <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_0%_0%,_#4338ca_0%,_transparent_50%)]" />
           <div className="absolute bottom-0 right-0 w-full h-full bg-[radial-gradient(circle_at_100%_100%,_#3b82f6_0%,_transparent_50%)]" />
         </div>
       </div>
-      <div className="absolute inset-0 overflow-hidden">
-        {decorativeElements.map((element, index) => (
-          <motion.span
-            key={index}
-            className={`absolute ${element.position} ${element.size} text-primary/20`}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ 
-              opacity: [0.5, 1, 0.5],
-              y: [0, -15, 0],
-            }}
-            transition={{
-              duration: 3,
-              delay: element.delay,
-              repeat: Infinity,
-            }}
-          >
-            {element.icon}
-          </motion.span>
-        ))}
-      </div>
+
+      {/* Floating Food Icons */}
+      {foodIcons.map(({ Icon, position, size, delay, rotate }, index) => (
+        <motion.div
+          key={index}
+          className="absolute text-primary/30"
+          style={{
+            left: position.x,
+            top: position.y,
+          }}
+          initial={{ opacity: 0, y: 20, rotate: rotate }}
+          animate={{ 
+            opacity: [0.3, 0.5, 0.3],
+            y: [0, -15, 0],
+            rotate: [rotate - 5, rotate + 5, rotate - 5]
+          }}
+          transition={{
+            duration: 4,
+            delay: delay,
+            repeat: Infinity,
+            ease: 'easeInOut'
+          }}
+        >
+          <Icon size={size} />
+        </motion.div>
+      ))}
+
       <div className="container-custom relative z-10">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="max-w-2xl">
