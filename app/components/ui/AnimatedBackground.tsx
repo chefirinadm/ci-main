@@ -5,17 +5,17 @@ export default function AnimatedBackground() {
   return (
     <>
       <div className="absolute inset-0">
-        <div className="absolute inset-0 opacity-30">
+        <div className="absolute inset-0 opacity-20">
           <div 
             className="absolute top-0 left-0 w-full h-full"
             style={{
-              background: 'radial-gradient(circle at 0% 0%, rgb(67, 56, 202) 0%, transparent 50%)'
+              background: 'radial-gradient(circle at 0% 0%, rgb(99, 102, 241) 0%, transparent 50%)'
             }}
           />
           <div 
             className="absolute bottom-0 right-0 w-full h-full"
             style={{
-              background: 'radial-gradient(circle at 100% 100%, rgb(59, 130, 246) 0%, transparent 50%)'
+              background: 'radial-gradient(circle at 100% 100%, rgb(96, 165, 250) 0%, transparent 50%)'
             }}
           />
         </div>

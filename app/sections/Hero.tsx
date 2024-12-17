@@ -6,17 +6,17 @@ import { motion, useAnimation, AnimatePresence } from 'framer-motion'
 
 const titles = [
   {
-    main: "Taste of",
+    main: "Taste of Russian",
     sub: "Tradition",
     description: "Experience authentic Russian and European cuisine, crafted with passion in Dubai."
   },
   {
-    main: "Art of",
+    main: "Art of Culinary",
     sub: "Fine Dining",
     description: "Where culinary expertise meets exceptional ingredients and elegant presentation."
   },
   {
-    main: "Modern",
+    main: "Modern European",
     sub: "Heritage",
     description: "Contemporary twists on time-honored recipes, creating unforgettable flavors."
   }
@@ -150,7 +150,7 @@ export default function Hero() {
             </motion.div>
 
             {/* Enhanced Title Animation */}
-            <div className="mb-6 relative h-[280px] md:h-[300px]">
+            <div className="mb-4 relative h-[280px] md:h-[340px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentIndex}
@@ -161,7 +161,7 @@ export default function Hero() {
                   className="absolute w-full"
                 >
                   <motion.h1 
-                    className="text-6xl md:text-7xl xl:text-8xl font-bold leading-tight text-primary"
+                    className="text-5xl md:text-6xl xl:text-7xl font-bold leading-tight text-primary mb-6"
                   >
                     <div className="overflow-hidden">
                       <motion.span 
@@ -187,39 +187,80 @@ export default function Hero() {
                   </motion.h1>
 
                   <motion.p 
-                    className="text-xl text-gray-600 mt-6 leading-relaxed max-w-xl"
+                    className="text-xl text-gray-600 mb-8 leading-relaxed max-w-xl"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7, delay: 0.4 }}
                   >
                     {titles[currentIndex].description}
                   </motion.p>
+
+                  <div className="flex items-center gap-6">
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.6, duration: 0.8 }}
+                    >
+                      <Link href="#menu">
+                        <motion.button
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.95 }}
+                          className="group relative inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-full transition-all"
+                        >
+                          <span className="relative">View menu</span>
+                          <motion.svg 
+                            width="20" 
+                            height="20" 
+                            viewBox="0 0 20 20" 
+                            fill="none"
+                            className="relative"
+                            animate={{ x: [0, 5, 0] }}
+                            transition={{ duration: 1.5, repeat: Infinity }}
+                          >
+                            <path 
+                              d="M4.16666 10H15.8333" 
+                              stroke="currentColor" 
+                              strokeWidth="1.5" 
+                              strokeLinecap="round" 
+                              strokeLinejoin="round"
+                            />
+                            <path 
+                              d="M10.8333 5L15.8333 10L10.8333 15" 
+                              stroke="currentColor" 
+                              strokeWidth="1.5" 
+                              strokeLinecap="round" 
+                              strokeLinejoin="round"
+                            />
+                          </motion.svg>
+                        </motion.button>
+                      </Link>
+                    </motion.div>
+
+                    <div className="flex gap-2">
+                      {titles.map((_, index) => (
+                        <motion.div
+                          key={index}
+                          className="h-1 rounded-full bg-primary/20 overflow-hidden"
+                          style={{ width: 24 }}
+                        >
+                          <motion.div
+                            className="h-full bg-primary"
+                            initial={{ scaleX: 0 }}
+                            animate={{ 
+                              scaleX: index === currentIndex ? 1 : 0,
+                              transition: index === currentIndex ? {
+                                duration: 5,
+                                ease: "linear"
+                              } : { duration: 0.3 }
+                            }}
+                            style={{ originX: 0 }}
+                          />
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
                 </motion.div>
               </AnimatePresence>
-
-              {/* Title Progress Indicator */}
-              <div className="absolute bottom-0 left-0 flex gap-2">
-                {titles.map((_, index) => (
-                  <motion.div
-                    key={index}
-                    className="h-1 rounded-full bg-primary/20 overflow-hidden"
-                    style={{ width: 40 }}
-                  >
-                    <motion.div
-                      className="h-full bg-primary"
-                      initial={{ scaleX: 0 }}
-                      animate={{ 
-                        scaleX: index === currentIndex ? 1 : 0,
-                        transition: index === currentIndex ? {
-                          duration: 5,
-                          ease: "linear"
-                        } : { duration: 0.3 }
-                      }}
-                      style={{ originX: 0 }}
-                    />
-                  </motion.div>
-                ))}
-              </div>
 
               <motion.div
                 className="absolute -inset-1 bg-primary/5 rounded-lg blur"
@@ -230,47 +271,6 @@ export default function Hero() {
                 transition={{ duration: 3, repeat: Infinity }}
               />
             </div>
-
-            {/* Keep your existing button code */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.8 }}
-            >
-              <Link href="#menu">
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="group relative inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-full transition-all"
-                >
-                  <span className="relative">View menu</span>
-                  <motion.svg 
-                    width="20" 
-                    height="20" 
-                    viewBox="0 0 20 20" 
-                    fill="none"
-                    className="relative"
-                    animate={{ x: [0, 5, 0] }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
-                  >
-                    <path 
-                      d="M4.16666 10H15.8333" 
-                      stroke="currentColor" 
-                      strokeWidth="1.5" 
-                      strokeLinecap="round" 
-                      strokeLinejoin="round"
-                    />
-                    <path 
-                      d="M10.8333 5L15.8333 10L10.8333 15" 
-                      stroke="currentColor" 
-                      strokeWidth="1.5" 
-                      strokeLinecap="round" 
-                      strokeLinejoin="round"
-                    />
-                  </motion.svg>
-                </motion.button>
-              </Link>
-            </motion.div>
           </div>
 
           {/* Keep your existing right image section */}
