@@ -62,6 +62,13 @@ export default function BestSellers() {
             transition={{ duration: 0.5, delay: index * 0.1 }}
             className="relative h-[500px] group cursor-pointer overflow-hidden"
           >
+            {/* Large Number Indicator */}
+            <div className="absolute top-0 right-0 p-8 z-20">
+              <span className="font-bold text-[120px] text-white opacity-5">
+                #{index + 1}
+              </span>
+            </div>
+
             {/* Image Container */}
             <div className="absolute inset-0">
               <Image
