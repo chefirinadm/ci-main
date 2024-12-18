@@ -227,38 +227,66 @@ export default function Services() {
           </div>
 
           {/* Right Content - Image Grid */}
-          <div className="relative grid grid-cols-2 gap-4 h-[500px]">
+          <div className="relative grid grid-cols-2 gap-2 h-[500px]">
             {services[activeService].images.map((image, index) => (
               <motion.div
                 key={`${activeService}-${index}`}
-                className="relative rounded-2xl overflow-hidden shadow-lg"
-                initial={{ opacity: 0.7 }}
+                className="relative rounded-xl overflow-hidden"
+                initial={{ 
+                  opacity: 0,
+                  y: 20,
+                  scale: 0.95
+                }}
                 animate={{ 
                   opacity: 1,
-                  scale: index === activeService % 4 ? 1.05 : 1,
+                  y: 0,
+                  scale: index === activeService % 4 ? 1 : 0.92,
+                  boxShadow: index === activeService % 4 
+                    ? '0 25px 50px -12px rgba(0, 0, 0, 0.25)' 
+                    : 'none'
                 }}
                 transition={{ 
-                  duration: 0.5,
-                  type: "spring",
-                  stiffness: 200
+                  duration: 0.6,
+                  ease: [0.43, 0.13, 0.23, 0.96],
+                  delay: index * 0.1
                 }}
               >
                 <Image
                   src={image}
                   alt={`Service image ${index + 1}`}
                   fill
-                  className="object-cover"
+                  className={`object-cover transition-all duration-700 ease-out ${
+                    index === activeService % 4 ? 'scale-105' : 'scale-100'
+                  }`}
                   sizes="(max-width: 768px) 100vw, 25vw"
                   priority={index === 0}
                 />
+
+                {/* Darker overlay for inactive images */}
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"
-                  initial={{ opacity: 0.5 }}
+                  className="absolute inset-0 bg-black"
+                  initial={{ opacity: 0 }}
                   animate={{ 
-                    opacity: index === activeService % 4 ? 0 : 0.5 
+                    opacity: index === activeService % 4 ? 0 : 0.4
                   }}
-                  transition={{ duration: 0.3 }}
+                  transition={{ 
+                    duration: 0.8,
+                    ease: "easeInOut"
+                  }}
                 />
+
+                {/* Enhanced active image effect */}
+                {index === activeService % 4 && (
+                  <motion.div
+                    className="absolute inset-0"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.5 }}
+                    style={{
+                      background: 'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.2) 100%)'
+                    }}
+                  />
+                )}
               </motion.div>
             ))}
           </div>

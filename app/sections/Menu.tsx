@@ -199,8 +199,8 @@ export default function Menu() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Navigation Dots */}
-          <div className="flex flex-col items-center gap-8 mt-16">
+          {/* Navigation and Button Container */}
+          <div className="flex items-center justify-center gap-8 mt-16">
             {/* Navigation Dots */}
             <div className="flex gap-2">
               {menuPages.map((_, index) => (

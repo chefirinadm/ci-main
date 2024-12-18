@@ -244,7 +244,7 @@ export default function Hero() {
             </motion.div>
 
             {/* Enhanced Title Animation */}
-            <div className="mb-4 relative h-[240px] md:h-[300px]">
+            <div className="mb-4 relative h-[240px] md:h-[280px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentIndex}
@@ -312,8 +312,8 @@ export default function Hero() {
               />
             </div>
 
-            {/* Button and Navigation - Moved outside animation container */}
-            <div className="flex items-center gap-6 mt-2">
+            {/* Button and Navigation - Updated margin-top */}
+            <div className="flex items-center gap-6 mt-8">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
