@@ -59,12 +59,21 @@ const menuPages = [
   ]
 ]
 
+// Add a floating food icon background
+const floatingIcons = [
+  { icon: '🥘', position: 'top-10 left-20', rotation: 15 },
+  { icon: '🍲', position: 'bottom-20 right-10', rotation: -10 },
+  { icon: '🥗', position: 'top-40 right-20', rotation: 20 },
+  // Add more food emojis
+]
+
 export default function Menu() {
+  // Move all state declarations inside the component
   const [currentPage, setCurrentPage] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
   const [hoveredCard, setHoveredCard] = useState<string | null>(null)
 
-  // Update useEffect to pause on either container hover or card hover
+  // Timer effect
   useEffect(() => {
     if (isPaused || hoveredCard) return
 
@@ -76,7 +85,26 @@ export default function Menu() {
   }, [isPaused, hoveredCard])
 
   return (
-    <section id="menu" className="py-20 bg-gray-50">
+    <section id="menu" className="py-20 bg-white relative overflow-hidden">
+      {/* Floating Food Icons */}
+      {floatingIcons.map((icon, index) => (
+        <motion.div
+          key={index}
+          className={`absolute ${icon.position} text-4xl opacity-10`}
+          animate={{
+            y: [0, -10, 0],
+            rotate: [0, icon.rotation, 0],
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            delay: index * 0.3,
+          }}
+        >
+          {icon.icon}
+        </motion.div>
+      ))}
+
       <div className="container-custom">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
@@ -172,28 +200,43 @@ export default function Menu() {
           </AnimatePresence>
 
           {/* Navigation Dots */}
-          <div className="flex justify-center items-center gap-2 mt-12">
-            {menuPages.map((_, index) => (
-              <motion.div
-                key={index}
-                className="h-1 rounded-full bg-primary/20 overflow-hidden cursor-pointer"
-                style={{ width: 24 }}
-                onClick={() => setCurrentPage(index)}
-              >
+          <div className="flex flex-col items-center gap-8 mt-16">
+            {/* Navigation Dots */}
+            <div className="flex gap-2">
+              {menuPages.map((_, index) => (
                 <motion.div
-                  className="h-full bg-primary"
-                  initial={{ scaleX: 0 }}
-                  animate={{ 
-                    scaleX: index === currentPage ? 1 : 0,
-                    transition: index === currentPage ? {
-                      duration: 5,
-                      ease: "linear"
-                    } : { duration: 0.3 }
-                  }}
-                  style={{ originX: 0 }}
-                />
-              </motion.div>
-            ))}
+                  key={index}
+                  className="h-1 rounded-full bg-primary/20 overflow-hidden cursor-pointer"
+                  style={{ width: 24 }}
+                  onClick={() => setCurrentPage(index)}
+                >
+                  <motion.div
+                    className="h-full bg-primary"
+                    initial={{ scaleX: 0 }}
+                    animate={{ 
+                      scaleX: index === currentPage ? 1 : 0,
+                      transition: index === currentPage ? {
+                        duration: 5,
+                        ease: "linear"
+                      } : { duration: 0.3 }
+                    }}
+                    style={{ originX: 0 }}
+                  />
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Explore Full Menu Button */}
+            <motion.button
+              whileHover={{ 
+                scale: 1.05,
+                boxShadow: "0 20px 40px -15px rgba(30, 30, 75, 0.25)"
+              }}
+              whileTap={{ scale: 0.95 }}
+              className="px-8 py-4 bg-primary text-white rounded-full font-semibold"
+            >
+              Explore Full Menu
+            </motion.button>
           </div>
         </div>
       </div>
