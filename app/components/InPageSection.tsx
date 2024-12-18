@@ -23,6 +23,30 @@ interface InPageSectionProps {
   hasBackgroundCarousel?: boolean
 }
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+      delayChildren: 0.3
+    }
+  }
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      type: "spring",
+      stiffness: 100,
+      damping: 20
+    }
+  }
+}
+
 export default function InPageSection({
   title,
   description,
@@ -118,7 +142,7 @@ export default function InPageSection({
   }
 
   return (
-    <section className={`py-20 ${className}`}>
+    <section className={`py-28 ${className}`}>
       <div className="container-custom">
         {fullWidth ? (
           <div className="max-w-4xl mx-auto">
@@ -158,40 +182,46 @@ export default function InPageSection({
             </motion.div>
           </div>
         ) : (
-          <div className={`grid grid-cols-1 md:grid-cols-2 gap-12 items-center ${
-            imagePosition === 'left' ? 'md:flex-row-reverse' : ''
-          }`}>
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className={`grid grid-cols-1 md:grid-cols-2 gap-16 items-center ${
+              imagePosition === 'left' ? 'md:flex-row-reverse' : ''
+            }`}
+          >
             {/* Text Content */}
-            <motion.div
-              initial={{ opacity: 0, x: imagePosition === 'right' ? -20 : 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="space-y-8"
-            >
-              <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-[#1E1E4B] leading-tight">
+            <motion.div className="space-y-8">
+              <motion.h2 
+                variants={itemVariants}
+                className="text-5xl md:text-6xl lg:text-7xl font-bold text-[#1E1E4B] leading-tight"
+              >
                 {title}
-              </h2>
+              </motion.h2>
               {description.map((paragraph, index) => (
-                <p key={index} className="text-lg text-gray-600 leading-relaxed">
+                <motion.p
+                  key={index}
+                  variants={itemVariants}
+                  className="text-lg text-gray-600 leading-relaxed"
+                >
                   {paragraph}
-                </p>
+                </motion.p>
               ))}
               
               {button && (
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.2 }}
-                  className="mt-8"
+                  variants={itemVariants}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   <a
                     href={button.href}
                     className="inline-flex items-center gap-2 px-8 py-4 bg-[#1E1E4B] text-white rounded-full
-                      hover:bg-[#1E1E4B]/90 transition-colors duration-300 text-lg"
+                      hover:bg-[#1E1E4B]/90 transition-all duration-300 text-lg group"
                   >
-                    {button.text}
-                    <span>→</span>
+                    <span>{button.text}</span>
+                    <span className="transform transition-transform duration-300 group-hover:translate-x-1">→</span>
                   </a>
                 </motion.div>
               )}
@@ -200,20 +230,25 @@ export default function InPageSection({
             {/* Image */}
             {image && (
               <motion.div
-                initial={{ opacity: 0, x: imagePosition === 'right' ? 20 : -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative h-[350px] rounded-xl overflow-hidden"
+                variants={itemVariants}
+                className="relative w-[300px] h-[300px] mx-auto rounded-2xl overflow-hidden group"
               >
-                <Image
-                  src={image}
-                  alt={title}
-                  fill
-                  className="object-cover hover:scale-105 transition-transform duration-700"
-                />
+                <motion.div
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ duration: 0.6, ease: "easeOut" }}
+                  className="relative w-full h-full"
+                >
+                  <Image
+                    src={image}
+                    alt={title}
+                    fill
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </motion.div>
               </motion.div>
             )}
-          </div>
+          </motion.div>
         )}
       </div>
     </section>
