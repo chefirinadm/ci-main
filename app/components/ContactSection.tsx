@@ -16,12 +16,9 @@ export default function ContactSection({ showHeader = true, hideMap = false }: C
   const [isSubjectOpen, setIsSubjectOpen] = useState(false);
 
   const subjects = [
-    "Document Typing",
-    "Visa Processing",
-    "Emirates ID Services",
-    "Medical Typing",
-    "Business Setup",
-    "Other Services"
+    "Business Lunch",
+    "Meeting",
+    "Other"
   ];
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -120,7 +117,8 @@ export default function ContactSection({ showHeader = true, hideMap = false }: C
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -20 }}
-                    className="absolute z-10 w-full mt-2 bg-white border border-gray-200 rounded-md shadow-lg"
+                    className="absolute z-10 w-full mt-2 bg-white border border-gray-200 
+                      rounded-md shadow-lg overflow-hidden"
                   >
                     {subjects.map((subject) => (
                       <button
@@ -130,7 +128,9 @@ export default function ContactSection({ showHeader = true, hideMap = false }: C
                           setSelectedSubject(subject);
                           setIsSubjectOpen(false);
                         }}
-                        className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors"
+                        className="w-full px-4 py-3 text-left hover:bg-gray-50 
+                          transition-colors text-primary/80 hover:text-primary
+                          border-b border-gray-100 last:border-none"
                       >
                         {subject}
                       </button>
