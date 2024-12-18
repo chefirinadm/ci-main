@@ -1,130 +1,137 @@
 'use client'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import Image from 'next/image'
-import { useState } from 'react'
 
 const bestSellers = [
   {
-    name: "Beef Stroganoff",
-    description: "Tender strips of beef in a rich mushroom cream sauce",
+    title: "Beef Stroganoff",
+    description: "Tender strips of beef in a rich mushroom cream sauce, served with creamy mashed potatoes",
     image: "/images/food/01_Borsh.JPG",
-    category: "Main Course"
+    category: "Main Course",
+    price: "24 AED"
   },
   {
-    name: "Chicken Kiev",
-    description: "Breaded chicken cutlet with herb butter filling",
+    title: "Chicken Kiev",
+    description: "Classic breaded chicken cutlet filled with herb butter, served with roasted vegetables",
     image: "/images/food/04_ChickenKiev.JPG",
-    category: "Signature Dish"
+    category: "Signature Dish",
+    price: "35 AED"
   },
   {
-    name: "Classic Borscht",
-    description: "Traditional beetroot soup with tender beef",
+    title: "Classic Borscht",
+    description: "Traditional beetroot soup with tender beef, served with fresh sour cream and herbs",
     image: "/images/food/01_Borsh.JPG",
-    category: "Soups"
+    category: "Soups",
+    price: "38 AED"
   },
   {
-    name: "Beef Tongue",
-    description: "Delicate beef tongue with creamy mushroom sauce",
+    title: "Beef Tongue",
+    description: "Delicate beef tongue with creamy mushroom sauce, served with roasted potatoes",
     image: "/images/food/02_Crapes_With_Beef_Tounge&creamy_Mushroom_3pcs.JPG",
-    category: "Specialties"
+    category: "Specialties",
+    price: "46 AED"
   }
 ]
 
 export default function BestSellers() {
-  const [isHovered, setIsHovered] = useState<number | null>(null)
-
   return (
-    <section className="py-20 bg-white">
-      <div className="container-custom">
-        {/* Title */}
-        <div className="text-center mb-16">
-          <motion.h2 
-            className="text-5xl md:text-6xl font-bold text-primary mb-4"
-            initial={{ opacity: 0, y: 20 }}
+    <section className="w-full py-20 bg-white">
+      {/* Title Section */}
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="container-custom mb-16 text-center"
+      >
+        <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
+          Our Best Sellers
+        </h2>
+        <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          Discover our most loved dishes, crafted with passion and tradition
+        </p>
+      </motion.div>
+
+      {/* Updated Food Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+        {bestSellers.map((item, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
+            className="relative h-[500px] group cursor-pointer overflow-hidden"
           >
-            Our Best Sellers
-          </motion.h2>
-          <motion.p
-            className="text-xl text-gray-600"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-          >
-            Discover our most loved dishes, crafted with passion and tradition
-          </motion.p>
-        </div>
+            {/* Image Container */}
+            <div className="absolute inset-0">
+              <Image
+                src={item.image}
+                alt={item.title}
+                fill
+                className="object-cover transition-all duration-700 group-hover:scale-110"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+              />
+            </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <AnimatePresence>
-            {bestSellers.map((item, index) => (
-              <motion.div
-                key={index}
-                className="group relative overflow-hidden rounded-2xl bg-white shadow-lg"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                onHoverStart={() => setIsHovered(index)}
-                onHoverEnd={() => setIsHovered(null)}
-              >
-                {/* Image Container */}
-                <div className="aspect-[4/5] relative overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.name}
-                    fill
-                    className="object-cover transform group-hover:scale-110 transition-transform duration-700"
-                  />
-                  
-                  {/* Overlay Gradient */}
-                  <motion.div 
-                    className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: isHovered === index ? 1 : 0 }}
-                    transition={{ duration: 0.3 }}
-                  />
-                  
-                  {/* Category Tag */}
-                  <motion.div 
-                    className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-4 py-1 rounded-full"
-                    initial={{ x: 100 }}
-                    animate={{ x: isHovered === index ? 0 : 100 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <span className="text-primary text-sm font-medium">{item.category}</span>
-                  </motion.div>
-                </div>
+            {/* Updated Gradient Overlay - Darker by default */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-black/90 
+                           opacity-80 transition-all duration-300 group-hover:opacity-95" />
 
-                {/* Content */}
-                <motion.div 
-                  className="absolute bottom-0 left-0 right-0 p-6"
-                  initial={{ y: '100%' }}
-                  animate={{ y: isHovered === index ? 0 : '100%' }}
-                  transition={{ duration: 0.3 }}
+            {/* Content Container - Updated to show description by default */}
+            <div className="absolute inset-0 p-8 flex flex-col justify-end text-white z-10">
+              <div className="transform transition-all duration-300 group-hover:translate-y-[-10px]">
+                {/* Updated Category Tag */}
+                <motion.span
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="inline-block px-4 py-1 bg-black/50 backdrop-blur-sm 
+                    border border-white/10 rounded-full text-sm mb-4
+                    transition-all duration-300 group-hover:bg-black/70"
                 >
-                  <div className="bg-white/90 backdrop-blur-sm p-6 rounded-xl">
-                    <h3 className="text-xl font-bold text-primary mb-2">{item.name}</h3>
-                    <p className="text-gray-600">{item.description}</p>
-                    
-                    {/* View Details Button */}
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="mt-4 px-6 py-2 bg-primary/10 hover:bg-primary/20 text-primary 
-                        rounded-full text-sm font-medium transition-colors duration-300"
+                  {item.category}
+                </motion.span>
+
+                <h3 className="text-2xl font-bold mb-3 transform transition-all duration-300 
+                  group-hover:translate-x-2">
+                  {item.title}
+                </h3>
+
+                {/* Description now visible by default */}
+                <p className="text-sm text-gray-200 mb-4 transition-all duration-300
+                  group-hover:translate-x-2">
+                  {item.description}
+                </p>
+
+                <div className="flex items-center justify-between">
+                  <span className="text-xl font-bold group-hover:translate-x-2 
+                    transition-all duration-300">
+                    {item.price}
+                  </span>
+                  <div className="inline-flex items-center gap-2 text-white transform 
+                    transition-all duration-300 group-hover:translate-x-2">
+                    <span className="text-sm font-medium">Order Now</span>
+                    <motion.span
+                      animate={{ x: [0, 5, 0] }}
+                      transition={{
+                        duration: 1.5,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
                     >
-                      View Details
-                    </motion.button>
+                      →
+                    </motion.span>
                   </div>
-                </motion.div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
+                </div>
+              </div>
+
+              {/* Animated Line */}
+              <div className="absolute bottom-0 left-0 w-full h-[2px] overflow-hidden">
+                <div className="h-full bg-white w-0 group-hover:w-full transition-all duration-300" />
+              </div>
+            </div>
+          </motion.div>
+        ))}
       </div>
     </section>
   )
