@@ -1,109 +1,200 @@
+'use client'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
+import { motion, AnimatePresence } from 'framer-motion'
 
-const menuCategories = [
-  {
-    name: 'Main Course',
-    image: '/images/menu/main-course.jpg',
-    items: [
-      {
-        name: 'Grilled Salmon',
-        description: 'Fresh Atlantic salmon with herbs and lemon',
-        price: '120 AED'
-      },
-      {
-        name: 'Arabic Mixed Grill',
-        description: 'Selection of grilled meats with oriental rice',
-        price: '150 AED'
-      }
-    ]
-  },
-  {
-    name: 'Appetizers',
-    image: '/images/menu/appetizers.jpg',
-    items: [
-      {
-        name: 'Hummus Platter',
-        description: 'Creamy hummus with olive oil and pine nuts',
-        price: '45 AED'
-      },
-      {
-        name: 'Fattoush Salad',
-        description: 'Fresh vegetables with sumac and pomegranate',
-        price: '40 AED'
-      }
-    ]
-  }
+// Menu data - Split into pages
+const menuPages = [
+  [
+    {
+      name: "Classic Borsch",
+      description: "Traditional Russian soup with tender beef, beets, and fresh vegetables",
+      category: "Soups",
+      image: "/images/food/01_Borsh.JPG"
+    },
+    {
+      name: "Cheburek",
+      description: "Crispy fried turnover with seasoned meat filling",
+      category: "Main Course",
+      image: "/images/food/01_Cheburek.JPG"
+    },
+    {
+      name: "Chicken Kiev",
+      description: "Breaded chicken cutlet stuffed with herb butter",
+      category: "Main Course",
+      image: "/images/food/04_ChickenKiev.JPG"
+    },
+    {
+      name: "Beetroot Salad",
+      description: "Fresh beetroot salad with herbs and special dressing",
+      category: "Salads",
+      image: "/images/food/04_Beetroot_Salad.JPG"
+    }
+  ],
+  [
+    {
+      name: "Crapes With Beef",
+      description: "Delicate crepes filled with tender beef and creamy mushroom sauce",
+      category: "Main Course",
+      image: "/images/food/02_Crapes_With_Beef_Tounge&creamy_Mushroom_3pcs.JPG"
+    },
+    {
+      name: "Meatballs Soup",
+      description: "Hearty soup with tender meatballs and fresh vegetables",
+      category: "Soups",
+      image: "/images/food/04_MeatBalls_Soup.jpg"
+    },
+    {
+      name: "Fried Pelmeni",
+      description: "Traditional Russian dumplings, pan-fried to perfection",
+      category: "Main Course",
+      image: "/images/food/05_Fried_Pelmeni.jpeg"
+    },
+    {
+      name: "Crab Salad",
+      description: "Fresh crab meat salad with special dressing",
+      category: "Salads",
+      image: "/images/food/06_Crab_Salad.JPG"
+    }
+  ]
 ]
 
 export default function Menu() {
+  const [currentPage, setCurrentPage] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+  const [hoveredCard, setHoveredCard] = useState<string | null>(null)
+
+  // Update useEffect to pause on either container hover or card hover
+  useEffect(() => {
+    if (isPaused || hoveredCard) return
+
+    const timer = setInterval(() => {
+      setCurrentPage((prev) => (prev + 1) % menuPages.length)
+    }, 5000)
+
+    return () => clearInterval(timer)
+  }, [isPaused, hoveredCard])
+
   return (
-    <section id="menu" className="py-20 bg-[#F8F8F8]">
+    <section id="menu" className="py-20 bg-gray-50">
       <div className="container-custom">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-orange-500 font-semibold">Our Menu</span>
-          <h2 className="text-4xl font-bold text-[#1E1E4B] mt-2 mb-4">
+          <motion.span 
+            className="text-primary font-semibold"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            Our Menu
+          </motion.span>
+          <motion.h2 
+            className="text-4xl md:text-5xl font-bold text-gray-900 mt-2 mb-4"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+          >
             Discover Our Culinary Journey
-          </h2>
-          <p className="text-gray-600">
+          </motion.h2>
+          <motion.p 
+            className="text-gray-600"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+          >
             Experience a fusion of flavors from around the world, crafted with passion 
             and served with elegance.
-          </p>
+          </motion.p>
         </div>
 
-        {/* Menu Categories */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {menuCategories.map((category, index) => (
-            <div key={index} className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
-              {/* Category Image */}
-              <div className="relative h-64">
-                <Image
-                  src={category.image}
-                  alt={category.name}
-                  fill
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                <h3 className="absolute bottom-6 left-6 text-2xl font-bold text-white">
-                  {category.name}
-                </h3>
-              </div>
-
-              {/* Menu Items */}
-              <div className="p-6 space-y-6">
-                {category.items.map((item, itemIndex) => (
-                  <div key={itemIndex} className="flex justify-between gap-4">
-                    <div>
-                      <h4 className="text-lg font-semibold text-[#1E1E4B]">
-                        {item.name}
-                      </h4>
-                      <p className="text-gray-600 text-sm mt-1">
-                        {item.description}
-                      </p>
-                    </div>
-                    <span className="text-orange-500 font-semibold whitespace-nowrap">
-                      {item.price}
-                    </span>
+        {/* Menu Grid with AnimatePresence */}
+        <div className="relative">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentPage}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5 }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-2.5"
+            >
+              {menuPages[currentPage].map((item, index) => (
+                <motion.div
+                  key={item.name}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 w-full"
+                  onMouseEnter={() => setHoveredCard(item.name)}
+                  onMouseLeave={() => setHoveredCard(null)}
+                >
+                  {/* Image Container */}
+                  <div className="relative h-52 overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      className="object-cover group-hover:scale-110 transition-transform duration-700"
+                    />
+                    {/* Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
 
-        {/* View Full Menu Button */}
-        <div className="text-center mt-12">
-          <Link
-            href="/menu"
-            className="inline-flex items-center gap-2 bg-[#1E1E4B] text-white px-8 py-3 rounded-lg hover:bg-[#2a2a5e] transition-colors"
-          >
-            View Full Menu
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M4.16666 10H15.8333" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M10.8333 5L15.8333 10L10.8333 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </Link>
+                  {/* Content */}
+                  <div className="p-5 relative">
+                    {/* Category Tag */}
+                    <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-sm rounded-full mb-2">
+                      {item.category}
+                    </span>
+
+                    <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors">
+                      {item.name}
+                    </h3>
+
+                    <p className="text-gray-600 text-sm line-clamp-2">
+                      {item.description}
+                    </p>
+
+                    {/* Hover line effect */}
+                    <motion.div 
+                      className="absolute bottom-0 left-0 h-0.5 bg-primary"
+                      initial={{ width: 0 }}
+                      whileHover={{ width: '100%' }}
+                      transition={{ duration: 0.3 }}
+                    />
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Navigation Dots */}
+          <div className="flex justify-center items-center gap-2 mt-12">
+            {menuPages.map((_, index) => (
+              <motion.div
+                key={index}
+                className="h-1 rounded-full bg-primary/20 overflow-hidden cursor-pointer"
+                style={{ width: 24 }}
+                onClick={() => setCurrentPage(index)}
+              >
+                <motion.div
+                  className="h-full bg-primary"
+                  initial={{ scaleX: 0 }}
+                  animate={{ 
+                    scaleX: index === currentPage ? 1 : 0,
+                    transition: index === currentPage ? {
+                      duration: 5,
+                      ease: "linear"
+                    } : { duration: 0.3 }
+                  }}
+                  style={{ originX: 0 }}
+                />
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
