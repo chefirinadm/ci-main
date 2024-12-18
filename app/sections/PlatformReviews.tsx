@@ -1,0 +1,248 @@
+'use client'
+import { motion } from 'framer-motion'
+import Image from 'next/image'
+import { FaStar, FaStarHalf } from 'react-icons/fa'
+import { useState } from 'react'
+
+const platforms = [
+  {
+    name: "Google Reviews",
+    logo: "/images/google-reviews.png",
+    rating: 4.3,
+    reviews: 80,
+    stars: 4.3,
+    color: "66, 133, 244",
+    gradient: "from-[#4285F4] to-[#34A853]",
+    url: "https://www.google.com/maps/place/your-business"
+  },
+  {
+    name: "Deliveroo",
+    logo: "/images/deliveroo-cl.png",
+    rating: 4.8,
+    reviews: 1989,
+    stars: 4.8,
+    color: "0, 204, 188",
+    gradient: "from-[#00CCB9] to-[#00E6D2]"
+  },
+  {
+    name: "Noon Food",
+    logo: "/images/noon-food-cl.png",
+    rating: 4.4,
+    reviews: 1003,
+    stars: 4.4,
+    color: "255, 35, 103",
+    gradient: "from-[#FF2367] to-[#FF4081]"
+  },
+  {
+    name: "Talabat",
+    logo: "/images/talabat-cl.png",
+    rating: 4.5,
+    reviews: 2034,
+    stars: 4.5,
+    color: "255, 89, 0",
+    gradient: "from-[#FF5900] to-[#FF7A00]"
+  },
+  {
+    name: "Careem",
+    logo: "/images/careem-cl.png",
+    rating: 4.8,
+    reviews: 1790,
+    stars: 4.8,
+    color: "0, 86, 69",
+    gradient: "from-[#005645] to-[#007d66]"
+  }
+]
+
+// Enhanced star animation variants
+const starAnimationVariants = {
+  initial: { scale: 0, rotate: -180 },
+  animate: (index: number) => ({
+    scale: 1,
+    rotate: 0,
+    transition: {
+      type: "spring",
+      stiffness: 200,
+      damping: 15,
+      delay: 0.1 * index
+    }
+  }),
+  hover: {
+    scale: 1.2,
+    rotate: [0, 15, -15, 0],
+    transition: {
+      rotate: {
+        repeat: Infinity,
+        duration: 1.5,
+        ease: "linear"
+      }
+    }
+  }
+}
+
+const RatingStars = ({ rating, isHovered }: { rating: number, isHovered: boolean }) => {
+  const fullStars = Math.floor(rating)
+  const hasHalfStar = rating % 1 >= 0.5
+
+  return (
+    <div className="flex gap-1">
+      {[...Array(5)].map((_, index) => {
+        if (index < fullStars) {
+          return (
+            <motion.div
+              key={index}
+              variants={starAnimationVariants}
+              initial="initial"
+              animate="animate"
+              custom={index}
+              whileHover="hover"
+              animate={isHovered ? "hover" : "animate"}
+            >
+              <FaStar className="text-orange-400 w-5 h-5" />
+            </motion.div>
+          )
+        } else if (index === fullStars && hasHalfStar) {
+          return (
+            <motion.div
+              key={index}
+              variants={starAnimationVariants}
+              initial="initial"
+              animate="animate"
+              custom={index}
+              whileHover="hover"
+              animate={isHovered ? "hover" : "animate"}
+            >
+              <FaStarHalf className="text-orange-400 w-5 h-5" />
+            </motion.div>
+          )
+        }
+        return (
+          <motion.div
+            key={index}
+            variants={starAnimationVariants}
+            initial="initial"
+            animate="animate"
+            custom={index}
+            whileHover="hover"
+            animate={isHovered ? "hover" : "animate"}
+          >
+            <FaStar className="text-gray-200 w-5 h-5" />
+          </motion.div>
+        )
+      })}
+    </div>
+  )
+}
+
+const PlatformCard = ({ platform, index }: { platform: any, index: number }) => {
+  const [isHovered, setIsHovered] = useState(false)
+
+  return (
+    <motion.a
+      href={platform.url || '#'}
+      target="_blank"
+      rel="noopener noreferrer"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1 }}
+      whileHover={{ y: -8 }}
+      className="w-full block"
+      onHoverStart={() => setIsHovered(true)}
+      onHoverEnd={() => setIsHovered(false)}
+    >
+      <div className="bg-white rounded-xl p-6 transition-all duration-300
+        hover:shadow-[0_0_0_2px_rgba(var(--color),0.3)] relative"
+        style={{ '--color': platform.color } as any}
+      >
+        {/* Top Section with Logo and Rating */}
+        <div className="flex items-center justify-between mb-6">
+          {/* Logo */}
+          <div className="h-7 w-[90px] relative">
+            <Image
+              src={platform.logo}
+              alt={platform.name}
+              fill
+              className="object-contain object-left"
+              priority={index < 3}
+            />
+          </div>
+          
+          {/* Rating Number */}
+          <motion.span 
+            className="text-3xl font-bold"
+            style={{ color: `rgb(${platform.color})` }}
+            animate={isHovered ? { scale: 1.1 } : { scale: 1 }}
+          >
+            {platform.rating}
+          </motion.span>
+        </div>
+
+        {/* Stars */}
+        <motion.div className="mb-4">
+          <RatingStars rating={platform.stars} isHovered={isHovered} />
+        </motion.div>
+
+        {/* Reviews Count */}
+        <div className="flex items-center gap-2">
+          <motion.span 
+            className="text-sm font-medium"
+            style={{ color: `rgb(${platform.color})` }}
+            animate={isHovered ? { scale: 1.05 } : { scale: 1 }}
+          >
+            {platform.reviews.toLocaleString()}
+          </motion.span>
+          <span className="text-sm text-gray-500">verified reviews</span>
+        </div>
+
+        {/* Corner Accent */}
+        <div className="absolute top-0 right-0 w-20 h-20 overflow-hidden rounded-tr-xl">
+          <motion.div 
+            className="absolute top-0 right-0 w-[120%] h-[120%] opacity-[0.03]"
+            style={{ 
+              background: `rgb(${platform.color})`,
+              clipPath: 'polygon(100% 0, 0 0, 100% 100%)'
+            }}
+            animate={isHovered ? { opacity: 0.06 } : { opacity: 0.03 }}
+          />
+        </div>
+      </div>
+    </motion.a>
+  )
+}
+
+export default function PlatformReviews() {
+  return (
+    <section className="py-20 bg-gray-50">
+      <div className="container-custom">
+        {/* Title Section */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
+            Platform Reviews
+          </h2>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+            Join thousands of satisfied customers who love our food across multiple platforms
+          </p>
+        </motion.div>
+
+        {/* First Row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {platforms.slice(0, 3).map((platform, index) => (
+            <PlatformCard key={index} platform={platform} index={index} />
+          ))}
+        </div>
+        
+        {/* Second Row - Centered */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[800px] mx-auto mt-6">
+          {platforms.slice(3).map((platform, index) => (
+            <PlatformCard key={index + 3} platform={platform} index={index + 3} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+} 

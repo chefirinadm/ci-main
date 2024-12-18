@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { Titillium_Web } from 'next/font/google'
+import './globals.css'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-import './globals.css'
 
 const titilliumWeb = Titillium_Web({
   subsets: ['latin'],
@@ -12,8 +12,8 @@ const titilliumWeb = Titillium_Web({
 })
 
 export const metadata: Metadata = {
-  title: 'Chef Irina | Modern Middle Eastern Cuisine',
-  description: 'Experience the fusion of cultures through our carefully crafted dishes in Dubai.',
+  title: 'Chef Rina - Authentic Russian Cuisine in Dubai',
+  description: 'Experience authentic Russian cuisine in Dubai with Chef Rina. Traditional dishes, catering services, and unforgettable dining experiences.',
 }
 
 export default function RootLayout({

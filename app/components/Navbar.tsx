@@ -6,11 +6,11 @@ import { motion } from 'framer-motion'
 import { AnimatePresence } from 'framer-motion'
 
 const navigation = [
-  { name: 'Home', href: '#home' },
-  { name: 'About us', href: '#about' },
-  { name: 'Catering', href: '#catering' },
-  { name: 'Careers', href: '#careers' },
-  { name: 'Contact us', href: '#contact' },
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about' },
+  { name: 'Menu', href: '#menu' },
+  { name: 'Services', href: '#services' },
+  { name: 'Contact', href: '#contact' }
 ]
 
 const languages = [
@@ -32,9 +32,7 @@ export default function Navbar() {
   }, [])
 
   return (
-    <header className={`fixed w-full top-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white shadow-md' : 'bg-transparent'
-    }`}>
+    <header className="fixed w-full top-0 z-50 bg-white shadow-md">
       <div className="container-custom">
         <nav className="flex items-center justify-between py-4">
           {/* Logo */}

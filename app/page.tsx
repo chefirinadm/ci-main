@@ -5,6 +5,7 @@ import Services from './sections/Services'
 import Taste from './sections/Taste'
 import ContactSection from './components/ContactSection'
 import BestSellers from './sections/BestSellers'
+import PlatformReviews from './sections/PlatformReviews'
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Menu />
       <BestSellers />
       <Services />
+      <PlatformReviews />
       <Taste />
       <ContactSection showHeader={true} hideMap={false} />
     </main>
