@@ -2,7 +2,7 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp, FaPhone, FaEnvelope } from 'react-icons/fa'
+import { FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp, FaPhone, FaEnvelope, FaCcVisa, FaCcMastercard } from 'react-icons/fa'
 import { IoLocationSharp } from 'react-icons/io5'
 
 const quickLinks = [
@@ -189,20 +189,8 @@ export default function Footer() {
             </p>
             {/* Payment Methods */}
             <div className="flex items-center gap-4">
-              <Image
-                src="/images/visa.png"
-                alt="Visa"
-                width={50}
-                height={30}
-                className="object-contain"
-              />
-              <Image
-                src="/images/mastercard.png"
-                alt="Mastercard"
-                width={50}
-                height={30}
-                className="object-contain"
-              />
+              <FaCcVisa className="w-12 h-12 text-white" />
+              <FaCcMastercard className="w-12 h-12 text-white" />
             </div>
           </div>
         </motion.div>
