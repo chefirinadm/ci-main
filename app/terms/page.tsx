@@ -1,7 +1,6 @@
 'use client'
 import PageBanner from '../components/PageBanner'
 import { motion } from 'framer-motion'
-import type { Metadata } from 'next'
 
 const sections = [
   {
@@ -68,18 +67,6 @@ Chef Irina Restaurant LLC offers Russian cuisine in Dubai. Our website allows cu
 Your use of our website indicates acceptance of these Terms and Conditions. We appreciate your interest in Chef Irina Restaurant LLC.`
   }
 ]
-
-export const metadata: Metadata = {
-  title: 'Terms & Conditions - Chef Irina Restaurant Dubai',
-  description: 'Read our terms and conditions for dining, delivery, and catering services at Chef Irina Restaurant Dubai. Learn about our policies and customer agreements.',
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: 'https://www.chefirinauae.com/terms',
-  },
-}
 
 export default function Terms() {
   return (

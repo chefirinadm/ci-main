@@ -21,14 +21,43 @@ export default function ContactSection({ showHeader = true, hideMap = false }: C
     "Other"
   ];
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitStatus('idle');
+
+    const formData = new FormData(e.currentTarget);
+    const data = {
+      name: `${formData.get('firstName')} ${formData.get('lastName')}`,
+      email: formData.get('email'),
+      subject: selectedSubject || 'General Inquiry',
+      message: `
+Phone: ${formData.get('phone')}
+Message: ${formData.get('message')}
+      `,
+    };
 
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      setSubmitStatus('success');
+      const response = await fetch('/api/send', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setSubmitStatus('success');
+        // Reset form
+        (e.target as HTMLFormElement).reset();
+        setSelectedSubject('');
+      } else {
+        throw new Error(result.error || 'Failed to send message');
+      }
     } catch (error) {
+      console.error('Error sending message:', error);
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -214,6 +243,17 @@ export default function ContactSection({ showHeader = true, hideMap = false }: C
                 className="p-4 bg-green-50 border border-green-200 rounded-md text-green-600 text-center"
               >
                 Message sent successfully! We'll get back to you soon.
+              </motion.div>
+            )}
+
+            {/* Error Message */}
+            {submitStatus === 'error' && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-4 bg-red-50 border border-red-200 rounded-md text-red-600 text-center"
+              >
+                Failed to send message. Please try again later.
               </motion.div>
             )}
           </form>
