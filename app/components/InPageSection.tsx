@@ -18,6 +18,7 @@ interface InPageSectionProps {
   button?: {
     text: string
     href: string
+    onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void
   }
   fullWidth?: boolean
   hasBackgroundCarousel?: boolean
@@ -125,14 +126,16 @@ export default function InPageSection({
                 transition={{ delay: 0.2 }}
                 className="mt-12"
               >
-                <a
-                  href={button.href}
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#1E1E4B] rounded-full
-                    hover:bg-white/90 transition-colors duration-300 text-lg font-medium"
+                <motion.button
+                  onClick={button.onClick}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex items-center gap-2 px-8 py-4 bg-[#1E1E4B] text-white rounded-full
+                    hover:bg-[#1E1E4B]/90 transition-colors duration-300 text-lg font-medium"
                 >
                   {button.text}
-                  <span>→</span>
-                </a>
+                  <span className="transform transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </motion.button>
               </motion.div>
             )}
           </motion.div>
@@ -169,14 +172,16 @@ export default function InPageSection({
                   transition={{ delay: 0.2 }}
                   className="mt-12"
                 >
-                  <a
-                    href={button.href}
+                  <motion.button
+                    onClick={button.onClick}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
                     className="inline-flex items-center gap-2 px-8 py-4 bg-[#1E1E4B] text-white rounded-full
-                      hover:bg-[#1E1E4B]/90 transition-colors duration-300 text-lg"
+                      hover:bg-[#1E1E4B]/90 transition-colors duration-300 text-lg font-medium"
                   >
                     {button.text}
-                    <span>→</span>
-                  </a>
+                    <span className="transform transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  </motion.button>
                 </motion.div>
               )}
             </motion.div>

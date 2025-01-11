@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { motion, useAnimation, AnimatePresence } from 'framer-motion'
 import { GiCookingPot, GiBowlOfRice, GiCook, GiKnifeFork, GiCoffeeCup } from 'react-icons/gi'
 import { IoRestaurant } from 'react-icons/io5'
+import useMenuRedirect from '../hooks/useMenuRedirect'
+import RedirectModal from '../components/RedirectModal'
 
 const titles = [
   {
@@ -96,6 +98,7 @@ const foodIcons = [
 export default function Hero() {
   const controls = useAnimation()
   const [currentIndex, setCurrentIndex] = useState(0)
+  const { showRedirectModal, setShowRedirectModal, handleMenuClick } = useMenuRedirect()
   
   const locations = [
     { name: 'Arjan', delay: 0 },
@@ -320,7 +323,8 @@ export default function Hero() {
                 transition={{ delay: 0.6, duration: 0.8 }}
               >
                 <motion.a
-                  href="#menu"
+                  href="https://arjan.chef-irina.com/"
+                  onClick={handleMenuClick}
                   whileHover={{ 
                     scale: 1.05,
                     boxShadow: "0 20px 40px -15px rgba(30, 30, 75, 0.25)"
@@ -465,6 +469,11 @@ export default function Hero() {
           />
         </motion.div>
       </motion.div>
+
+      <RedirectModal 
+        isOpen={showRedirectModal} 
+        onClose={() => setShowRedirectModal(false)} 
+      />
     </section>
   )
 } 

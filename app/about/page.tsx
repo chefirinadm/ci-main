@@ -4,7 +4,8 @@ import InPageSection from '../components/InPageSection'
 import PlatformReviews from '../sections/PlatformReviews'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import Link from 'next/link'
+import useMenuRedirect from '../hooks/useMenuRedirect'
+import RedirectModal from '../components/RedirectModal'
 
 const ResponsiveSquareImage = ({ src, alt }: { src: string; alt: string }) => {
   return (
@@ -25,6 +26,8 @@ const ResponsiveSquareImage = ({ src, alt }: { src: string; alt: string }) => {
 }
 
 export default function About() {
+  const { showRedirectModal, setShowRedirectModal, handleMenuClick } = useMenuRedirect()
+
   return (
     <main>
       <PageBanner
@@ -42,7 +45,8 @@ export default function About() {
         ]}
         button={{
           text: "View our menu",
-          href: "/menu"
+          href: "https://arjan.chef-irina.com/",
+          onClick: handleMenuClick
         }}
         className="text-center"
         fullWidth={true}
@@ -58,15 +62,17 @@ export default function About() {
                 Step inside the gastronomic universe of Chef Irina Restaurant, where each dish is a carefully crafted narrative of flavours, harmoniously blending the world's diverse culinary traditions. Our epicurean haven is not just a restaurant but a gateway into an intricate dance of tastes from various corners of the globe.
               </p>
               <div className="flex justify-end">
-                <Link 
-                  href="/menu"
+                <motion.button
+                  onClick={handleMenuClick}
                   className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   View our menu
                   <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
-                </Link>
+                </motion.button>
               </div>
             </motion.div>
             <motion.div className="flex justify-end w-fit">
@@ -95,15 +101,17 @@ export default function About() {
                 Feel the homely embrace of Slavic comfort food as we guide you through the endearing hearths of Slavic homes. The star here is our delicious pierogi, with each dough pocket enveloping a delightful story of heritage and tradition. Allow our comforting Slavic flavors to transport you back in time, evoking a sense of nostalgia with each mouthful.
               </p>
               <div className="flex justify-start">
-                <Link 
-                  href="/menu"
+                <motion.button
+                  onClick={handleMenuClick}
                   className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   View our menu
                   <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
-                </Link>
+                </motion.button>
               </div>
             </motion.div>
           </div>
@@ -120,15 +128,17 @@ export default function About() {
                 Discover the nuanced artistry of Japan's culinary heritage with our finely crafted sushi. Each roll is a symphony of balance and perfection, combining fresh ingredients in an elegant showcase of taste and visual delight. Allow our sushi to guide you through Japan's rich gastronomic tapestry, each piece an embodiment of the profound respect for ingredients and technique.
               </p>
               <div className="flex justify-end">
-                <Link 
-                  href="/menu"
+                <motion.button
+                  onClick={handleMenuClick}
                   className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   View our menu
                   <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
-                </Link>
+                </motion.button>
               </div>
             </motion.div>
             <motion.div className="flex justify-end">
@@ -157,15 +167,17 @@ export default function About() {
                 We invite you to journey through the fabled Silk Road with our Central Asian specialties. Experience a sensory adventure with our succulent lamb skewers, their robust flavours narrating the captivating tales of ancient spice routes. Each mouthful is a delightful exploration of the vivid flavours and cultural richness that has traversed this historic trade route.
               </p>
               <div className="flex justify-start">
-                <Link 
-                  href="/menu"
+                <motion.button
+                  onClick={handleMenuClick}
                   className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   View our menu
                   <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
-                </Link>
+                </motion.button>
               </div>
             </motion.div>
           </div>
@@ -182,15 +194,17 @@ export default function About() {
                 At Chef Irina Restaurant, we are passionate about turning your special occasions into unforgettable culinary spectacles. Be it a joyous birthday, a romantic wedding, intellectual corporate gatherings or intimate family dinners, we promise to create a bespoke gastronomic adventure that delights and impresses. Each of our carefully curated dishes is a testament to our passion for food and our dedication to making your events memorable.
               </p>
               <div className="flex justify-end">
-                <Link 
-                  href="/menu"
+                <motion.button
+                  onClick={handleMenuClick}
                   className="inline-flex items-center px-6 py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   View our menu
                   <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
-                </Link>
+                </motion.button>
               </div>
             </motion.div>
             <motion.div className="flex justify-end">
@@ -205,6 +219,10 @@ export default function About() {
 
       {/* Platform Reviews Section */}
       <PlatformReviews />
+      <RedirectModal 
+        isOpen={showRedirectModal} 
+        onClose={() => setShowRedirectModal(false)} 
+      />
     </main>
   )
 } 
