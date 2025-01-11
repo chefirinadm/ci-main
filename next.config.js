@@ -9,7 +9,10 @@ const nextConfig = {
         hostname: 'images.unsplash.com',
       }
     ],
-    unoptimized: true,
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 60,
+    deviceSizes: [320, 420, 768, 1024, 1200],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256],
   },
   webpack: (config) => {
     config.resolve.alias = {
@@ -18,6 +21,15 @@ const nextConfig = {
     }
     return config
   },
+  experimental: {
+    optimizeCss: false,
+  },
+  compiler: {
+    removeConsole: process.env.NODE_ENV === 'production',
+  },
+  poweredByHeader: false,
+  compress: true,
+  reactStrictMode: true,
 }
 
 module.exports = nextConfig 

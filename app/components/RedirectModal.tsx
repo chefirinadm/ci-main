@@ -16,13 +16,15 @@ export default function RedirectModal({ isOpen, onClose }: RedirectModalProps) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/30 backdrop-blur-md z-50 flex items-center justify-center p-4"
+        onClick={onClose}
+        className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] flex items-center justify-center p-4 overflow-y-auto min-h-[100vh] min-h-[100dvh]"
       >
         <motion.div
-          initial={{ scale: 0.9, opacity: 0, y: 20 }}
+          initial={{ scale: 0.95, opacity: 0, y: 20 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
-          exit={{ scale: 0.9, opacity: 0, y: 20 }}
-          className="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl relative overflow-hidden"
+          exit={{ scale: 0.95, opacity: 0, y: 20 }}
+          onClick={(e) => e.stopPropagation()}
+          className="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl relative overflow-hidden my-auto mx-auto"
         >
           {/* Background Pattern */}
           <div className="absolute inset-0 opacity-5">
@@ -38,7 +40,8 @@ export default function RedirectModal({ isOpen, onClose }: RedirectModalProps) {
                 alt="Chef Irina Logo"
                 width={150}
                 height={50}
-                className="h-12 w-auto"
+                className="h-12 w-auto object-contain"
+                priority
               />
             </div>
 

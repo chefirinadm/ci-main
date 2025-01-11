@@ -12,13 +12,14 @@ const titilliumWeb = Titillium_Web({
 })
 
 export const metadata: Metadata = {
-  title: 'Chef Irina - Authentic Slavic & Japanese Restaurant Dubai',
+  metadataBase: new URL('https://www.chefirinauae.com'),
+  title: 'Chef Irina - Best Slavic & Japanese Restaurant in Dubai | Authentic Cuisine',
   description: 'Discover authentic Slavic, Japanese & Mediterranean cuisine at Chef Irina Restaurant Dubai. Enjoy traditional dishes and warm dining atmosphere at our Al Barsha, Business Bay & JLT locations.',
   keywords: 'Chef Irina Restaurant, Dubai restaurants, Slavic food Dubai, Japanese cuisine, Uzbek food, Mediterranean restaurant, Dubai catering, Al Barsha restaurants, Business Bay dining, JLT restaurants, authentic Japanese food, traditional Slavic cuisine, best restaurant Dubai',
   openGraph: {
-    title: 'Chef Irina - Authentic Slavic & Japanese Restaurant Dubai',
+    title: 'Chef Irina - Best Slavic & Japanese Restaurant in Dubai | Authentic Cuisine',
     description: 'Discover authentic Slavic, Japanese & Mediterranean cuisine at Chef Irina Restaurant Dubai. Enjoy traditional dishes and warm dining atmosphere.',
-    url: 'https://chefirinauae.com',
+    url: 'https://www.chefirinauae.com',
     siteName: 'Chef Irina Restaurant',
     images: [
       {
@@ -46,28 +47,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Chef Irina - Authentic Slavic & Japanese Restaurant Dubai',
+    title: 'Chef Irina - Best Slavic & Japanese Restaurant in Dubai | Authentic Cuisine',
     description: 'Discover authentic Slavic, Japanese & Mediterranean cuisine at Chef Irina Restaurant Dubai.',
     images: ['/images/og-image.jpg'],
   },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
+      { url: '/icon.png', sizes: '32x32', type: 'image/png' }
     ],
-    apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
-    other: [
-      {
-        rel: 'mask-icon',
-        url: '/safari-pinned-tab.svg',
-        color: '#2B3674'
-      }
-    ]
+    apple: { url: '/apple-icon.png' }
   },
   verification: {
     google: 'YOUR_GOOGLE_VERIFICATION_CODE',
