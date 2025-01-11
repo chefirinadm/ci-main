@@ -12,8 +12,8 @@ const titilliumWeb = Titillium_Web({
 })
 
 export const metadata: Metadata = {
-  title: 'Chef Irina Restaurant - Authentic Slavic, Russian & Mediterranean Cuisine in Dubai',
-  description: 'Experience authentic Slavic, Russian, Uzbek, and Mediterranean cuisine at Chef Irina Restaurant in Dubai. Enjoy traditional dishes, catering services, and a warm dining atmosphere in our Al Barsha, Business Bay, and JLT locations.',
+  title: 'Chef Irina - Authentic Slavic & Russian Restaurant Dubai',
+  description: 'Discover authentic Slavic, Russian & Mediterranean cuisine at Chef Irina Restaurant Dubai. Enjoy traditional dishes and warm dining atmosphere at our Al Barsha, Business Bay & JLT locations.',
   keywords: 'Chef Irina Restaurant, Dubai restaurants, Slavic food Dubai, Russian cuisine, Uzbek food, Mediterranean restaurant, Dubai catering, Al Barsha restaurants, Business Bay dining, JLT restaurants, authentic Russian food, traditional Slavic cuisine, best restaurant Dubai',
   openGraph: {
     title: 'Chef Irina Restaurant - Authentic Slavic, Russian & Mediterranean Cuisine in Dubai',
@@ -49,9 +49,23 @@ export const metadata: Metadata = {
     images: ['/images/og-image.jpg'],
   },
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
-    apple: '/apple-touch-icon.png',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+    other: [
+      {
+        rel: 'mask-icon',
+        url: '/safari-pinned-tab.svg',
+        color: '#2B3674'
+      }
+    ]
   },
   verification: {
     google: 'YOUR_GOOGLE_VERIFICATION_CODE',
