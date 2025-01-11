@@ -92,10 +92,8 @@ const RatingStars = ({ rating, isHovered }: { rating: number, isHovered: boolean
               key={index}
               variants={starAnimationVariants}
               initial="initial"
-              animate="animate"
-              custom={index}
-              whileHover="hover"
               animate={isHovered ? "hover" : "animate"}
+              custom={index}
             >
               <FaStar className="text-orange-400 w-5 h-5" />
             </motion.div>
@@ -106,10 +104,8 @@ const RatingStars = ({ rating, isHovered }: { rating: number, isHovered: boolean
               key={index}
               variants={starAnimationVariants}
               initial="initial"
-              animate="animate"
-              custom={index}
-              whileHover="hover"
               animate={isHovered ? "hover" : "animate"}
+              custom={index}
             >
               <FaStarHalf className="text-orange-400 w-5 h-5" />
             </motion.div>
@@ -120,10 +116,8 @@ const RatingStars = ({ rating, isHovered }: { rating: number, isHovered: boolean
             key={index}
             variants={starAnimationVariants}
             initial="initial"
-            animate="animate"
-            custom={index}
-            whileHover="hover"
             animate={isHovered ? "hover" : "animate"}
+            custom={index}
           >
             <FaStar className="text-gray-200 w-5 h-5" />
           </motion.div>
