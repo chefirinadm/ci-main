@@ -119,7 +119,7 @@ export default function Hero() {
   }, [controls])
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
+    <section id="home" className="relative min-h-[calc(100vh-80px)] flex items-center overflow-hidden">
       {/* Background Gradient */}
       <div className="absolute inset-0">
         <div 
@@ -167,7 +167,7 @@ export default function Hero() {
       {foodIcons.map(({ Icon, position, size, delay, rotate }, index) => (
         <motion.div
           key={index}
-          className="absolute text-primary/30"
+          className="absolute text-primary/30 hidden md:block z-[1]"
           style={{
             left: position.x,
             top: position.y,
@@ -189,15 +189,52 @@ export default function Hero() {
         </motion.div>
       ))}
 
-      <div className="container-custom relative z-10">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="max-w-2xl">
-            {/* Keep your existing location badge code */}
+      <div className="container-custom relative z-[2]">
+        <div className="flex flex-col md:grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+          {/* Mobile-first layout with reordered sections */}
+          
+          {/* Image Section - First on mobile */}
+          <div className="relative order-1 md:order-2 w-full">
+            <motion.div 
+              className="relative aspect-square max-w-[240px] sm:max-w-[280px] md:max-w-none mx-auto md:mx-0"
+              whileHover={{ 
+                scale: 1.02,
+                rotateX: 5,
+                rotateY: 5
+              }}
+              animate={{
+                rotateX: [0, 2, 0],
+                rotateY: [0, 2, 0],
+              }}
+              style={{ perspective: 1000 }}
+              transition={{ 
+                type: "spring", 
+                stiffness: 400, 
+                damping: 30,
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-white/90 rounded-full blur-2xl scale-95 -z-10" />
+              <Image
+                src="/images/chef-irina.png"
+                alt="Chef Irina"
+                fill
+                className="object-contain scale-110 hover:scale-105 transition-transform duration-500"
+                priority
+              />
+            </motion.div>
+          </div>
+
+          {/* Content Section */}
+          <div className="max-w-2xl w-full order-2 md:order-1 px-4 md:px-0 flex flex-col items-center md:items-start">
+            {/* Location Badge */}
             <motion.div 
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white/80 backdrop-blur-sm rounded-full text-gray-600 mb-8 shadow-sm hover:shadow-md transition-all relative group"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 md:px-6 py-2 md:py-3 bg-white/80 backdrop-blur-sm rounded-full text-gray-600 mb-6 md:mb-8 shadow-sm hover:shadow-md transition-all relative group text-xs sm:text-sm md:text-base"
             >
               <motion.div
                 animate={{ rotate: [0, 360] }}
@@ -246,8 +283,8 @@ export default function Hero() {
               </div>
             </motion.div>
 
-            {/* Enhanced Title Animation */}
-            <div className="mb-4 relative h-[240px] md:h-[280px]">
+            {/* Title Section */}
+            <div className="mb-4 relative h-[180px] sm:h-[200px] md:h-[240px] w-full text-center md:text-left">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentIndex}
@@ -258,7 +295,7 @@ export default function Hero() {
                   className="absolute w-full"
                 >
                   <motion.h1 
-                    className="text-5xl md:text-6xl xl:text-7xl font-bold leading-tight text-primary mb-6"
+                    className="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight text-primary mb-3 sm:mb-4 md:mb-6"
                   >
                     <div className="overflow-hidden">
                       <motion.span 
@@ -270,7 +307,6 @@ export default function Hero() {
                         {titles[currentIndex].main}
                       </motion.span>
                     </div>
-
                     <div className="overflow-hidden">
                       <motion.span 
                         className="block"
@@ -284,7 +320,7 @@ export default function Hero() {
                   </motion.h1>
 
                   <motion.p 
-                    className="text-xl text-gray-600 mb-4 leading-relaxed max-w-xl"
+                    className="text-sm sm:text-base md:text-xl text-gray-600 mb-4 sm:mb-6 md:mb-8 leading-relaxed max-w-xl mx-auto md:mx-0"
                   >
                     {titles[currentIndex].description.split(' ').map((word, i) => (
                       <motion.span
@@ -302,154 +338,110 @@ export default function Hero() {
                       </motion.span>
                     ))}
                   </motion.p>
-                </motion.div>
-              </AnimatePresence>
 
-              <motion.div
-                className="absolute -inset-1 bg-primary/5 rounded-lg blur"
-                animate={{
-                  opacity: [0, 0.1, 0],
-                  scale: [0.9, 1, 0.9],
-                }}
-                transition={{ duration: 3, repeat: Infinity }}
-              />
-            </div>
-
-            {/* Button and Navigation - Updated margin-top */}
-            <div className="flex items-center gap-6 mt-8">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.8 }}
-              >
-                <motion.a
-                  href="https://arjan.chef-irina.com/"
-                  onClick={handleMenuClick}
-                  whileHover={{ 
-                    scale: 1.05,
-                    boxShadow: "0 20px 40px -15px rgba(30, 30, 75, 0.25)"
-                  }}
-                  whileTap={{ scale: 0.95 }}
-                  className="group relative inline-flex items-center gap-3 bg-primary text-white px-8 py-4 rounded-full 
-                            transition-all cursor-pointer select-none"
-                >
-                  {/* Button content */}
-                  <div className="relative z-10 flex items-center gap-3">
-                    <span className="font-semibold text-lg">View menu</span>
-                    
-                    {/* Arrow icon */}
-                    <motion.div
-                      animate={{ x: [0, 4, 0] }}
-                      transition={{
-                        duration: 1.5,
-                        repeat: Infinity,
-                        ease: "easeInOut"
-                      }}
-                    >
-                      <svg 
-                        width="24" 
-                        height="24" 
-                        viewBox="0 0 24 24" 
-                        fill="none" 
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="transform group-hover:translate-x-1 transition-transform duration-200"
+                  {/* Navigation dots */}
+                  <div className="flex justify-center md:justify-start gap-1 sm:gap-1.5 md:gap-2 mb-4 sm:mb-6 md:mb-8">
+                    {titles.map((_, index) => (
+                      <motion.div
+                        key={index}
+                        className="h-1 rounded-full bg-primary/20 overflow-hidden"
+                        style={{ width: 24 }}
                       >
-                        <path 
-                          d="M5 12H19M19 12L12 5M19 12L12 19" 
-                          stroke="currentColor" 
-                          strokeWidth="2.5" 
-                          strokeLinecap="round" 
-                          strokeLinejoin="round"
+                        <motion.div
+                          className="h-full bg-primary"
+                          initial={{ scaleX: 0 }}
+                          animate={{ 
+                            scaleX: index === currentIndex ? 1 : 0,
+                            transition: index === currentIndex ? {
+                              duration: 5,
+                              ease: "linear"
+                            } : { duration: 0.3 }
+                          }}
+                          style={{ originX: 0 }}
                         />
-                      </svg>
+                      </motion.div>
+                    ))}
+                  </div>
+
+                  {/* View Menu Button */}
+                  <div className="flex justify-center md:justify-start">
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.6, duration: 0.8 }}
+                    >
+                      <motion.a
+                        href="https://arjan.chef-irina.com/"
+                        onClick={handleMenuClick}
+                        whileHover={{ 
+                          scale: 1.05,
+                          boxShadow: "0 20px 40px -15px rgba(30, 30, 75, 0.25)"
+                        }}
+                        whileTap={{ scale: 0.95 }}
+                        className="group relative inline-flex items-center gap-1.5 sm:gap-2 md:gap-3 bg-primary text-white px-4 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-4 rounded-full 
+                                  transition-all cursor-pointer select-none text-sm sm:text-base md:text-lg"
+                      >
+                        {/* Button content */}
+                        <div className="relative z-10 flex items-center gap-3">
+                          <span className="font-semibold text-lg">View menu</span>
+                          
+                          {/* Arrow icon */}
+                          <motion.div
+                            animate={{ x: [0, 4, 0] }}
+                            transition={{
+                              duration: 1.5,
+                              repeat: Infinity,
+                              ease: "easeInOut"
+                            }}
+                          >
+                            <svg 
+                              width="24" 
+                              height="24" 
+                              viewBox="0 0 24 24" 
+                              fill="none" 
+                              xmlns="http://www.w3.org/2000/svg"
+                              className="transform group-hover:translate-x-1 transition-transform duration-200"
+                            >
+                              <path 
+                                d="M5 12H19M19 12L12 5M19 12L12 19" 
+                                stroke="currentColor" 
+                                strokeWidth="2.5" 
+                                strokeLinecap="round" 
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          </motion.div>
+                        </div>
+
+                        {/* Button effects */}
+                        <div className="absolute inset-0 overflow-hidden rounded-full z-0">
+                          <motion.div
+                            className="w-[200%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-45 absolute"
+                            animate={{ x: ['-100%', '100%'] }}
+                            transition={{
+                              duration: 2.5,
+                              repeat: Infinity,
+                              ease: "easeInOut",
+                              repeatDelay: 0.5
+                            }}
+                          />
+                        </div>
+                        <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 
+                                      transition-opacity duration-300 bg-gradient-to-r from-white/0 
+                                      via-white/10 to-white/0 z-0" />
+                      </motion.a>
                     </motion.div>
                   </div>
-
-                  {/* Button effects */}
-                  <div className="absolute inset-0 overflow-hidden rounded-full z-0">
-                    <motion.div
-                      className="w-[200%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-45 absolute"
-                      animate={{ x: ['-100%', '100%'] }}
-                      transition={{
-                        duration: 2.5,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                        repeatDelay: 0.5
-                      }}
-                    />
-                  </div>
-                  <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 
-                                transition-opacity duration-300 bg-gradient-to-r from-white/0 
-                                via-white/10 to-white/0 z-0" />
-                </motion.a>
-              </motion.div>
-
-              {/* Navigation dots */}
-              <div className="flex gap-2">
-                {titles.map((_, index) => (
-                  <motion.div
-                    key={index}
-                    className="h-1 rounded-full bg-primary/20 overflow-hidden"
-                    style={{ width: 24 }}
-                  >
-                    <motion.div
-                      className="h-full bg-primary"
-                      initial={{ scaleX: 0 }}
-                      animate={{ 
-                        scaleX: index === currentIndex ? 1 : 0,
-                        transition: index === currentIndex ? {
-                          duration: 5,
-                          ease: "linear"
-                        } : { duration: 0.3 }
-                      }}
-                      style={{ originX: 0 }}
-                    />
-                  </motion.div>
-                ))}
-              </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
-          </div>
-
-          {/* Keep your existing right image section */}
-          <div className="hidden md:block relative">
-            <motion.div 
-              className="relative w-full aspect-square"
-              whileHover={{ 
-                scale: 1.02,
-                rotateX: 5,
-                rotateY: 5
-              }}
-              animate={{
-                rotateX: [0, 2, 0],
-                rotateY: [0, 2, 0],
-              }}
-              style={{
-                perspective: 1000,
-              }}
-              transition={{ 
-                type: "spring", 
-                stiffness: 400, 
-                damping: 30,
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-white/90 rounded-full blur-2xl scale-95 -z-10" />
-              <Image
-                src="/images/chef-irina.png"
-                alt="Chef Irina"
-                fill
-                className="object-contain scale-110 hover:scale-105 transition-transform duration-500"
-                priority
-              />
-            </motion.div>
           </div>
         </div>
       </div>
 
+      {/* Scroll Indicator */}
       <motion.div 
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 z-[1]"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1 }}

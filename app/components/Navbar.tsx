@@ -1,151 +1,118 @@
 'use client'
-import { useState, useEffect } from 'react'
-import Link from 'next/link'
+
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
-import { AnimatePresence } from 'framer-motion'
+import Link from 'next/link'
 import useMenuRedirect from '../hooks/useMenuRedirect'
 import RedirectModal from './RedirectModal'
-
-const navigation = [
-  { name: 'Home', href: '/' },
-  { name: 'About', href: '/about' },
-  { name: 'Menu', href: 'https://arjan.chef-irina.com/' },
-  { name: 'Services', href: '/services' },
-  { name: 'Contact', href: '/contact' }
-]
-
-const languages = [
-  { code: 'en', label: 'English' },
-  { code: 'ru', label: 'Русский' },
-]
+import { RiMenu3Line, RiCloseLine } from 'react-icons/ri'
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [currentLang, setCurrentLang] = useState('en')
-  const [isLangOpen, setIsLangOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
   const { showRedirectModal, setShowRedirectModal, handleMenuClick } = useMenuRedirect()
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  const menuItems = [
+    { href: '/', text: 'Home' },
+    { href: '/about', text: 'About' },
+    { href: '/services', text: 'Services' },
+    { href: 'https://arjan.chef-irina.com/', text: 'Menu', onClick: handleMenuClick },
+    { href: '/career', text: 'Career' },
+    { href: '/contact', text: 'Contact' },
+  ]
 
   return (
-    <>
-      <header className="fixed w-full top-0 z-50 bg-white shadow-md">
-        <div className="container-custom">
-          <nav className="flex items-center justify-between py-4">
-            {/* Logo */}
-            <Link href="/" className="flex-shrink-0">
-              <Image
-                src="/images/logo-ci.png"
-                alt="Chef Irina Logo"
-                width={200}
-                height={66}
-                className="h-16 w-auto"
+    <nav className="fixed top-0 left-0 right-0 h-20 bg-white/80 backdrop-blur-lg z-50 shadow-sm">
+      <div className="container-custom h-full">
+        <div className="flex items-center justify-between h-full">
+          {/* Logo */}
+          <Link href="/" className="relative">
+            <Image
+              src="/images/logo-ci.png"
+              alt="Chef Irina"
+              width={140}
+              height={48}
+              className="w-auto h-12"
+            />
+          </Link>
+
+          {/* Desktop Menu */}
+          <div className="hidden md:flex items-center gap-8">
+            {menuItems.map((item) => (
+              <Link
+                key={item.text}
+                href={item.href}
+                onClick={item.onClick}
+                className="text-gray-600 hover:text-primary transition-colors relative group"
+              >
+                {item.text}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+              </Link>
+            ))}
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="p-2 text-gray-600 hover:text-primary transition-colors md:hidden"
+          >
+            {isOpen ? (
+              <RiCloseLine size={28} />
+            ) : (
+              <RiMenu3Line size={28} />
+            )}
+          </button>
+
+          {/* Mobile Menu Overlay */}
+          <AnimatePresence>
+            {isOpen && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="fixed inset-0 bg-black/50 z-40 md:hidden"
+                onClick={() => setIsOpen(false)}
               />
-            </Link>
+            )}
+          </AnimatePresence>
 
-            {/* Phone Number - New positioning */}
-            <a 
-              href="tel:+971585519990"
-              className="hidden lg:flex items-center gap-2 px-6 py-2.5 bg-primary/5 rounded-full hover:bg-primary/10 transition-colors"
-            >
-              <Image 
-                src="/images/phone.svg" 
-                alt="Phone" 
-                width={20} 
-                height={20} 
-                className="w-5 h-5"
-              />
-              <span className="font-medium text-primary whitespace-nowrap">+971 58 551 9990</span>
-            </a>
-
-            {/* Navigation Links and Language Selector */}
-            <div className="hidden md:flex items-center gap-8">
-              {/* Navigation Links - Updated styling */}
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={item.name === 'Menu' ? handleMenuClick : undefined}
-                  className="text-[18px] font-medium text-primary hover:text-primary relative group"
-                >
-                  {item.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
-                </Link>
-              ))}
-
-              {/* Language Selector */}
-              <div className="relative">
-                <button
-                  onClick={() => setIsLangOpen(!isLangOpen)}
-                  className="flex items-center gap-2 text-[18px] font-medium text-primary hover:text-primary/80 transition-colors px-3 py-1 rounded-full hover:bg-primary/5"
-                >
-                  {currentLang.toUpperCase()}
-                  <motion.svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 12 12"
-                    fill="none"
-                    animate={{ rotate: isLangOpen ? 180 : 0 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <path
-                      d="M2.5 4.5L6 8L9.5 4.5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </motion.svg>
-                </button>
-
-                {/* Language Dropdown */}
-                <AnimatePresence>
-                  {isLangOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      className="absolute top-full right-0 mt-2 bg-white rounded-lg shadow-lg py-2 min-w-[120px]"
+          {/* Mobile Menu Panel */}
+          <AnimatePresence>
+            {isOpen && (
+              <motion.div
+                initial={{ x: '100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '100%' }}
+                transition={{ type: 'tween', duration: 0.3 }}
+                className="fixed top-20 right-0 bottom-0 w-64 bg-white shadow-xl z-50 md:hidden"
+                style={{ backgroundColor: 'white' }}
+              >
+                <div className="flex flex-col py-6 bg-white h-full">
+                  {menuItems.map((item) => (
+                    <Link
+                      key={item.text}
+                      href={item.href}
+                      onClick={(e) => {
+                        setIsOpen(false)
+                        item.onClick?.(e)
+                      }}
+                      className="px-6 py-3 text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors bg-white"
                     >
-                      {languages.map((lang) => (
-                        <button
-                          key={lang.code}
-                          onClick={() => {
-                            setCurrentLang(lang.code)
-                            setIsLangOpen(false)
-                          }}
-                          className={`w-full text-left px-4 py-2 text-sm hover:bg-primary/5 transition-colors ${
-                            currentLang === lang.code ? 'text-primary font-medium' : 'text-gray-600'
-                          }`}
-                        >
-                          {lang.label}
-                        </button>
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button className="md:hidden p-2">
-              <span className="sr-only">Open menu</span>
-              {/* Add your menu icon here */}
-            </button>
-          </nav>
+                      {item.text}
+                    </Link>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
-      </header>
+      </div>
+
       <RedirectModal 
         isOpen={showRedirectModal} 
         onClose={() => setShowRedirectModal(false)} 
       />
-    </>
+    </nav>
   )
 } 
