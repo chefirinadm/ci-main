@@ -2,7 +2,7 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp, FaPhone, FaEnvelope, FaCcVisa, FaCcMastercard } from 'react-icons/fa'
+import { FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp, FaPhone, FaEnvelope, FaCcVisa, FaCcMastercard, FaLinkedin } from 'react-icons/fa'
 import { IoLocationSharp } from 'react-icons/io5'
 
 const quickLinks = [
@@ -28,6 +28,11 @@ const socialLinks = [
     name: 'TikTok',
     href: 'https://www.tiktok.com/@chefirina',
     icon: FaTiktok,
+  },
+  {
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/chef-irina-restaurant',
+    icon: FaLinkedin,
   },
 ]
 

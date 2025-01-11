@@ -8,7 +8,7 @@ const bestSellers = [
   {
     title: "Beef Stroganoff",
     description: "Tender strips of beef in a rich mushroom cream sauce, served with creamy mashed potatoes",
-    image: "/images/food/01_Borsh.JPG",
+    image: "/images/food/02_BeefStroganoff.JPG",
     category: "Main Course",
     price: "24 AED"
   },
