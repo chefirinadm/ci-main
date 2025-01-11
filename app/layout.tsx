@@ -12,12 +12,12 @@ const titilliumWeb = Titillium_Web({
 })
 
 export const metadata: Metadata = {
-  title: 'Chef Irina - Authentic Slavic & Russian Restaurant Dubai',
-  description: 'Discover authentic Slavic, Russian & Mediterranean cuisine at Chef Irina Restaurant Dubai. Enjoy traditional dishes and warm dining atmosphere at our Al Barsha, Business Bay & JLT locations.',
-  keywords: 'Chef Irina Restaurant, Dubai restaurants, Slavic food Dubai, Russian cuisine, Uzbek food, Mediterranean restaurant, Dubai catering, Al Barsha restaurants, Business Bay dining, JLT restaurants, authentic Russian food, traditional Slavic cuisine, best restaurant Dubai',
+  title: 'Chef Irina - Authentic Slavic & Japanese Restaurant Dubai',
+  description: 'Discover authentic Slavic, Japanese & Mediterranean cuisine at Chef Irina Restaurant Dubai. Enjoy traditional dishes and warm dining atmosphere at our Al Barsha, Business Bay & JLT locations.',
+  keywords: 'Chef Irina Restaurant, Dubai restaurants, Slavic food Dubai, Japanese cuisine, Uzbek food, Mediterranean restaurant, Dubai catering, Al Barsha restaurants, Business Bay dining, JLT restaurants, authentic Japanese food, traditional Slavic cuisine, best restaurant Dubai',
   openGraph: {
-    title: 'Chef Irina Restaurant - Authentic Slavic, Russian & Mediterranean Cuisine in Dubai',
-    description: 'Experience authentic Slavic, Russian, Uzbek, and Mediterranean cuisine at Chef Irina Restaurant in Dubai. Enjoy traditional dishes, catering services, and a warm dining atmosphere.',
+    title: 'Chef Irina - Authentic Slavic & Japanese Restaurant Dubai',
+    description: 'Discover authentic Slavic, Japanese & Mediterranean cuisine at Chef Irina Restaurant Dubai. Enjoy traditional dishes and warm dining atmosphere.',
     url: 'https://chefirinauae.com',
     siteName: 'Chef Irina Restaurant',
     images: [
@@ -44,8 +44,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Chef Irina Restaurant - Authentic Slavic, Russian & Mediterranean Cuisine in Dubai',
-    description: 'Experience authentic Slavic, Russian, Uzbek, and Mediterranean cuisine at Chef Irina Restaurant in Dubai.',
+    title: 'Chef Irina - Authentic Slavic & Japanese Restaurant Dubai',
+    description: 'Discover authentic Slavic, Japanese & Mediterranean cuisine at Chef Irina Restaurant Dubai.',
     images: ['/images/og-image.jpg'],
   },
   icons: {
@@ -104,11 +104,11 @@ export default function RootLayout({
               "@type": "Restaurant",
               "name": "Chef Irina Restaurant",
               "image": "https://chefirinauae.com/images/logo-ci.png",
-              "description": "Authentic Slavic, Russian, Uzbek, and Mediterranean cuisine in Dubai",
+              "description": "Authentic Slavic, Japanese, Uzbek, and Mediterranean cuisine in Dubai",
               "priceRange": "$$",
               "servesCuisine": [
                 "Slavic",
-                "Russian",
+                "Japanese",
                 "Uzbek",
                 "Mediterranean"
               ],

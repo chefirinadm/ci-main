@@ -8,7 +8,6 @@ import { IoLocationSharp } from 'react-icons/io5'
 const quickLinks = [
   { name: 'Home', href: '/' },
   { name: 'About us', href: '/about' },
-  { name: 'Catering', href: '/catering' },
   { name: 'Career', href: '/career' },
   { name: 'Contact us', href: '/contact' },
   { name: 'Terms & Conditions', href: '/terms' }

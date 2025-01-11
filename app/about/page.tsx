@@ -39,7 +39,7 @@ export default function About() {
 
       {/* Unleash Section - Centered */}
       <InPageSection
-        title="Unleash your tast adventure at chef irina restaurant"
+        title="Unleash your taste adventure at chef irina restaurant"
         description={[
           "Prepare for an unforgettable exploration of global cuisine at Chef Irina Restaurant LLC. Positioned at the pulsating core of Al Barsha South 3, Dubai, we are committed to transporting our patrons on an exciting and diverse culinary journey that bridges continents right from their tables."
         ]}
