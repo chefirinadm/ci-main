@@ -6,6 +6,7 @@ import { GiPartyPopper, GiCook, GiMeal } from 'react-icons/gi'
 import { FaTruck } from 'react-icons/fa'
 import useMenuRedirect from '../hooks/useMenuRedirect'
 import RedirectModal from '../components/RedirectModal'
+import type { Metadata } from 'next'
 
 const services = [
   {
@@ -37,6 +38,18 @@ const services = [
     delay: 0.4
   }
 ]
+
+export const metadata: Metadata = {
+  title: 'Services - Catering & Private Events by Chef Irina Dubai',
+  description: 'Explore Chef Irina Restaurant\'s premium services including event catering, food delivery, private chef services, and corporate catering in Dubai.',
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: 'https://www.chefirinauae.com/services',
+  },
+}
 
 export default function Services() {
   const { showRedirectModal, setShowRedirectModal, handleMenuClick } = useMenuRedirect()

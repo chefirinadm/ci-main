@@ -3,6 +3,7 @@ import PageBanner from '../components/PageBanner'
 import { motion } from 'framer-motion'
 import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaClock } from 'react-icons/fa'
 import ContactSection from '../components/ContactSection'
+import type { Metadata } from 'next'
 
 const contactInfo = [
   {
@@ -50,6 +51,18 @@ const contactInfo = [
     delay: 0.4
   }
 ]
+
+export const metadata: Metadata = {
+  title: 'Contact Chef Irina - Locations & Reservations in Dubai',
+  description: 'Get in touch with Chef Irina Restaurant. Visit our locations in Al Barsha, Business Bay, and JLT, Dubai. Contact us for reservations, catering inquiries, or feedback.',
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: 'https://www.chefirinauae.com/contact',
+  },
+}
 
 export default function Contact() {
   return (

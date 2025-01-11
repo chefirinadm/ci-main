@@ -6,6 +6,19 @@ import Image from 'next/image'
 import { motion } from 'framer-motion'
 import useMenuRedirect from '../hooks/useMenuRedirect'
 import RedirectModal from '../components/RedirectModal'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'About Chef Irina - Our Story & Culinary Journey in Dubai',
+  description: 'Learn about Chef Irina Restaurant\'s journey in bringing authentic Slavic, Japanese & Mediterranean cuisine to Dubai. Discover our story, values, and culinary expertise.',
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: 'https://www.chefirinauae.com/about',
+  },
+}
 
 const ResponsiveSquareImage = ({ src, alt }: { src: string; alt: string }) => {
   return (
