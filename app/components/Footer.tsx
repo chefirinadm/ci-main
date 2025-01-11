@@ -11,29 +11,25 @@ const quickLinks = [
   { name: 'Catering', href: '/catering' },
   { name: 'Career', href: '/career' },
   { name: 'Contact us', href: '/contact' },
-  { name: 'Terms & Conditions', href: '/terms' },
-  { name: 'Privacy Policy', href: '/privacy' }
+  { name: 'Terms & Conditions', href: '/terms' }
 ]
 
 const socialLinks = [
-  { 
-    name: 'Facebook', 
-    icon: FaFacebookF, 
-    href: 'https://facebook.com/yourpage',
-    color: '#1877F2'
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/chefirinarestaurantae',
+    icon: FaFacebookF,
   },
-  { 
-    name: 'Instagram', 
-    icon: FaInstagram, 
-    href: 'https://instagram.com/yourpage',
-    color: '#E4405F'
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/chefirinarestaurant',
+    icon: FaInstagram,
   },
-  { 
-    name: 'TikTok', 
-    icon: FaTiktok, 
-    href: 'https://tiktok.com/@yourpage',
-    color: '#000000'
-  }
+  {
+    name: 'TikTok',
+    href: 'https://www.tiktok.com/@chefirina',
+    icon: FaTiktok,
+  },
 ]
 
 const linkVariants = {

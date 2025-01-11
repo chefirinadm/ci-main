@@ -18,7 +18,7 @@ export default function PageBanner({
   hideText = false 
 }: PageBannerProps) {
   return (
-    <section className="relative h-[40vh] md:h-[50vh] overflow-hidden mt-[80px]">
+    <section className="relative h-[30vh] md:h-[40vh] overflow-hidden mt-[80px]">
       {/* Background Image with Parallax Effect */}
       <motion.div
         initial={{ scale: 1.2 }}

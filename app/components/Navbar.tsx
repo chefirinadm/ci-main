@@ -11,8 +11,8 @@ const navigation = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
   { name: 'Menu', href: 'https://arjan.chef-irina.com/' },
-  { name: 'Services', href: '#services' },
-  { name: 'Contact', href: '#contact' }
+  { name: 'Services', href: '/services' },
+  { name: 'Contact', href: '/contact' }
 ]
 
 const languages = [
