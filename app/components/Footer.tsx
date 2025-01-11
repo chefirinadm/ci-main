@@ -74,7 +74,7 @@ export default function Footer() {
             </motion.div>
             <div className="border-l-4 border-[#FF4242] pl-4">
               <p className="text-gray-300">
-                Experience authentic Russian cuisine in the heart of Dubai. 
+                Experience authentic Slavic and Japanese cuisine in the heart of Dubai. 
                 Join us for an unforgettable dining experience.
               </p>
             </div>

@@ -34,9 +34,11 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    nocache: false,
     googleBot: {
       index: true,
       follow: true,
+      noimageindex: false,
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
@@ -71,7 +73,7 @@ export const metadata: Metadata = {
     google: 'YOUR_GOOGLE_VERIFICATION_CODE',
   },
   alternates: {
-    canonical: 'https://chefirinauae.com',
+    canonical: 'https://www.chefirinauae.com',
   },
 }
 
