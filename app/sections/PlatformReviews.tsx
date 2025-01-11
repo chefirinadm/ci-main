@@ -215,12 +215,18 @@ export default function PlatformReviews() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary mb-4">
             Platform Reviews
           </h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Join thousands of satisfied customers who love our food across multiple platforms
-          </p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-sm sm:text-base text-gray-600 text-center max-w-2xl mx-auto mb-12"
+          >
+            Read what our valued customers have shared about their dining experiences
+          </motion.p>
         </motion.div>
 
         {/* First Row */}

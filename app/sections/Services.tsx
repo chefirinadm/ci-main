@@ -83,9 +83,9 @@ export default function Services() {
           {/* Left Content - Single Service Card with Title Above */}
           <div className="relative">
             {/* Title Section - Moved here */}
-            <div className="mb-12">
+            <div className="mb-12 text-center">
               <motion.h2 
-                className="text-5xl md:text-6xl font-bold text-primary mb-4"
+                className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary mb-4 mx-auto"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -258,7 +258,7 @@ export default function Services() {
                   className={`object-cover transition-all duration-700 ease-out ${
                     index === activeService % 4 ? 'scale-105' : 'scale-100'
                   }`}
-                  sizes="(max-width: 768px) 100vw, 25vw"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   priority={index === 0}
                 />
 
