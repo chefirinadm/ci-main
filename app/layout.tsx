@@ -13,13 +13,21 @@ const titilliumWeb = Titillium_Web({
 
 export const metadata: Metadata = {
   title: 'Chef Irina Restaurant - Authentic Slavic, Russian & Mediterranean Cuisine in Dubai',
-  description: 'Experience authentic Slavic, Russian, Uzbek, and Mediterranean cuisine at Chef Irina Restaurant in Dubai. Enjoy traditional dishes, catering services, and a warm dining atmosphere.',
-  keywords: 'Chef Irina Restaurant, Dubai restaurant, Slavic food, Russian cuisine, Uzbek dishes, Mediterranean food, Dubai dining, authentic cuisine, catering services',
+  description: 'Experience authentic Slavic, Russian, Uzbek, and Mediterranean cuisine at Chef Irina Restaurant in Dubai. Enjoy traditional dishes, catering services, and a warm dining atmosphere in our Al Barsha, Business Bay, and JLT locations.',
+  keywords: 'Chef Irina Restaurant, Dubai restaurants, Slavic food Dubai, Russian cuisine, Uzbek food, Mediterranean restaurant, Dubai catering, Al Barsha restaurants, Business Bay dining, JLT restaurants, authentic Russian food, traditional Slavic cuisine, best restaurant Dubai',
   openGraph: {
     title: 'Chef Irina Restaurant - Authentic Slavic, Russian & Mediterranean Cuisine in Dubai',
-    description: 'Experience authentic Slavic, Russian, Uzbek, and Mediterranean cuisine at Chef Irina Restaurant in Dubai.',
+    description: 'Experience authentic Slavic, Russian, Uzbek, and Mediterranean cuisine at Chef Irina Restaurant in Dubai. Enjoy traditional dishes, catering services, and a warm dining atmosphere.',
     url: 'https://chefirinauae.com',
     siteName: 'Chef Irina Restaurant',
+    images: [
+      {
+        url: '/images/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Chef Irina Restaurant Dubai',
+      },
+    ],
     locale: 'en_US',
     type: 'website',
   },
@@ -34,13 +42,22 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Chef Irina Restaurant - Authentic Slavic, Russian & Mediterranean Cuisine in Dubai',
+    description: 'Experience authentic Slavic, Russian, Uzbek, and Mediterranean cuisine at Chef Irina Restaurant in Dubai.',
+    images: ['/images/og-image.jpg'],
+  },
   icons: {
     icon: '/favicon.ico',
     shortcut: '/favicon-16x16.png',
     apple: '/apple-touch-icon.png',
   },
   verification: {
-    google: 'your-google-site-verification-code',
+    google: 'YOUR_GOOGLE_VERIFICATION_CODE',
+  },
+  alternates: {
+    canonical: 'https://chefirinauae.com',
   },
 }
 
@@ -65,6 +82,52 @@ export default function RootLayout({
             gtag('config', 'G-D712LNPGMC');
           `}
         </Script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Restaurant",
+              "name": "Chef Irina Restaurant",
+              "image": "https://chefirinauae.com/images/logo-ci.png",
+              "description": "Authentic Slavic, Russian, Uzbek, and Mediterranean cuisine in Dubai",
+              "priceRange": "$$",
+              "servesCuisine": [
+                "Slavic",
+                "Russian",
+                "Uzbek",
+                "Mediterranean"
+              ],
+              "address": [
+                {
+                  "@type": "PostalAddress",
+                  "streetAddress": "Al Barsha Branch",
+                  "addressLocality": "Dubai",
+                  "addressRegion": "Dubai",
+                  "addressCountry": "AE"
+                },
+                {
+                  "@type": "PostalAddress",
+                  "streetAddress": "Business Bay Branch",
+                  "addressLocality": "Dubai",
+                  "addressRegion": "Dubai",
+                  "addressCountry": "AE"
+                },
+                {
+                  "@type": "PostalAddress",
+                  "streetAddress": "Dubai Silicon Oasis",
+                  "addressLocality": "Dubai",
+                  "addressRegion": "Dubai",
+                  "addressCountry": "AE"
+                }
+              ],
+              "telephone": "+971-58-543-0016",
+              "openingHours": "Mo-Su 10:00-22:00",
+              "acceptsReservations": "True",
+              "hasMenu": "https://arjan.chef-irina.com/"
+            })
+          }}
+        />
       </head>
       <body className={titilliumWeb.className}>
         <Navbar />
