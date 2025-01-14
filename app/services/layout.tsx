@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Services - Catering & Private Events by Chef Irina Dubai',
-  description: 'Explore Chef Irina Restaurant\'s premium services including event catering, food delivery, private chef services, and corporate catering in Dubai.',
+  title: 'Chef Irina Dubai - Catering & Event Services',
+  description: 'Professional catering services featuring authentic Slavic, Mediterranean, Japanese & Uzbek cuisine for events and corporate functions in Dubai.',
   robots: {
     index: true,
     follow: true,

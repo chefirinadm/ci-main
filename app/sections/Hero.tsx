@@ -10,19 +10,19 @@ import RedirectModal from '../components/RedirectModal'
 
 const titles = [
   {
-    main: "Taste of Russian",
+    main: "Slavic & Uzbek",
     sub: "Tradition",
-    description: "Experience authentic Russian and European cuisine, crafted with passion in Dubai."
+    description: "Experience authentic Slavic and Uzbek cuisine, crafted with passion in Dubai."
   },
   {
-    main: "Art of Culinary",
-    sub: "Fine Dining",
-    description: "Where culinary expertise meets exceptional ingredients and elegant presentation."
+    main: "Mediterranean",
+    sub: "Excellence",
+    description: "Where Mediterranean flavors meet exceptional ingredients and elegant presentation."
   },
   {
-    main: "Modern European",
-    sub: "Heritage",
-    description: "Contemporary twists on time-honored recipes, creating unforgettable flavors."
+    main: "Japanese Cuisine",
+    sub: "Mastery",
+    description: "Contemporary Japanese dishes creating unforgettable dining experiences."
   }
 ]
 

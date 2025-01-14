@@ -13,12 +13,12 @@ const titilliumWeb = Titillium_Web({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.chefirinauae.com'),
-  title: 'Chef Irina - Dubai\'s Best Slavic & Japanese Restaurant',
-  description: 'Discover authentic Slavic, Japanese & Mediterranean cuisine at Chef Irina Restaurant Dubai. Enjoy traditional dishes and warm dining atmosphere at our Al Barsha, Business Bay & JLT locations.',
+  title: 'Chef Irina - Slavic, Mediterranean, Japanese & Uzbek Food Dubai',
+  description: 'Discover authentic Slavic, Mediterranean, Japanese & Uzbek cuisine at Chef Irina Restaurant Dubai. Enjoy traditional dishes at our Al Barsha, Business Bay & JLT locations.',
   keywords: 'Chef Irina Restaurant, Dubai restaurants, Slavic food Dubai, Japanese cuisine, Uzbek food, Mediterranean restaurant, Dubai catering, Al Barsha restaurants, Business Bay dining, JLT restaurants',
   openGraph: {
-    title: 'Chef Irina - Dubai\'s Best Slavic & Japanese Restaurant',
-    description: 'Discover authentic Slavic, Japanese & Mediterranean cuisine at Chef Irina Restaurant Dubai.',
+    title: 'Chef Irina - Slavic, Mediterranean, Japanese & Uzbek Food Dubai',
+    description: 'Discover authentic Slavic, Mediterranean, Japanese & Uzbek cuisine at Chef Irina Restaurant Dubai.',
     url: 'https://www.chefirinauae.com',
     siteName: 'Chef Irina Restaurant',
     images: [
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Chef Irina - Dubai\'s Best Slavic & Japanese Restaurant',
-    description: 'Discover authentic Slavic, Japanese & Mediterranean cuisine at Chef Irina Restaurant Dubai.',
+    title: 'Chef Irina - Slavic, Mediterranean, Japanese & Uzbek Food Dubai',
+    description: 'Discover authentic Slavic, Mediterranean, Japanese & Uzbek cuisine at Chef Irina Restaurant Dubai.',
     images: ['/images/og-image.jpg'],
   },
   icons: {
