@@ -13,7 +13,7 @@ const platforms = [
     stars: 4.3,
     color: "66, 133, 244",
     gradient: "from-[#4285F4] to-[#34A853]",
-    url: "https://www.google.com/maps/place/your-business"
+    url: "https://maps.app.goo.gl/hzLXBfjVk73F9nMb6"
   },
   {
     name: "Deliveroo",
@@ -22,7 +22,8 @@ const platforms = [
     reviews: 1989,
     stars: 4.8,
     color: "0, 204, 188",
-    gradient: "from-[#00CCB9] to-[#00E6D2]"
+    gradient: "from-[#00CCB9] to-[#00E6D2]",
+    url: "https://deliveroo.ae/menu/Dubai/south-barsha-arjan/chef-irina"
   },
   {
     name: "Noon Food",
@@ -31,7 +32,8 @@ const platforms = [
     reviews: 1003,
     stars: 4.4,
     color: "255, 35, 103",
-    gradient: "from-[#FF2367] to-[#FF4081]"
+    gradient: "from-[#FF2367] to-[#FF4081]",
+    url: "https://food.noon.com/outlet/CHFRNRZRN9-Chef%20Irina/"
   },
   {
     name: "Talabat",
@@ -40,7 +42,8 @@ const platforms = [
     reviews: 2034,
     stars: 4.5,
     color: "255, 89, 0",
-    gradient: "from-[#FF5900] to-[#FF7A00]"
+    gradient: "from-[#FF5900] to-[#FF7A00]",
+    url: "https://www.talabat.com/uae/restaurant/709289/SPRINGS?&aid=1348"
   },
   {
     name: "Careem",
@@ -49,7 +52,8 @@ const platforms = [
     reviews: 1790,
     stars: 4.8,
     color: "0, 86, 69",
-    gradient: "from-[#005645] to-[#007d66]"
+    gradient: "from-[#005645] to-[#007d66]",
+    url: "https://www.careem.com/restaurants/chef-irina"
   }
 ]
 
