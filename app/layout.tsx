@@ -13,12 +13,12 @@ const titilliumWeb = Titillium_Web({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.chefirinauae.com'),
-  title: 'Chef Irina Dubai | Slavic, Japanese & Mediterranean Cuisine',
-  description: 'Discover authentic Slavic, Mediterranean, Japanese & Uzbek cuisine at Chef Irina Restaurant Dubai. Enjoy traditional dishes at our Al Barsha, Business Bay & JLT locations.',
+  title: 'Experience Our Menu - Premium Beef Dishes at Chef Irina Dubai',
+  description: 'View our authentic menu featuring premium beef dishes and experience the finest Slavic, Mediterranean, Japanese & Uzbek cuisine at Chef Irina Restaurant Dubai. Visit our locations today.',
   keywords: 'Chef Irina Restaurant, Dubai restaurants, Slavic food Dubai, Japanese cuisine, Uzbek food, Mediterranean restaurant, Dubai catering, Al Barsha restaurants, Business Bay dining, JLT restaurants',
   openGraph: {
-    title: 'Chef Irina Dubai | Slavic, Japanese & Mediterranean Cuisine',
-    description: 'Discover authentic Slavic, Mediterranean, Japanese & Uzbek cuisine at Chef Irina Restaurant Dubai.',
+    title: 'Experience Our Menu - Premium Beef Dishes at Chef Irina Dubai',
+    description: 'View our authentic menu featuring premium beef dishes and experience the finest Slavic, Mediterranean, Japanese & Uzbek cuisine at Chef Irina Restaurant Dubai. Visit our locations today.',
     url: 'https://www.chefirinauae.com',
     siteName: 'Chef Irina Restaurant',
     images: [
