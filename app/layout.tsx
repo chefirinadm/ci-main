@@ -6,9 +6,12 @@ import Footer from './components/Footer'
 import Script from 'next/script'
 
 const titilliumWeb = Titillium_Web({
-  weight: ['200', '300', '400', '600', '700', '900'],
+  weight: ['300', '400', '600', '700'],
   subsets: ['latin'],
   display: 'swap',
+  preload: true,
+  fallback: ['system-ui', 'arial'],
+  adjustFontFallback: true,
 })
 
 export const metadata: Metadata = {

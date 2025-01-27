@@ -221,8 +221,11 @@ export default function Hero() {
                 src="/images/chef-irina.png"
                 alt="Chef Irina"
                 fill
+                priority={currentIndex === 0}
+                loading={currentIndex === 0 ? "eager" : "lazy"}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="object-contain scale-110 hover:scale-105 transition-transform duration-500"
-                priority
+                quality={75}
               />
             </motion.div>
           </div>
