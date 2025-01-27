@@ -111,35 +111,25 @@ export default function Menu() {
 
         <div className="container-custom">
           {/* Header */}
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <motion.span 
-              className="text-primary font-semibold"
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary mb-4">
+              Our Menu Experience
+            </h2>
+            <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-sm sm:text-base text-gray-600 text-center max-w-2xl mx-auto mb-12"
             >
-              Our Menu
-            </motion.span>
-            <motion.h2 
-              className="text-4xl md:text-5xl font-bold text-gray-900 mt-2 mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-            >
-              Discover Our Culinary Journey
-            </motion.h2>
-            <motion.p 
-              className="text-gray-600"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-            >
-              Experience a fusion of flavors from around the world, crafted with passion 
-              and served with elegance.
+              View our diverse selection of authentic dishes
             </motion.p>
-          </div>
+          </motion.div>
 
           {/* Menu Grid with AnimatePresence */}
           <div className="relative">

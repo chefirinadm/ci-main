@@ -59,10 +59,9 @@ export default function Services() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-5xl font-bold text-primary mb-4">Exceptional Culinary Services</h2>
+            <h2 className="text-5xl font-bold text-primary mb-4">Experience Our Premium Services</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Experience the finest in Slavic, Russian, Uzbek, and Mediterranean cuisine through our comprehensive range of services. 
-              From private events to corporate functions, we bring the authentic taste of our kitchen to you.
+              View our menu and read customer reviews about our authentic Slavic, Mediterranean, Japanese & Uzbek cuisine, including our premium beef dishes
             </p>
           </motion.div>
 

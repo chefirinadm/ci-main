@@ -70,10 +70,9 @@ export default function Contact() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-[2.75rem] leading-[3.25rem] font-bold text-[#1E1E4B] mb-4">Get in Touch</h2>
+            <h2 className="text-5xl font-bold text-primary mb-4">Get in Touch</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We'd love to hear from you. Whether you have a question about our menu, 
-              catering services, or anything else, our team is ready to assist you.
+              Contact us to experience our menu, share your reviews, or inquire about our premium beef dishes
             </p>
           </motion.div>
 

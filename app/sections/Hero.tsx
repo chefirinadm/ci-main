@@ -304,7 +304,7 @@ export default function Hero() {
                         animate={{ y: 0 }}
                         transition={{ duration: 0.7, delay: 0.2 }}
                       >
-                        {titles[currentIndex].main}
+                        Experience Authentic
                       </motion.span>
                     </div>
                     <div className="overflow-hidden">
@@ -314,7 +314,7 @@ export default function Hero() {
                         animate={{ y: 0 }}
                         transition={{ duration: 0.7, delay: 0.3 }}
                       >
-                        {titles[currentIndex].sub}
+                        Cuisine in Dubai
                       </motion.span>
                     </div>
                   </motion.h1>
@@ -322,7 +322,7 @@ export default function Hero() {
                   <motion.p 
                     className="text-sm sm:text-base md:text-xl text-gray-600 mb-4 sm:mb-6 md:mb-8 leading-relaxed max-w-xl mx-auto md:mx-0"
                   >
-                    {titles[currentIndex].description.split(' ').map((word, i) => (
+                    {["View", "our", "menu", "featuring", "premium", "beef", "dishes", "and", "discover", "authentic", "Slavic,", "Mediterranean,", "Japanese", "&", "Uzbek", "flavors"].map((word, i) => (
                       <motion.span
                         key={i}
                         className="inline-block mr-1"

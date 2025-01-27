@@ -49,10 +49,10 @@ export default function BestSellers() {
           className="container-custom mb-16 text-center"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
-            Our Best Sellers
+            Best-Selling Dishes
           </h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Discover our most loved dishes, crafted with passion and tradition
+            From premium beef dishes to authentic specialties, discover our most loved creations
           </p>
         </motion.div>
 

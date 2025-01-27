@@ -210,10 +210,12 @@ export default function About() {
               transition={{ duration: 0.8 }}
               className="space-y-8"
             >
-              <h2 className="text-5xl font-bold text-primary">
-                Every Flavor<br />
-                Tells a Story
+              <h2 className="text-5xl font-bold text-primary mb-4">
+                Experience Our Culinary Journey
               </h2>
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                View our authentic menu featuring premium beef dishes and read our customer reviews
+              </p>
               
               <div className="space-y-4 text-gray-600">
                 <p>

@@ -220,7 +220,7 @@ export default function PlatformReviews() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary mb-4">
-            Platform Reviews
+            Customer Reviews & Ratings
           </h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -229,7 +229,7 @@ export default function PlatformReviews() {
             transition={{ delay: 0.1 }}
             className="text-sm sm:text-base text-gray-600 text-center max-w-2xl mx-auto mb-12"
           >
-            Read what our valued customers have shared about their dining experiences
+            Read what our valued customers have shared about their dining experience
           </motion.p>
         </motion.div>
 
