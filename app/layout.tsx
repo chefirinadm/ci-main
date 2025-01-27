@@ -13,7 +13,7 @@ const titilliumWeb = Titillium_Web({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.chefirinauae.com'),
-  title: 'Experience Our Menu - Premium Beef Dishes at Chef Irina Dubai',
+  title: 'Menu & Premium Beef Dishes - Experience Chef Irina Dubai',
   description: 'View our authentic menu featuring premium beef dishes and experience the finest Slavic, Mediterranean, Japanese & Uzbek cuisine at Chef Irina Restaurant Dubai. Visit our locations today.',
   keywords: 'Chef Irina Restaurant, Dubai restaurants, Slavic food Dubai, Japanese cuisine, Uzbek food, Mediterranean restaurant, Dubai catering, Al Barsha restaurants, Business Bay dining, JLT restaurants',
   openGraph: {

@@ -22,7 +22,10 @@ const nextConfig = {
     return config
   },
   experimental: {
-    optimizeCss: false,
+    optimizeCss: true,
+    scrollRestoration: true,
+    workerThreads: true,
+    optimizePackageImports: ['framer-motion', 'react-icons'],
   },
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
@@ -35,6 +38,9 @@ const nextConfig = {
   onDemandEntries: {
     maxInactiveAge: 25 * 1000,
     pagesBufferLength: 2,
+  },
+  httpAgentOptions: {
+    keepAlive: true,
   },
 }
 
