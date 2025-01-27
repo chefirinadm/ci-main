@@ -118,8 +118,8 @@ export default function Footer() {
                 className="flex items-center gap-3"
               >
                 <FaEnvelope className="text-xl" />
-                <a href="mailto:info@chefrinauae.com" className="hover:text-gray-300">
-                  info@chefrinauae.com
+                <a href="mailto:info@chefirinauae.com" className="hover:text-gray-300">
+                  info@chefirinauae.com
                 </a>
               </motion.div>
               
@@ -185,7 +185,7 @@ export default function Footer() {
         >
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-400">
-              © {new Date().getFullYear()} Chef Rina. All rights reserved.
+              © {new Date().getFullYear()} Chef Irina Restaurant LLC. All rights reserved.
             </p>
             {/* Payment Methods */}
             <div className="flex items-center gap-4">
