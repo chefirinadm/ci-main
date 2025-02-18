@@ -9,74 +9,90 @@ import RedirectModal from '../components/RedirectModal'
 const menuPages = [
   [
     {
-      name: "Classic Borsch",
+      name: "Borsh Soup",
       description: "Traditional Russian soup with tender beef, beets, and fresh vegetables",
       category: "Soups",
-      image: "/images/food/01_Borsh.JPG"
+      image: "/images/food/menu-section/01_Borsh_soup.jpg"
     },
     {
-      name: "Cheburek",
-      description: "Crispy fried turnover with seasoned meat filling",
+      name: "Chicken Tabaka",
+      description: "Georgian-style flattened chicken with herbs and spices",
       category: "Main Course",
-      image: "/images/food/01_Cheburek.JPG"
+      image: "/images/food/menu-section/02_Chicken_Tabaka.jpg"
     },
     {
-      name: "Chicken Kiev",
-      description: "Breaded chicken cutlet stuffed with herb butter",
+      name: "Crapes With Beef Tounge and Creamy Mushroom",
+      description: "Delicate crepes with beef tongue and creamy mushroom sauce",
       category: "Main Course",
-      image: "/images/food/04_ChickenKiev.JPG"
+      image: "/images/food/menu-section/03_Crapes_With_Beef_Tounge_and_Creamy_Mushroom.jpg"
     },
     {
-      name: "Beetroot Salad",
-      description: "Fresh beetroot salad with herbs and special dressing",
-      category: "Salads",
-      image: "/images/food/04_Beetroot_Salad.JPG"
+      name: "Kholodnik",
+      description: "Traditional cold soup perfect for summer refreshment",
+      category: "Soups",
+      image: "/images/food/menu-section/03_Kholodnik.jpg"
     }
   ],
   [
     {
-      name: "Crapes With Beef",
-      description: "Delicate crepes filled with tender beef and creamy mushroom sauce",
+      name: "Uzbek Bread (Lepeshka)",
+      description: "Traditional Uzbek bread baked to perfection",
+      category: "Bread",
+      image: "/images/food/menu-section/03_Uzbek_Bread_(Lepeshka).jpg"
+    },
+    {
+      name: "Lamp Chops",
+      description: "Perfectly grilled lamb chops with special seasoning",
       category: "Main Course",
-      image: "/images/food/02_Crapes_With_Beef_Tounge&creamy_Mushroom_3pcs.JPG"
+      image: "/images/food/menu-section/06_Lamp_Chops.jpg"
     },
     {
-      name: "Meatballs Soup",
-      description: "Hearty soup with tender meatballs and fresh vegetables",
-      category: "Soups",
-      image: "/images/food/04_MeatBalls_Soup.jpg"
+      name: "Khachapuri Adjarian",
+      description: "Georgian cheese-filled bread with egg",
+      category: "Specialties",
+      image: "/images/food/menu-section/07_Khachapuri_Adjarian.jpg"
     },
     {
-      name: "Fried Pelmeni",
-      description: "Traditional Russian dumplings, pan-fried to perfection",
+      name: "Oven Baked Fish & Veggies",
+      description: "Oven-baked fish with seasonal vegetables",
       category: "Main Course",
-      image: "/images/food/05_Fried_Pelmeni.jpeg"
+      image: "/images/food/menu-section/08_Oven_Baked_Fish_&_Veggies.jpg"
+    }
+  ],
+  [
+    {
+      name: "Profiteroles",
+      description: "Light and airy pastries filled with cream",
+      category: "Desserts",
+      image: "/images/food/menu-section/11_Profiteroles.jpg"
     },
     {
-      name: "Crab Salad",
-      description: "Fresh crab meat salad with special dressing",
-      category: "Salads",
-      image: "/images/food/06_Crab_Salad.JPG"
+      name: "Uzbek Pilaf Beef",
+      description: "Traditional Uzbek rice dish with tender beef",
+      category: "Main Course",
+      image: "/images/food/menu-section/12_Uzbek_Pilaf_Beef.jpg"
+    },
+    {
+      name: "Meat Platter",
+      description: "Assortment of perfectly cooked meats",
+      category: "Platters",
+      image: "/images/food/menu-section/13_Meat_Platter.jpg"
+    },
+    {
+      name: "Vanilla & Cherry Cake",
+      description: "Delicate vanilla cake with fresh cherries",
+      category: "Desserts",
+      image: "/images/food/menu-section/13_Vanilla_&_cherry_cake.jpg"
     }
   ]
 ]
 
-// Add a floating food icon background
-const floatingIcons = [
-  { icon: '🥘', position: 'top-10 left-20', rotation: 15 },
-  { icon: '🍲', position: 'bottom-20 right-10', rotation: -10 },
-  { icon: '🥗', position: 'top-40 right-20', rotation: 20 },
-  // Add more food emojis
-]
-
 export default function Menu() {
-  // Move all state declarations inside the component
   const [currentPage, setCurrentPage] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
   const [hoveredCard, setHoveredCard] = useState<string | null>(null)
   const { showRedirectModal, setShowRedirectModal, handleMenuClick } = useMenuRedirect()
 
-  // Timer effect
   useEffect(() => {
     if (isPaused || hoveredCard) return
 
@@ -90,25 +106,6 @@ export default function Menu() {
   return (
     <>
       <section id="menu" className="py-20 bg-white relative overflow-hidden">
-        {/* Floating Food Icons */}
-        {floatingIcons.map((icon, index) => (
-          <motion.div
-            key={index}
-            className={`absolute ${icon.position} text-4xl opacity-10`}
-            animate={{
-              y: [0, -10, 0],
-              rotate: [0, icon.rotation, 0],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              delay: index * 0.3,
-            }}
-          >
-            {icon.icon}
-          </motion.div>
-        ))}
-
         <div className="container-custom">
           {/* Header */}
           <motion.div 

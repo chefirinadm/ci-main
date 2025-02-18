@@ -6,32 +6,32 @@ import RedirectModal from '../components/RedirectModal'
 
 const bestSellers = [
   {
-    title: "Beef Stroganoff",
-    description: "Tender strips of beef in a rich mushroom cream sauce, served with creamy mashed potatoes",
-    image: "/images/food/02_BeefStroganoff.JPG",
-    category: "Main Course",
-    price: "24 AED"
-  },
-  {
-    title: "Chicken Kiev",
-    description: "Classic breaded chicken cutlet filled with herb butter, served with roasted vegetables",
-    image: "/images/food/04_ChickenKiev.JPG",
-    category: "Signature Dish",
-    price: "35 AED"
-  },
-  {
-    title: "Classic Borscht",
-    description: "Traditional beetroot soup with tender beef, served with fresh sour cream and herbs",
-    image: "/images/food/01_Borsh.JPG",
+    title: "Borsh Soup",
+    description: "Traditional Russian beetroot soup with tender beef, served with fresh sour cream and herbs",
+    image: "/images/food/best-sellers/01_Borsh_soup.jpg",
     category: "Soups",
     price: "38 AED"
   },
   {
+    title: "Beef Stroganoff with Mashed Potatoes",
+    description: "Tender strips of beef in a rich mushroom cream sauce, served with creamy mashed potatoes",
+    image: "/images/food/best-sellers/02_Beef_Stroganoff_with_mashed_potatoes.jpg",
+    category: "Main Course",
+    price: "45 AED"
+  },
+  {
     title: "Beef Tongue",
     description: "Delicate beef tongue with creamy mushroom sauce, served with roasted potatoes",
-    image: "/images/food/02_Crapes_With_Beef_Tounge&creamy_Mushroom_3pcs.JPG",
+    image: "/images/food/best-sellers/03_Beef_Tongue.jpg",
     category: "Specialties",
     price: "46 AED"
+  },
+  {
+    title: "Chicken Kiev",
+    description: "Classic breaded chicken cutlet filled with herb butter, served with roasted vegetables",
+    image: "/images/food/best-sellers/04_Chicken_Kiev.jpg",
+    category: "Main Course",
+    price: "42 AED"
   }
 ]
 

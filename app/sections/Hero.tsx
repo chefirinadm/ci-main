@@ -3,8 +3,6 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion, useAnimation, AnimatePresence } from 'framer-motion'
-import { GiCookingPot, GiBowlOfRice, GiCook, GiKnifeFork, GiCoffeeCup } from 'react-icons/gi'
-import { IoRestaurant } from 'react-icons/io5'
 import useMenuRedirect from '../hooks/useMenuRedirect'
 import RedirectModal from '../components/RedirectModal'
 
@@ -26,85 +24,17 @@ const titles = [
   }
 ]
 
-const decorativeElements = [
-  { icon: '✦', size: 'text-xl', position: '-top-10 left-20', delay: 0 },
-  { icon: '●', size: 'text-sm', position: 'top-20 -left-10', delay: 0.2 },
-  { icon: '◆', size: 'text-lg', position: '-bottom-10 left-40', delay: 0.4 },
-  { icon: '○', size: 'text-base', position: 'top-40 right-10', delay: 0.6 },
-]
-
-// Food particles configuration
-const foodParticles = [
-  { src: '/images/food/particles/borsh.png', alt: 'Borsh' },
-  { src: '/images/food/particles/cheburek.png', alt: 'Cheburek' },
-  { src: '/images/food/particles/crepe.png', alt: 'Crepe' },
-  // Add more food images
-]
-
-const particlePositions = [
-  { x: '10%', y: '20%', delay: 0, scale: 0.6 },
-  { x: '85%', y: '15%', delay: 0.5, scale: 0.4 },
-  { x: '70%', y: '70%', delay: 1, scale: 0.5 },
-  { x: '15%', y: '80%', delay: 1.5, scale: 0.3 },
-  // Add more positions
-]
-
-// Food Icons configuration with react-icons
-const foodIcons = [
-  { 
-    Icon: GiCookingPot,
-    position: { x: '15%', y: '20%' },
-    size: 32,
-    delay: 0,
-    rotate: 15
-  },
-  { 
-    Icon: GiBowlOfRice,
-    position: { x: '85%', y: '15%' },
-    size: 28,
-    delay: 0.5,
-    rotate: -15
-  },
-  { 
-    Icon: GiKnifeFork,
-    position: { x: '75%', y: '75%' },
-    size: 30,
-    delay: 1,
-    rotate: 20
-  },
-  { 
-    Icon: GiCoffeeCup,
-    position: { x: '10%', y: '70%' },
-    size: 26,
-    delay: 1.5,
-    rotate: -10
-  },
-  { 
-    Icon: GiCook,
-    position: { x: '90%', y: '45%' },
-    size: 34,
-    delay: 2,
-    rotate: 25
-  },
-  { 
-    Icon: IoRestaurant,
-    position: { x: '5%', y: '45%' },
-    size: 30,
-    delay: 2.5,
-    rotate: -20
-  }
+// Remove all the icon configurations
+const locations = [
+  { name: 'Arjan', delay: 0 },
+  { name: 'Business bay', delay: 0.2 },
+  { name: 'Silicon Oasis', delay: 0.4 }
 ]
 
 export default function Hero() {
   const controls = useAnimation()
   const [currentIndex, setCurrentIndex] = useState(0)
   const { showRedirectModal, setShowRedirectModal, handleMenuClick } = useMenuRedirect()
-  
-  const locations = [
-    { name: 'Arjan', delay: 0 },
-    { name: 'Business bay', delay: 0.2 },
-    { name: 'Silicon Oasis', delay: 0.4 }
-  ]
 
   useEffect(() => {
     controls.start({
@@ -129,11 +59,11 @@ export default function Hero() {
             className="absolute top-0 left-0 w-full h-full"
             animate={{
               background: [
-                'radial-gradient(circle at 0% 0%, rgb(59, 130, 246) 0%, transparent 50%)',  // blue-500
-                'radial-gradient(circle at 0% 0%, rgb(37, 99, 235) 0%, transparent 50%)',   // blue-600
-                'radial-gradient(circle at 0% 0%, rgb(29, 78, 216) 0%, transparent 50%)',   // blue-700
-                'radial-gradient(circle at 0% 0%, rgb(37, 99, 235) 0%, transparent 50%)',   // blue-600
-                'radial-gradient(circle at 0% 0%, rgb(59, 130, 246) 0%, transparent 50%)',  // blue-500
+                'radial-gradient(circle at 0% 0%, rgb(59, 130, 246) 0%, transparent 50%)',
+                'radial-gradient(circle at 0% 0%, rgb(37, 99, 235) 0%, transparent 50%)',
+                'radial-gradient(circle at 0% 0%, rgb(29, 78, 216) 0%, transparent 50%)',
+                'radial-gradient(circle at 0% 0%, rgb(37, 99, 235) 0%, transparent 50%)',
+                'radial-gradient(circle at 0% 0%, rgb(59, 130, 246) 0%, transparent 50%)',
               ]
             }}
             transition={{
@@ -146,48 +76,22 @@ export default function Hero() {
             className="absolute bottom-0 right-0 w-full h-full"
             animate={{
               background: [
-                'radial-gradient(circle at 100% 100%, rgb(96, 165, 250) 0%, transparent 50%)',  // blue-400
-                'radial-gradient(circle at 100% 100%, rgb(59, 130, 246) 0%, transparent 50%)',  // blue-500
-                'radial-gradient(circle at 100% 100%, rgb(37, 99, 235) 0%, transparent 50%)',   // blue-600
-                'radial-gradient(circle at 100% 100%, rgb(59, 130, 246) 0%, transparent 50%)',  // blue-500
-                'radial-gradient(circle at 100% 100%, rgb(96, 165, 250) 0%, transparent 50%)',  // blue-400
+                'radial-gradient(circle at 100% 100%, rgb(96, 165, 250) 0%, transparent 50%)',
+                'radial-gradient(circle at 100% 100%, rgb(59, 130, 246) 0%, transparent 50%)',
+                'radial-gradient(circle at 100% 100%, rgb(37, 99, 235) 0%, transparent 50%)',
+                'radial-gradient(circle at 100% 100%, rgb(59, 130, 246) 0%, transparent 50%)',
+                'radial-gradient(circle at 100% 100%, rgb(96, 165, 250) 0%, transparent 50%)',
               ]
             }}
             transition={{
               duration: 8,
               repeat: Infinity,
               ease: "linear",
-              delay: 4 // Offset to create alternating effect
+              delay: 4
             }}
           />
         </div>
       </div>
-
-      {/* Floating Food Icons */}
-      {foodIcons.map(({ Icon, position, size, delay, rotate }, index) => (
-        <motion.div
-          key={index}
-          className="absolute text-primary/30 hidden md:block z-[1]"
-          style={{
-            left: position.x,
-            top: position.y,
-          }}
-          initial={{ opacity: 0, y: 20, rotate: rotate }}
-          animate={{ 
-            opacity: [0.3, 0.5, 0.3],
-            y: [0, -15, 0],
-            rotate: [rotate - 5, rotate + 5, rotate - 5]
-          }}
-          transition={{
-            duration: 4,
-            delay: delay,
-            repeat: Infinity,
-            ease: 'easeInOut'
-          }}
-        >
-          <Icon size={size} />
-        </motion.div>
-      ))}
 
       <div className="container-custom relative z-[2]">
         <div className="flex flex-col md:grid md:grid-cols-2 gap-8 md:gap-12 items-center">

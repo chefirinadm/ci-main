@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import { HiArrowRight } from 'react-icons/hi'
 
+// Menu data - Split into pages
 const services = [
   {
     id: 1,
@@ -11,10 +12,10 @@ const services = [
     title: 'Food Delivery',
     description: 'Enjoy the convenience of our food delivery services, bringing the flavors of Chef Irina Restaurant right to your doorstep. Our carefully crafted menus ensure a delightful experience, whether you\'re in the office or at home.',
     images: [
-      '/images/food/01_Borsh.JPG',
-      '/images/food/01_Cheburek.JPG',
-      '/images/food/02_Crapes_With_Beef_Tounge&creamy_Mushroom_3pcs.JPG',
-      '/images/food/04_ChickenKiev.JPG',
+      '/images/services/food-delivery/talabat.jpg',
+      '/images/services/food-delivery/deliveroo.jpg',
+      '/images/services/food-delivery/careem.webp',
+      '/images/services/food-delivery/noon-Food.jpg',
     ]
   },
   {
@@ -23,10 +24,10 @@ const services = [
     title: 'Private Events',
     description: 'Let us cater your special occasions with our exceptional service and delectable menu options. Perfect for corporate events, private parties, and celebrations.',
     images: [
-      '/images/food/04_Beetroot_Salad.JPG',
-      '/images/food/04_MeatBalls_Soup.jpg',
-      '/images/food/05_Fried_Pelmeni.jpeg',
-      '/images/food/06_Crab_Salad.JPG',
+      '/images/services/private-events/private-1.jpg',
+      '/images/services/private-events/private-2.webp',
+      '/images/services/private-events/private-3.webp',
+      '/images/services/private-events/private-4.jpg',
     ]
   },
   {
@@ -35,10 +36,10 @@ const services = [
     title: 'Personal Chef',
     description: 'Experience the luxury of having a personal chef prepare exquisite meals in your home. Perfect for intimate dinners and special occasions.',
     images: [
-      '/images/food/07_Eggplant_Roll_With_Beef.JPG',
-      '/images/food/07_UkhaSoup.jpg',
-      '/images/food/08_Herring_Fillet_With_Potato.JPG',
-      '/images/food/09_UzbekPilaf.JPG',
+      '/images/services/personal-chef/chef-at-the-pass.webp',
+      '/images/services/personal-chef/chef-services.webp',
+      '/images/services/personal-chef/hotel-chef.webp',
+      '/images/services/personal-chef/platting-4282016_1280.webp',
     ]
   },
   {
@@ -47,10 +48,10 @@ const services = [
     title: 'Corporate Catering',
     description: 'Elevate your business meetings and events with our professional catering services. We ensure quality and punctuality for all corporate functions.',
     images: [
-      '/images/food/12_Krimsky_salad.jpg',
-      '/images/food/15_Olive_Salad.JPG',
-      '/images/food/20_Vinigret.JPG',
-      '/images/food/01_Achuchuk.JPG',
+      '/images/services/corporate-catering/catering-1.webp',
+      '/images/services/corporate-catering/catering-2.webp',
+      '/images/services/corporate-catering/catering-3.webp',
+      '/images/services/corporate-catering/catering-4.png',
     ]
   }
 ]
