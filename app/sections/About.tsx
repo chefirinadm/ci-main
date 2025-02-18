@@ -1,12 +1,30 @@
 'use client'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { TbLeaf, TbChefHat } from 'react-icons/tb'
 import useMenuRedirect from '../hooks/useMenuRedirect'
 import RedirectModal from '../components/RedirectModal'
+import { useState, useEffect } from 'react'
 
 export default function About() {
   const { showRedirectModal, setShowRedirectModal, handleMenuClick } = useMenuRedirect()
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+
+  const images = [
+    '/images/food/about-section/01_Borsh_soup.jpg',
+    '/images/food/about-section/01_Cucumber_crab_seaweed_salad.jpg',
+    '/images/food/about-section/02_Chicken_Tabaka.jpg',
+    '/images/food/about-section/04_King_Prawns_Roll.jpg',
+    '/images/food/about-section/05_Qutab.jpg'
+  ]
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length)
+    }, 3000)
+
+    return () => clearInterval(timer)
+  }, [])
 
   const features = [
     {
@@ -27,10 +45,10 @@ export default function About() {
 
   return (
     <>
-      <section id="about" className="py-20 bg-white">
+      <section id="about" className="py-12 bg-white">
         <div className="container-custom">
           {/* Mobile-first layout */}
-          <div className="flex flex-col md:hidden gap-8 mb-12">
+          <div className="flex flex-col md:hidden gap-6 mb-8">
             {/* Title first */}
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
@@ -52,12 +70,24 @@ export default function About() {
               transition={{ duration: 0.8 }}
             >
               <div className="relative aspect-[4/3] rounded-3xl overflow-hidden">
-                <Image
-                  src="/images/food/01_Borsh.JPG"
-                  alt="Signature Dish"
-                  fill
-                  className="object-cover hover:scale-105 transition-transform duration-700"
-                />
+                <AnimatePresence initial={false}>
+                  <motion.div
+                    key={currentImageIndex}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    transition={{ duration: 0.3 }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={images[currentImageIndex]}
+                      alt="Signature Dish"
+                      fill
+                      className="object-cover"
+                      priority
+                    />
+                  </motion.div>
+                </AnimatePresence>
               </div>
               
               {/* Stats Card */}
@@ -173,12 +203,24 @@ export default function About() {
               transition={{ duration: 0.8 }}
             >
               <div className="relative aspect-[4/3] rounded-3xl overflow-hidden">
-                <Image
-                  src="/images/food/01_Borsh.JPG"
-                  alt="Signature Dish"
-                  fill
-                  className="object-cover hover:scale-105 transition-transform duration-700"
-                />
+                <AnimatePresence initial={false}>
+                  <motion.div
+                    key={currentImageIndex}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    transition={{ duration: 0.3 }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={images[currentImageIndex]}
+                      alt="Signature Dish"
+                      fill
+                      className="object-cover"
+                      priority
+                    />
+                  </motion.div>
+                </AnimatePresence>
               </div>
               
               {/* Stats Card */}
@@ -208,16 +250,12 @@ export default function About() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="space-y-8"
+              className="space-y-6"
             >
-              <h2 className="text-5xl font-bold text-primary mb-4">
+              <h2 className="text-5xl font-bold text-primary mb-3">
                 Experience Our Culinary Journey
               </h2>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                View our authentic menu featuring premium beef dishes and read our customer reviews
-              </p>
-              
-              <div className="space-y-4 text-gray-600">
+              <div className="space-y-3 text-gray-600">
                 <p>
                   Welcome to chef Irina's kitchen where we bring the best of culinary 
                   experiences right to your doorstep. Our mission is to simply provide 
@@ -232,7 +270,7 @@ export default function About() {
               </div>
 
               {/* Features Grid */}
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
+              <div className="grid md:grid-cols-2 gap-4 mt-6">
                 {features.map((feature, index) => (
                   <motion.div
                     key={index}
