@@ -4,13 +4,16 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import useMenuRedirect from '../hooks/useMenuRedirect'
 import RedirectModal from './RedirectModal'
 import { RiMenu3Line, RiCloseLine } from 'react-icons/ri'
+import { FaPhone } from 'react-icons/fa'
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const { showRedirectModal, setShowRedirectModal, handleMenuClick } = useMenuRedirect()
+  const pathname = usePathname()
 
   const menuItems = [
     { href: '/', text: 'Home' },
@@ -25,30 +28,58 @@ export default function Navbar() {
     <nav className="fixed top-0 left-0 right-0 h-20 bg-white/80 backdrop-blur-lg z-50 shadow-sm">
       <div className="container-custom h-full">
         <div className="flex items-center justify-between h-full">
-          {/* Logo */}
-          <Link href="/" className="relative">
-            <Image
-              src="/images/logo-ci.png"
-              alt="Chef Irina"
-              width={140}
-              height={48}
-              className="w-auto h-12"
-            />
-          </Link>
+          {/* Logo and Title Section */}
+          <div className="flex items-center gap-4">
+            <Link href="/" className="relative">
+              <Image
+                src="/images/logo-ci.png"
+                alt="Chef Irina"
+                width={140}
+                height={48}
+                className="w-auto h-12"
+              />
+            </Link>
+            <div className="hidden sm:flex flex-col">
+              <h1 className="text-xl font-semibold text-gray-800">Chef Irina</h1>
+              <p className="text-sm text-gray-600">FEED EVERYONE - EST 2023</p>
+            </div>
+          </div>
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
-            {menuItems.map((item) => (
-              <Link
-                key={item.text}
-                href={item.href}
-                onClick={item.onClick}
-                className="text-gray-600 hover:text-primary transition-colors relative group"
-              >
-                {item.text}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
-              </Link>
-            ))}
+            <div className="text-primary font-medium flex items-center gap-2 mr-6 group">
+              <div className="flex items-center gap-2 hover:scale-105 transition-transform">
+                <FaPhone className="text-lg group-hover:rotate-12 transition-transform" />
+                <a href="tel:+971585519590" className="hover:text-primary/80 transition-colors relative">
+                  +971 58 551 9590
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+                </a>
+              </div>
+            </div>
+            {menuItems.map((item) => {
+              const isActive = pathname === item.href
+              return (
+                <Link
+                  key={item.text}
+                  href={item.href}
+                  onClick={item.onClick}
+                  className={`relative group py-2 transition-colors ${
+                    isActive 
+                      ? 'text-primary font-bold' 
+                      : 'text-gray-600 hover:text-primary'
+                  }`}
+                >
+                  {item.text}
+                  <span 
+                    className={`absolute -bottom-1 left-0 h-0.5 bg-primary transition-all duration-300 ${
+                      isActive 
+                        ? 'w-full' 
+                        : 'w-0 group-hover:w-full'
+                    }`}
+                  />
+                </Link>
+              )
+            })}
           </div>
 
           {/* Mobile Menu Button */}
