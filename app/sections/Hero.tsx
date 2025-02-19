@@ -8,19 +8,28 @@ import RedirectModal from '../components/RedirectModal'
 
 const titles = [
   {
-    main: "Slavic & Uzbek",
-    sub: "Tradition",
-    description: "Experience authentic Slavic and Uzbek cuisine, crafted with passion in Dubai."
-  },
-  {
-    main: "Mediterranean",
-    sub: "Excellence",
-    description: "Where Mediterranean flavors meet exceptional ingredients and elegant presentation."
+    main: "Russian Cuisine",
+    heading: "Traditional",
+    sub: "Heritage",
+    description: "Experience authentic Russian flavors crafted with passion and expertise. Discover traditional recipes that have been perfected through generations."
   },
   {
     main: "Japanese Cuisine",
-    sub: "Mastery",
-    description: "Contemporary Japanese dishes creating unforgettable dining experiences."
+    heading: "Modern",
+    sub: "Excellence",
+    description: "Where precision meets innovative culinary artistry in every dish. Savor the harmony of traditional Japanese techniques with contemporary presentation."
+  },
+  {
+    main: "Mediterranean Cuisine",
+    heading: "Fresh",
+    sub: "Elegance",
+    description: "Indulge in the vibrant flavors of Mediterranean cooking with fresh ingredients. Experience the perfect blend of healthy and delicious dining."
+  },
+  {
+    main: "Uzbek Cuisine",
+    heading: "Authentic",
+    sub: "Tradition",
+    description: "Discover the rich heritage of Central Asian cooking with our signature dishes. Each plate tells a story of ancient traditions and bold flavors."
   }
 ]
 
@@ -211,7 +220,7 @@ export default function Hero() {
                         animate={{ y: 0 }}
                         transition={{ duration: 0.7, delay: 0.2 }}
                       >
-                        Experience Authentic
+                        {titles[currentIndex].heading}
                       </motion.span>
                     </div>
                     <div className="overflow-hidden">
@@ -221,7 +230,7 @@ export default function Hero() {
                         animate={{ y: 0 }}
                         transition={{ duration: 0.7, delay: 0.3 }}
                       >
-                        Cuisine in Dubai
+                        {titles[currentIndex].main}
                       </motion.span>
                     </div>
                   </motion.h1>
@@ -229,7 +238,7 @@ export default function Hero() {
                   <motion.p 
                     className="text-sm sm:text-base md:text-xl text-gray-600 mb-4 sm:mb-6 md:mb-8 leading-relaxed max-w-xl mx-auto md:mx-0"
                   >
-                    {["View", "our", "menu", "featuring", "premium", "beef", "dishes", "and", "discover", "authentic", "Slavic,", "Mediterranean,", "Japanese", "&", "Uzbek", "flavors"].map((word, i) => (
+                    {titles[currentIndex].description.split(' ').map((word, i) => (
                       <motion.span
                         key={i}
                         className="inline-block mr-1"
