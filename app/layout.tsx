@@ -16,12 +16,12 @@ const titilliumWeb = Titillium_Web({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.chefirinauae.com'),
-  title: 'Menu & Premium Beef Dishes - Experience Chef Irina Dubai',
-  description: 'View our authentic menu featuring premium beef dishes and experience the finest Slavic, Mediterranean, Japanese & Uzbek cuisine at Chef Irina Restaurant Dubai. Visit our locations today.',
-  keywords: 'Chef Irina Restaurant, Dubai restaurants, Slavic food Dubai, Japanese cuisine, Uzbek food, Mediterranean restaurant, Dubai catering, Al Barsha restaurants, Business Bay dining, JLT restaurants',
+  title: 'Russian & Mediterranean Cuisine Dubai - Chef Irina',
+  description: 'Authentic Russian, Central Asian & Mediterranean cuisine in Dubai. Traditional Slavic dishes and home-style cooking. Visit our Al Barsha, Business Bay locations.',
+  keywords: 'Russian cuisine Dubai, Slavic food, Central Asian food, Mediterranean dishes, Russian food Dubai, Georgian dishes, Uzbek cuisine, Dubai dining, Al Barsha, Business Bay, Silicon Oasis',
   openGraph: {
-    title: 'Experience Our Menu - Premium Beef Dishes at Chef Irina Dubai',
-    description: 'View our authentic menu featuring premium beef dishes and experience the finest Slavic, Mediterranean, Japanese & Uzbek cuisine at Chef Irina Restaurant Dubai. Visit our locations today.',
+    title: 'Russian & Mediterranean Cuisine Dubai - Chef Irina',
+    description: 'Authentic Russian, Central Asian & Mediterranean cuisine in Dubai. Traditional Slavic dishes and home-style cooking. Three locations to serve you.',
     url: 'https://www.chefirinauae.com',
     siteName: 'Chef Irina Restaurant',
     images: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Chef Irina Restaurant Dubai',
+        alt: 'Russian & Mediterranean Cuisine Dubai - Chef Irina',
       },
     ],
     locale: 'en_US',
