@@ -8,10 +8,10 @@ import RedirectModal from '../components/RedirectModal'
 
 const titles = [
   {
-    main: "Russian Cuisine",
+    main: "Slavic Cuisine",
     heading: "Traditional",
     sub: "Heritage",
-    description: "Experience authentic Russian flavors crafted with passion and expertise. Discover traditional recipes that have been perfected through generations."
+    description: "Experience authentic Slavic flavors crafted with passion and expertise. Discover traditional recipes that have been perfected through generations."
   },
   {
     main: "Japanese Cuisine",
@@ -26,7 +26,7 @@ const titles = [
     description: "Indulge in the vibrant flavors of Mediterranean cooking with fresh ingredients. Experience the perfect blend of healthy and delicious dining."
   },
   {
-    main: "Uzbek Cuisine",
+    main: "Central Asian Cuisine",
     heading: "Authentic",
     sub: "Tradition",
     description: "Discover the rich heritage of Central Asian cooking with our signature dishes. Each plate tells a story of ancient traditions and bold flavors."

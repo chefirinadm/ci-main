@@ -20,7 +20,7 @@ const positions = [
       'Strong knowledge of Dubai roads and areas'
     ],
     icon: FaUsers,
-    status: 'Closed'
+    status: 'Open'
   },
   {
     title: 'Sushi Chef',

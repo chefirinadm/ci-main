@@ -10,9 +10,9 @@ export async function POST(request: Request) {
     const data = await resend.emails.send({
       from: 'Chef Irina <onboarding@resend.dev>',
       to: ['info@chefirinauae.com'], // Replace with your email
-      subject: `Contact Form: ${subject}`,
+      subject: `New Contact: ${subject}`,
       html: `
-        <h2>New Contact Form Submission</h2>
+        <h2>New Contact</h2>
         <p><strong>Name:</strong> ${name}</p>
         <p><strong>Email:</strong> ${email}</p>
         <p><strong>Subject:</strong> ${subject}</p>
@@ -23,6 +23,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true, data });
   } catch (error) {
+    console.error('Error sending email:', error);
     return NextResponse.json({ success: false, error: (error as Error).message });
   }
 } 

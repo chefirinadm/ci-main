@@ -14,10 +14,12 @@ export default function JobApplicationModal({ isOpen, onClose, position }: JobAp
     name: '',
     email: '',
     phone: '+971',
-    cv: null as File | null
+    cv: null as File | null,
+    coverLetter: ''
   })
   const [isDragging, setIsDragging] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState('')
 
   const handleDragOver = (e: React.DragEvent) => {
@@ -51,21 +53,66 @@ export default function JobApplicationModal({ isOpen, onClose, position }: JobAp
     }
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Here you would typically send the data to your server
-    // For now, we'll just show the success message
-    setShowSuccess(true)
-    setTimeout(() => {
-      onClose()
-      setShowSuccess(false)
-      setFormData({
-        name: '',
-        email: '',
-        phone: '+971',
-        cv: null
+    setIsSubmitting(true)
+    setError('')
+
+    try {
+      // First, convert CV to base64
+      const cvBase64 = formData.cv ? await convertFileToBase64(formData.cv) : null
+
+      const data = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        position,
+        coverLetter: formData.coverLetter,
+        cv: cvBase64,
+        cvFileName: formData.cv?.name
+      }
+
+      const response = await fetch('/api/apply', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
       })
-    }, 2000)
+
+      const result = await response.json()
+
+      if (result.success) {
+        setShowSuccess(true)
+        setTimeout(() => {
+          onClose()
+          setShowSuccess(false)
+          setFormData({
+            name: '',
+            email: '',
+            phone: '+971',
+            cv: null,
+            coverLetter: ''
+          })
+        }, 3000)
+      } else {
+        throw new Error(result.error || 'Failed to submit application')
+      }
+    } catch (error) {
+      console.error('Error submitting application:', error)
+      setError('Failed to submit application. Please try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  const convertFileToBase64 = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.readAsDataURL(file)
+      reader.onload = () => resolve(reader.result as string)
+      reader.onerror = error => reject(error)
+    })
   }
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -147,45 +194,64 @@ export default function JobApplicationModal({ isOpen, onClose, position }: JobAp
                         required
                         value={formData.phone}
                         onChange={handlePhoneChange}
-                        placeholder="+971 xxx xx xx xx"
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">CV (PDF only)</label>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Cover Letter</label>
+                      <textarea
+                        required
+                        value={formData.coverLetter}
+                        onChange={e => setFormData(prev => ({ ...prev, coverLetter: e.target.value }))}
+                        rows={4}
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary resize-none"
+                        placeholder="Tell us why you'd be a great fit..."
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">CV/Resume (PDF only)</label>
                       <div
-                        onClick={() => document.querySelector<HTMLInputElement>('input[type="file"]')?.click()}
                         onDragOver={handleDragOver}
                         onDragLeave={handleDragLeave}
                         onDrop={handleDrop}
-                        className={`border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-colors
-                          ${isDragging ? 'border-primary bg-primary/5' : 'border-gray-300 hover:border-primary/50'}`}
+                        className={`border-2 border-dashed rounded-lg p-4 text-center ${
+                          isDragging ? 'border-primary bg-primary/5' : 'border-gray-300'
+                        }`}
                       >
-                        {formData.cv ? (
-                          <div className="text-primary font-medium">{formData.cv.name}</div>
-                        ) : (
-                          <div className="text-gray-500">
-                            Drag and drop your CV here, or click to select
-                          </div>
-                        )}
                         <input
                           type="file"
                           accept=".pdf"
                           onChange={handleFileInput}
                           className="hidden"
+                          id="cv-upload"
                         />
+                        <label
+                          htmlFor="cv-upload"
+                          className="cursor-pointer text-sm text-gray-600"
+                        >
+                          {formData.cv ? (
+                            <span className="text-primary">{formData.cv.name}</span>
+                          ) : (
+                            <>
+                              <span className="text-primary">Click to upload</span> or drag and drop
+                              <br />
+                              PDF (max. 5MB)
+                            </>
+                          )}
+                        </label>
                       </div>
-                      {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
+                      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
                     </div>
 
                     <button
                       type="submit"
                       className="w-full py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 
                         transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
-                      disabled={!formData.cv || !formData.name || !formData.email || formData.phone.length < 13}
+                      disabled={isSubmitting || !formData.cv || !formData.name || !formData.email || formData.phone.length < 13}
                     >
-                      Apply Now
+                      {isSubmitting ? 'Submitting...' : 'Submit Application'}
                     </button>
                   </form>
                 </div>
