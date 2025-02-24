@@ -56,7 +56,7 @@ export default function Contact() {
     <main>
       <PageBanner
         title="Contact Us"
-        image="/images/food/01_Borsh.JPG"
+        image="/images/about/contact.jpeg"
         hideOverlay={false}
         hideText={false}
       />

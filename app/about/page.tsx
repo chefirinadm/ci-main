@@ -32,9 +32,11 @@ export default function About() {
     <main>
       <PageBanner
         title="About Us"
-        image="/images/07_MixGrill.JPG"
+        image="/images/about/about.jpg"
         hideOverlay={true}
         hideText={true}
+        imagePosition="50% 80%"
+        imageScale={0.9}
       />
 
       {/* Unleash Section - Centered */}
@@ -77,7 +79,7 @@ export default function About() {
             </motion.div>
             <motion.div className="flex justify-end w-fit">
               <ResponsiveSquareImage
-                src="/images/food/01_Borsh.JPG"
+                src="/images/food/about-section/01_Borsh_soup.jpg"
                 alt="Venture beyond the ordinary"
               />
             </motion.div>
@@ -91,7 +93,7 @@ export default function About() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 items-center">
             <motion.div className="flex justify-start">
               <ResponsiveSquareImage
-                src="/images/food/05_Fried_Pelmeni.jpeg"
+                src="/images/food/about-section/05_Qutab.jpg"
                 alt="Slavic Comforts"
               />
             </motion.div>
@@ -143,7 +145,7 @@ export default function About() {
             </motion.div>
             <motion.div className="flex justify-end">
               <ResponsiveSquareImage
-                src="/images/food/02_Crapes_With_Beef_Tounge&creamy_Mushroom_3pcs.JPG"
+                src="/images/food/about-section/04_King_Prawns_Roll.jpg"
                 alt="The subtlety of japan"
               />
             </motion.div>
@@ -209,7 +211,7 @@ export default function About() {
             </motion.div>
             <motion.div className="flex justify-end">
               <ResponsiveSquareImage
-                src="/images/food/04_ChickenKiev.JPG"
+                src="/images/services/private-events/private-3.webp"
                 alt="Celebratory cuisine"
               />
             </motion.div>

@@ -8,6 +8,8 @@ interface PageBannerProps {
   subtitle?: string
   hideOverlay?: boolean
   hideText?: boolean
+  imagePosition?: string
+  imageScale?: number
 }
 
 export default function PageBanner({ 
@@ -15,7 +17,9 @@ export default function PageBanner({
   image, 
   subtitle,
   hideOverlay = false,
-  hideText = false 
+  hideText = false,
+  imagePosition = '50% 50%',
+  imageScale = 1
 }: PageBannerProps) {
   return (
     <section className="relative h-[30vh] md:h-[40vh] overflow-hidden mt-[80px]">
@@ -30,7 +34,8 @@ export default function PageBanner({
           src={image}
           alt={title}
           fill
-          className="object-cover"
+          className={`object-cover object-center ${imageScale !== 1 ? `scale-${imageScale * 100}` : ''}`}
+          style={{ objectPosition: imagePosition }}
           priority
         />
       </motion.div>

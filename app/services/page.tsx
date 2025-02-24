@@ -12,28 +12,28 @@ const services = [
     icon: GiPartyPopper,
     title: 'Event Catering',
     description: 'From intimate gatherings to grand celebrations, we provide full-service catering with authentic Slavic, Russian, and Mediterranean cuisine.',
-    image: '/images/food/07_MixGrill.JPG',
+    image: '/images/services/private-events/private-3.webp',
     delay: 0.1
   },
   {
     icon: GiCook,
     title: 'Private Chef',
     description: 'Experience personalized culinary excellence with our private chef service, bringing restaurant-quality dishes to your home.',
-    image: '/images/food/04_ChickenKiev.JPG',
+    image: '/images/services/personal-chef/chef-services.webp',
     delay: 0.2
   },
   {
     icon: FaTruck,
     title: 'Food Delivery',
     description: 'Enjoy our delicious meals in the comfort of your home with our reliable delivery service across Dubai.',
-    image: '/images/food/01_Borsh.JPG',
+    image: '/images/services/food-delivery/deliveroo.jpg',
     delay: 0.3
   },
   {
     icon: GiMeal,
     title: 'Corporate Catering',
     description: 'Elevate your corporate events with our professional catering services, featuring diverse menu options and impeccable presentation.',
-    image: '/images/food/02_Crapes_With_Beef_Tounge&creamy_Mushroom_3pcs.JPG',
+    image: '/images/services/corporate-catering/catering-2.webp',
     delay: 0.4
   }
 ]
@@ -45,9 +45,11 @@ export default function Services() {
     <main>
       <PageBanner
         title="Our Services"
-        image="/images/food/04_ChickenKiev.JPG"
+        image="/images/services/private-events/private-4.jpg"
         hideOverlay={false}
         hideText={false}
+        imagePosition="50% 70%"
+        imageScale={1.2}
       />
 
       {/* Services Introduction */}
@@ -61,7 +63,7 @@ export default function Services() {
           >
             <h2 className="text-5xl font-bold text-primary mb-4">Experience Our Premium Services</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              View our menu and read customer reviews about our authentic Slavic, Mediterranean, Japanese & Uzbek cuisine, including our premium beef dishes
+              View our menu and read customer reviews about our authentic Slavic, Mediterranean, Japanese & Central Asian cuisine, including our premium beef dishes
             </p>
           </motion.div>
 
