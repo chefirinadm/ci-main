@@ -16,12 +16,12 @@ const titilliumWeb = Titillium_Web({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.chefirinauae.com'),
-  title: 'Authentic Russian Cuisine in Dubai - Chef Irina | Uzbek & Japanese',
-  description: 'Experience authentic Russian, Uzbek, Japanese & Mediterranean cuisine in Dubai. Three locations: Al Barsha, Business Bay & Silicon Oasis.',
+  title: 'Authentic Slavic Cuisine in Dubai - Chef Irina | Uzbek & Japanese',
+  description: 'Experience authentic Slavic, Uzbek, Japanese & Mediterranean cuisine in Dubai. Three locations: Al Barsha, Business Bay & Silicon Oasis.',
   keywords: 'Russian cuisine Dubai, Russian food Dubai, Uzbek cuisine, Japanese cuisine Dubai, Mediterranean cuisine Dubai, Chef Irina Dubai',
   openGraph: {
-    title: 'Authentic Russian Cuisine in Dubai - Chef Irina | Uzbek & Japanese',
-    description: 'Experience authentic Russian, Uzbek, Japanese & Mediterranean cuisine in Dubai. Three locations: Al Barsha, Business Bay & Silicon Oasis.',
+    title: 'Authentic Slavic Cuisine in Dubai - Chef Irina | Uzbek & Japanese',
+    description: 'Experience authentic Slavic, Uzbek, Japanese & Mediterranean cuisine in Dubai. Three locations: Al Barsha, Business Bay & Silicon Oasis.',
     url: 'https://www.chefirinauae.com',
     siteName: 'Chef Irina Dubai',
     images: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Authentic Russian Cuisine in Dubai - Chef Irina',
+        alt: 'Authentic Slavic Cuisine in Dubai - Chef Irina',
       },
     ],
     locale: 'en_US',
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Authentic Russian Cuisine in Dubai - Chef Irina',
-    description: 'Experience authentic Russian, Uzbek, Japanese & Mediterranean cuisine in Dubai.',
+    title: 'Authentic Slavic Cuisine in Dubai - Chef Irina',
+    description: 'Experience authentic Slavic, Uzbek, Japanese & Mediterranean cuisine in Dubai.',
     images: ['/images/og-image.jpg'],
   },
   icons: {
@@ -96,10 +96,10 @@ export default function RootLayout({
               "@type": "Restaurant",
               "name": "Chef Irina Dubai",
               "image": "https://chefirinauae.com/images/logo-ci.png",
-              "description": "Authentic Russian, Uzbek, Japanese & Mediterranean cuisine in Dubai",
+              "description": "Authentic Slavic, Uzbek, Japanese & Mediterranean cuisine in Dubai",
               "priceRange": "$$",
               "servesCuisine": [
-                "Russian",
+                "Slavic",
                 "Uzbek",
                 "Japanese",
                 "Mediterranean"

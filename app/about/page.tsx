@@ -93,7 +93,7 @@ export default function About() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 items-center">
             <motion.div className="flex justify-start">
               <ResponsiveSquareImage
-                src="/images/food/about-section/05_Qutab.jpg"
+                src="/images/about/Fried_Pelmeni.jpeg"
                 alt="Slavic Comforts"
               />
             </motion.div>
