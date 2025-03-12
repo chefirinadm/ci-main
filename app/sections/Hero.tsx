@@ -40,15 +40,9 @@ const locations = [
   { name: 'Silicon Oasis', delay: 0.4 }
 ]
 
-const images = [
-  '/images/about/DSC09465.jpg',
-  '/images/about/12_Uzbek_Pilaf_Beef.jpg'
-]
-
 export default function Hero() {
   const controls = useAnimation()
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const { showRedirectModal, setShowRedirectModal, handleMenuClick } = useMenuRedirect()
 
   useEffect(() => {
@@ -61,163 +55,32 @@ export default function Hero() {
       setCurrentIndex((prev) => (prev + 1) % titles.length)
     }, 5000)
 
-    const imageTimer = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % images.length)
-    }, 5000)
-
     return () => {
       clearInterval(titleTimer)
-      clearInterval(imageTimer)
     }
   }, [controls])
 
   return (
     <section id="home" className="relative min-h-[calc(100vh-80px)] flex items-center overflow-hidden">
-      {/* Background Gradient */}
-      <div className="absolute inset-0">
-        <div 
-          className="absolute inset-0 opacity-30"
+      {/* Video Background */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-black/40 z-10"></div>
+        <video 
+          autoPlay 
+          loop 
+          muted 
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
         >
-          <motion.div 
-            className="absolute top-0 left-0 w-full h-full"
-            animate={{
-              background: [
-                'radial-gradient(circle at 0% 0%, rgb(59, 130, 246) 0%, transparent 50%)',
-                'radial-gradient(circle at 0% 0%, rgb(37, 99, 235) 0%, transparent 50%)',
-                'radial-gradient(circle at 0% 0%, rgb(29, 78, 216) 0%, transparent 50%)',
-                'radial-gradient(circle at 0% 0%, rgb(37, 99, 235) 0%, transparent 50%)',
-                'radial-gradient(circle at 0% 0%, rgb(59, 130, 246) 0%, transparent 50%)',
-              ]
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: "linear"
-            }}
-          />
-          <motion.div 
-            className="absolute bottom-0 right-0 w-full h-full"
-            animate={{
-              background: [
-                'radial-gradient(circle at 100% 100%, rgb(96, 165, 250) 0%, transparent 50%)',
-                'radial-gradient(circle at 100% 100%, rgb(59, 130, 246) 0%, transparent 50%)',
-                'radial-gradient(circle at 100% 100%, rgb(37, 99, 235) 0%, transparent 50%)',
-                'radial-gradient(circle at 100% 100%, rgb(59, 130, 246) 0%, transparent 50%)',
-                'radial-gradient(circle at 100% 100%, rgb(96, 165, 250) 0%, transparent 50%)',
-              ]
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: "linear",
-              delay: 4
-            }}
-          />
-        </div>
+          <source src="/videos/IMG_1809.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
       </div>
 
       <div className="container-custom relative z-[2]">
-        <div className="flex flex-col md:grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-          {/* Mobile-first layout with reordered sections */}
-          
-          {/* Image Section - First on mobile */}
-          <div className="relative order-1 md:order-2 w-full h-full flex items-center justify-center pt-12 md:pt-16">
-            <motion.div 
-              className="relative w-[320px] sm:w-[380px] md:w-[440px] h-[300px] sm:h-[400px] md:h-[450px] mx-auto md:mx-0"
-              style={{ perspective: 2000 }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-white/90 rounded-3xl blur-2xl scale-95 -z-10" />
-              
-              {/* Stack of cards */}
-              <div className="relative w-full h-full">
-                {images.map((image, index) => {
-                  const isActive = index === currentImageIndex;
-                  const isNext = index === (currentImageIndex + 1) % images.length;
-                  return (
-                    <motion.div
-                      key={image}
-                      className="absolute inset-0 rounded-3xl overflow-hidden"
-                      style={{
-                        zIndex: isActive ? 20 : 10,
-                        translateY: isNext ? -16 : 0,
-                        translateX: isNext ? -8 : 0,
-                        opacity: isActive ? 1 : (isNext ? 0.9 : 0),
-                      }}
-                      initial={{ 
-                        scale: isNext ? 0.97 : 1,
-                      }}
-                      animate={{
-                        scale: isActive ? 1 : (isNext ? 0.97 : 0.95),
-                        opacity: isActive ? 1 : (isNext ? 0.9 : 0),
-                        transition: {
-                          duration: 0.5,
-                          ease: "easeOut"
-                        }
-                      }}
-                      whileHover={{ 
-                        scale: 1,
-                        translateY: isNext ? -20 : 0,
-                        opacity: 1,
-                        transition: { duration: 0.3 }
-                      }}
-                    >
-                      <div className="relative w-full h-full shadow-lg">
-                        <Image
-                          src={image}
-                          alt={`Gallery image ${index + 1}`}
-                          fill
-                          priority={index === 0}
-                          loading={index === 0 ? "eager" : "lazy"}
-                          sizes="(max-width: 640px) 320px, (max-width: 1024px) 380px, 440px"
-                          className="object-cover"
-                          quality={90}
-                        />
-                        {/* Card overlay gradient */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
-                        {/* Card border shine */}
-                        <div className="absolute inset-0 border border-white/10 rounded-3xl" />
-                      </div>
-                    </motion.div>
-                  )
-                })}
-              </div>
-
-              {/* Card shadows */}
-              <motion.div
-                className="absolute -bottom-6 left-1/2 w-[95%] h-[8px] bg-black/10 blur-lg rounded-full -z-10"
-                style={{
-                  translateX: '-50%',
-                  translateY: 0,
-                }}
-              />
-              <motion.div
-                className="absolute -bottom-6 left-1/2 w-[95%] h-[8px] bg-black/10 blur-lg rounded-full -z-10"
-                style={{
-                  translateX: '-50%',
-                  translateY: 4,
-                  opacity: 0.7,
-                }}
-              />
-            </motion.div>
-
-            {/* Image Navigation dots */}
-            <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 flex justify-center gap-2 mb-4">
-              {images.map((_, index) => (
-                <motion.button
-                  key={index}
-                  className={`w-2 h-2 rounded-full ${
-                    index === currentImageIndex ? 'bg-primary' : 'bg-primary/20'
-                  }`}
-                  onClick={() => setCurrentImageIndex(index)}
-                  whileHover={{ scale: 1.2 }}
-                  whileTap={{ scale: 0.9 }}
-                />
-              ))}
-            </div>
-          </div>
-
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           {/* Content Section */}
-          <div className="max-w-2xl w-full order-2 md:order-1 px-4 md:px-0 flex flex-col items-center md:items-start">
+          <div className="max-w-2xl w-full px-4 md:px-0 flex flex-col items-center md:items-start">
             {/* Location Badge */}
             <motion.div 
               initial={{ y: 20, opacity: 0 }}
@@ -284,7 +147,7 @@ export default function Hero() {
                   className="absolute w-full"
                 >
                   <motion.h1 
-                    className="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight text-primary mb-3 sm:mb-4 md:mb-6"
+                    className="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight text-white mb-3 sm:mb-4 md:mb-6"
                   >
                     <div className="overflow-hidden">
                       <motion.span 
@@ -309,7 +172,7 @@ export default function Hero() {
                   </motion.h1>
 
                   <motion.p 
-                    className="text-sm sm:text-base md:text-xl text-gray-600 mb-4 sm:mb-6 md:mb-8 leading-relaxed max-w-xl mx-auto md:mx-0"
+                    className="text-sm sm:text-base md:text-xl text-gray-200 mb-4 sm:mb-6 md:mb-8 leading-relaxed max-w-xl mx-auto md:mx-0"
                   >
                     {titles[currentIndex].description.split(' ').map((word, i) => (
                       <motion.span
@@ -333,11 +196,11 @@ export default function Hero() {
                     {titles.map((_, index) => (
                       <motion.div
                         key={index}
-                        className="h-1 rounded-full bg-primary/20 overflow-hidden"
+                        className="h-1 rounded-full bg-white/20 overflow-hidden"
                         style={{ width: 24 }}
                       >
                         <motion.div
-                          className="h-full bg-primary"
+                          className="h-full bg-white"
                           initial={{ scaleX: 0 }}
                           animate={{ 
                             scaleX: index === currentIndex ? 1 : 0,
