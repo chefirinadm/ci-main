@@ -37,6 +37,10 @@ Chef Irina Restaurant LLC offers Russian cuisine in Dubai. Our website allows cu
     content: `Orders can be cancelled within 5 minutes of placement by contacting customer service. Cancellation cannot be guaranteed thereafter. Refunds are issued for valid reasons (e.g., incorrect or incomplete delivery). Refund processing typically takes 7 days via the original payment method.`
   },
   {
+    title: 'Refund Policy',
+    content: `Refunds will be done on the original mode of payment used.`
+  },
+  {
     title: 'Food Allergies & Dietary Requirements',
     content: `Chef Irina Restaurant LLC uses premium ingredients. Please notify us of any allergies or dietary restrictions during ordering. We will not liable for food-related issues if not notified of allergies.`
   },
@@ -54,7 +58,17 @@ Chef Irina Restaurant LLC offers Russian cuisine in Dubai. Our website allows cu
   },
   {
     title: 'Governing Law',
-    content: `These Terms & Conditions are subject to Dubai, UAE laws. Any disputes will be presided over by Dubai courts.`
+    content: `These Terms & Conditions are subject to Dubai, UAE laws. Any disputes will be presided over by Dubai courts.
+
+Any purchase, dispute or claim arising out of or in connection with this website shall be governed and construed in accordance with the laws of the UAE.`
+  },
+  {
+    title: 'Sanctions Compliance',
+    content: `Will not provide any services or products to any Office of Foreign Assets Control (OFAC) sanctioned countries in accordance with UAE law.`
+  },
+  {
+    title: 'Privacy Policy',
+    content: `Credit/debit card details and personally identifiable information will not be stored, sold, shared or rented to any third parties.`
   },
   {
     title: 'Modifications',
