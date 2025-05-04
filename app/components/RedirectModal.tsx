@@ -84,7 +84,7 @@ export default function RedirectModal({ isOpen, onClose }: RedirectModalProps) {
               >
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-green-700 font-medium text-sm break-all">
-                    https://arjan.chef-irina.com/
+                    https://order.chefirinauae.com/
                   </p>
                   <TbExternalLink className="w-5 h-5 text-green-600 flex-shrink-0" />
                 </div>

@@ -7,7 +7,7 @@ export default function useMenuRedirect() {
     if (e) e.preventDefault();
     setShowRedirectModal(true);
     setTimeout(() => {
-      window.location.href = 'https://arjan.chef-irina.com/';
+      window.location.href = 'https://order.chefirinauae.com/';
     }, 2000);
   }, []);
 

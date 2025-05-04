@@ -11,6 +11,15 @@ import { RiMenu3Line, RiCloseLine } from 'react-icons/ri'
 import { FaPhone, FaMapMarkerAlt, FaEnvelope, FaHome, FaInfoCircle, FaUtensils, FaBook, FaUserTie, FaPhoneAlt, FaFacebookF, FaInstagram, FaTiktok, FaLinkedin } from 'react-icons/fa'
 import { IoLocationSharp } from 'react-icons/io5'
 
+interface MenuItem {
+  href: string;
+  text: string;
+  icon: React.ReactNode;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  target?: string;
+  rel?: string;
+}
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -38,11 +47,11 @@ export default function Navbar() {
     }
   }, [isOpen])
 
-  const menuItems = [
+  const menuItems: MenuItem[] = [
     { href: '/', text: 'Home', icon: <FaHome className="text-primary text-xl" /> },
     { href: '/about', text: 'About', icon: <FaInfoCircle className="text-primary text-xl" /> },
     { href: '/services', text: 'Services', icon: <FaUtensils className="text-primary text-xl" /> },
-    { href: 'https://arjan.chef-irina.com/', text: 'Menu', onClick: handleMenuClick, icon: <FaBook className="text-primary text-xl" /> },
+    { href: 'https://order.chefirinauae.com/', text: 'Menu', onClick: handleMenuClick, icon: <FaBook className="text-primary text-xl" /> },
     { href: '/career', text: 'Career', icon: <FaUserTie className="text-primary text-xl" /> },
     { href: '/contact', text: 'Contact', icon: <FaPhoneAlt className="text-primary text-xl" /> },
   ]
@@ -117,6 +126,8 @@ export default function Navbar() {
                   key={item.text}
                   href={item.href}
                   onClick={item.onClick}
+                  target={item.target}
+                  rel={item.rel}
                   className={`relative group py-2 transition-colors ${
                     isActive 
                       ? 'text-primary font-bold' 
@@ -235,6 +246,8 @@ export default function Navbar() {
                               setIsOpen(false)
                               item.onClick?.(e)
                             }}
+                            target={item.target}
+                            rel={item.rel}
                             className={`flex items-center gap-3 p-4 rounded-lg my-1 transition-colors ${
                               isActive 
                                 ? 'text-primary font-bold bg-primary/5' 

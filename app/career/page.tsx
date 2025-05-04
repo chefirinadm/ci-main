@@ -1,18 +1,91 @@
 'use client'
 import PageBanner from '../components/PageBanner'
 import { motion } from 'framer-motion'
-import { FaUtensils, FaUsers, FaTruck, FaChartLine } from 'react-icons/fa'
+import { FaUtensils, FaUsers, FaTruck, FaChartLine, FaUserTie, FaCalculator, FaArrowRight } from 'react-icons/fa'
 import Image from 'next/image'
-import JobApplicationModal from '../components/JobApplicationModal'
+import JobApplicationSidebar from '../components/JobApplicationSidebar'
+import JobDetailSidebar from '../components/JobDetailSidebar'
 import { useState } from 'react'
 
 const positions = [
+  {
+    title: 'HR Manager',
+    department: 'Human Resources',
+    type: 'Full-time',
+    location: 'Dubai',
+    description: `Oversee all aspects of human resources operations including recruitment, employee relations, performance management, and training. You will be responsible for developing and implementing HR strategies and initiatives aligned with the overall business strategy. 
+
+The ideal candidate will manage the recruitment and onboarding process, develop comprehensive training programs, maintain accurate employee records, ensure legal compliance with UAE labor laws, and handle employee relations issues with discretion and professionalism.
+
+Key responsibilities include:
+• Developing and implementing HR strategies and initiatives aligned with the overall business strategy
+• Managing the recruitment lifecycle from job posting to onboarding
+• Creating and maintaining employee handbooks, policies and procedures
+• Administering compensation and benefits programs
+• Conducting performance reviews and talent management
+• Addressing employee concerns and resolving conflicts
+• Ensuring compliance with UAE labor laws and regulations
+• Maintaining employee records and HR information systems
+
+This role offers an exciting opportunity to shape our company culture and contribute to the growth of our restaurant while working in a dynamic and fast-paced environment.`,
+    requirements: [
+      'Minimum 3 years experience in HR management in hospitality industry',
+      'Strong knowledge of UAE labor laws and regulations',
+      'Experience with HRIS systems and HR best practices',
+      'Excellent interpersonal and conflict resolution skills'
+    ],
+    icon: FaUserTie,
+    status: 'Open'
+  },
+  {
+    title: 'Accounts Executive',
+    department: 'Finance',
+    type: 'Full-time',
+    location: 'Dubai',
+    description: `Join our finance team to manage accounting operations, financial reporting, and ensure compliance with financial regulations. You will be responsible for maintaining accurate financial records, preparing monthly and quarterly reports, assisting with budget preparation, processing accounts payable and receivable, and supporting audit activities.
+
+As our Accounts Executive, you will play a crucial role in ensuring the financial health and stability of our restaurant operations by:
+• Processing daily transactions, including invoices, payments, and receipts
+• Managing accounts payable and receivable with attention to detail
+• Preparing monthly, quarterly, and annual financial statements
+• Conducting regular reconciliations of bank and credit card accounts
+• Assisting with budget preparation and monitoring budget variance
+• Maintaining organized financial records for audit purposes
+• Ensuring compliance with UAE financial regulations and reporting standards
+• Identifying cost-saving opportunities and process improvements
+• Supporting payroll administration and tax filing requirements
+• Implementing financial controls and procedures
+
+The ideal candidate will have strong analytical skills, attention to detail, and a proactive approach to financial management. This position offers a great opportunity to develop your financial expertise in the hospitality industry with a growing restaurant business.`,
+    requirements: [
+      'Bachelor\'s degree in Accounting or Finance',
+      'Minimum 2 years experience in accounting in F&B or hospitality',
+      'Proficiency in accounting software and Excel',
+      'Knowledge of UAE tax regulations and financial reporting standards'
+    ],
+    icon: FaCalculator,
+    status: 'Open'
+  },
   {
     title: 'Dispatcher',
     department: 'Operations',
     type: 'Full-time',
     location: 'Dubai',
-    description: 'Join our operations team to coordinate and manage delivery orders efficiently, ensuring timely delivery and customer satisfaction.',
+    description: `Join our operations team to coordinate and manage delivery orders efficiently, ensuring timely delivery and customer satisfaction. As a dispatcher, you will be the vital link between our kitchen, delivery personnel, and customers.
+
+Your responsibilities will include:
+• Receiving and processing incoming orders from multiple platforms (website, phone, and third-party delivery apps)
+• Coordinating with the kitchen to confirm preparation times and order status
+• Assigning deliveries to drivers based on location, order priority, and driver availability
+• Monitoring delivery status and tracking drivers' locations in real-time
+• Communicating with customers regarding order status, delivery times, and any potential delays
+• Troubleshooting and resolving delivery issues promptly
+• Maintaining accurate records of all transactions and delivery metrics
+• Optimizing delivery routes to ensure maximum efficiency
+• Managing customer feedback and addressing concerns related to delivery
+• Supporting drivers with navigation assistance and order clarification
+
+The ideal candidate will thrive in a fast-paced environment, possess excellent multitasking abilities, and remain calm under pressure. You will be responsible for ensuring that our customers receive their orders accurately and promptly, contributing directly to customer satisfaction and operational excellence.`,
     requirements: [
       'Previous experience as a dispatcher in food delivery',
       'Excellent communication and coordination skills',
@@ -78,13 +151,30 @@ const benefits = [
   'Career growth potential'
 ]
 
+// Helper function to get first paragraph of description
+const getFirstParagraph = (description: string) => {
+  const firstParagraphEnd = description.indexOf('\n\n');
+  if (firstParagraphEnd !== -1) {
+    return description.substring(0, firstParagraphEnd);
+  }
+  return description;
+};
+
 export default function Career() {
   const [selectedPosition, setSelectedPosition] = useState('')
-  const [showModal, setShowModal] = useState(false)
+  const [showApplicationSidebar, setShowApplicationSidebar] = useState(false)
+  const [selectedJobDetail, setSelectedJobDetail] = useState<typeof positions[0] | null>(null)
+  const [showJobDetail, setShowJobDetail] = useState(false)
 
   const handleApply = (position: string) => {
     setSelectedPosition(position)
-    setShowModal(true)
+    setShowApplicationSidebar(true)
+    setShowJobDetail(false)
+  }
+
+  const handleViewJobDetail = (position: typeof positions[0]) => {
+    setSelectedJobDetail(position)
+    setShowJobDetail(true)
   }
 
   return (
@@ -115,73 +205,106 @@ export default function Career() {
             </p>
           </motion.div>
 
-          {/* Current Openings */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-20">
-            {positions.map((position, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="group bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-4 sm:p-6 md:p-8 border border-gray-100 hover:border-primary/20"
-              >
-                <div className="flex flex-col sm:flex-row items-start gap-4">
-                  <div className="p-3 sm:p-4 bg-primary/10 rounded-2xl group-hover:bg-primary/20 transition-colors">
-                    <position.icon className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
-                  </div>
-                  <div className="flex-1 w-full">
-                    <div className="flex flex-col sm:flex-row justify-between items-start gap-2 mb-2">
-                      <h3 className="text-xl sm:text-2xl font-bold text-primary">{position.title}</h3>
-                      <span className={`px-3 py-1 rounded-full text-sm font-medium 
-                        ${position.status === 'Open' 
-                          ? 'bg-green-100 text-green-700' 
-                          : 'bg-red-100 text-red-700'
-                        }`}
+          {/* Job Listings - Simple Line Separators */}
+          <div className="mb-20">
+            <div>
+              {positions.map((position, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  whileHover={{ 
+                    backgroundColor: "rgba(249, 250, 251, 0.8)",
+                    scale: 1.005,
+                    transition: { duration: 0.2 }
+                  }}
+                  className="border-b border-gray-200 last:border-0 py-8 px-4 md:px-8 transition-all duration-300"
+                >
+                  <div className="flex flex-col lg:flex-row lg:items-start gap-8">
+                    {/* Left side - Position info */}
+                    <div className="flex-1">
+                      {/* Title */}
+                      <h3 className="text-2xl sm:text-3xl font-bold text-primary mb-4">{position.title}</h3>
+                      
+                      {/* All badges together in one row */}
+                      <div className="flex flex-wrap gap-2 mb-6">
+                        <span className="px-3 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium">
+                          {position.department}
+                        </span>
+                        <span className="px-3 py-1.5 bg-gray-100 rounded-full text-sm text-gray-600 font-medium">
+                          {position.type}
+                        </span>
+                        <span className="px-3 py-1.5 bg-gray-100 rounded-full text-sm text-gray-600 font-medium">
+                          {position.location}
+                        </span>
+                        <span className={`px-3 py-1.5 rounded-full text-sm font-medium 
+                          ${position.status === 'Open' 
+                            ? 'bg-green-100 text-green-700 border border-green-200' 
+                            : 'bg-red-100 text-red-700 border border-red-200'
+                          }`}
+                        >
+                          {position.status}
+                        </span>
+                      </div>
+                      
+                      {/* First paragraph of description only */}
+                      <div className="mb-4">
+                        <h4 className="text-lg font-semibold text-gray-800 mb-3">Job Description</h4>
+                        <p className="text-gray-600 leading-relaxed">{getFirstParagraph(position.description)}</p>
+                      </div>
+
+                      {/* Read Full Description Link - Updated to green */}
+                      <button 
+                        onClick={() => handleViewJobDetail(position)}
+                        className="text-green-600 font-medium flex items-center hover:underline mb-6"
                       >
-                        {position.status}
-                      </span>
+                        Read Full Description
+                        <FaArrowRight className="ml-2 text-xs" />
+                      </button>
                     </div>
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      <span className="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-600 font-medium">
-                        {position.department}
-                      </span>
-                      <span className="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-600 font-medium">
-                        {position.type}
-                      </span>
-                      <span className="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-600 font-medium">
-                        {position.location}
-                      </span>
-                    </div>
-                    <p className="text-gray-600 mb-6 leading-relaxed text-sm sm:text-base">{position.description}</p>
-                    <div className="space-y-3">
-                      <h4 className="font-semibold text-gray-900">Requirements:</h4>
-                      <ul className="space-y-2">
-                        {position.requirements.map((req, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-gray-600 text-sm sm:text-base">
-                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary/60 flex-shrink-0" />
-                            <span>{req}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="mt-6">
-                      <button
+
+                    {/* Vertical line separator */}
+                    <div className="hidden lg:block w-px bg-gray-200 self-stretch mx-2"></div>
+
+                    {/* Right side - Requirements and apply button */}
+                    <div className="lg:w-1/3 xl:w-1/4">
+                      {/* Requirements */}
+                      <div className="mb-5">
+                        <h4 className="font-semibold text-gray-900 flex items-center gap-2 mb-3">
+                          <span className="h-1 w-4 bg-primary rounded-full"></span>
+                          Requirements
+                        </h4>
+                        <ul className="space-y-2">
+                          {position.requirements.map((req, idx) => (
+                            <li key={idx} className="flex items-start gap-2 text-gray-600 text-sm">
+                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary/60 flex-shrink-0" />
+                              <span>{req}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Apply button */}
+                      <motion.button
                         onClick={() => handleApply(position.title)}
                         disabled={position.status === 'Closed'}
-                        className={`w-full sm:w-auto px-6 py-2 rounded-lg font-medium transition-colors ${
+                        whileHover={position.status === 'Open' ? { scale: 1.03 } : {}}
+                        whileTap={position.status === 'Open' ? { scale: 0.98 } : {}}
+                        className={`w-full px-5 py-2.5 rounded-lg font-medium transition-all ${
                           position.status === 'Open'
                             ? 'bg-primary text-white hover:bg-primary/90'
                             : 'bg-gray-100 text-gray-400 cursor-not-allowed'
                         }`}
                       >
                         {position.status === 'Open' ? 'Apply Now' : 'Applications Closed'}
-                      </button>
+                      </motion.button>
                     </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </div>
           </div>
 
           {/* Benefits Section - Updated for better mobile display */}
@@ -200,9 +323,9 @@ export default function Career() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-4 sm:p-6 bg-gray-50 rounded-xl hover:bg-gray-100/80 transition-colors"
+                  className="p-5 sm:p-8 bg-gradient-to-br from-white to-gray-50 rounded-xl hover:shadow-md transition-all duration-300 border border-gray-100 hover:border-primary/20"
                 >
-                  <p className="text-gray-600 font-medium text-sm sm:text-base">{benefit}</p>
+                  <p className="text-gray-700 font-medium text-base sm:text-lg">{benefit}</p>
                 </motion.div>
               ))}
             </div>
@@ -210,10 +333,18 @@ export default function Career() {
         </div>
       </section>
 
-      <JobApplicationModal
-        isOpen={showModal}
-        onClose={() => setShowModal(false)}
+      {/* Sidebars */}
+      <JobApplicationSidebar
+        isOpen={showApplicationSidebar}
+        onClose={() => setShowApplicationSidebar(false)}
         position={selectedPosition}
+      />
+
+      <JobDetailSidebar
+        isOpen={showJobDetail}
+        onClose={() => setShowJobDetail(false)}
+        position={selectedJobDetail}
+        onApply={handleApply}
       />
     </main>
   )
