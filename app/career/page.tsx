@@ -9,7 +9,7 @@ import { useState } from 'react'
 
 const positions = [
   {
-    title: 'HR Manager',
+    title: 'HR Specialist',
     department: 'Human Resources',
     type: 'Full-time',
     location: 'Dubai',
@@ -138,7 +138,37 @@ The ideal candidate will thrive in a fast-paced environment, possess excellent m
       'Excellent time management skills'
     ],
     icon: FaTruck,
-    status: 'Closed'
+    status: 'Open'
+  },
+  {
+    title: 'Steward',
+    department: 'Kitchen',
+    type: 'Full-time',
+    location: 'Dubai',
+    description: `Join our kitchen team as a Steward to maintain cleanliness and organization in our restaurant kitchen. You will play a crucial role in ensuring a hygienic environment for food preparation and service.
+
+Your responsibilities will include:
+• Washing, sanitizing, and properly storing all dishes, utensils, and kitchen equipment
+• Keeping all kitchen areas, including floors, work surfaces, and storage areas clean and organized
+• Assisting with basic food preparation tasks when needed
+• Managing waste disposal according to health and safety regulations
+• Maintaining inventory of cleaning supplies and reporting shortages
+• Supporting kitchen staff during busy periods
+• Ensuring compliance with all health, safety, and hygiene standards
+• Performing regular deep cleaning of kitchen equipment and facilities
+• Receiving and properly storing deliveries
+• Maintaining a positive attitude and working efficiently in a fast-paced environment
+
+This position is ideal for someone with strong work ethics, attention to detail, and the ability to work effectively in a team environment.`,
+    requirements: [
+      'Previous experience as a steward or kitchen porter in a restaurant setting',
+      'Knowledge of proper cleaning techniques and sanitation standards',
+      'Ability to work in a fast-paced environment',
+      'Physical stamina for standing, lifting, and carrying items throughout a shift',
+      'Basic understanding of kitchen operations and food safety'
+    ],
+    icon: FaUtensils,
+    status: 'Open'
   }
 ]
 
