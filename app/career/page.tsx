@@ -169,6 +169,42 @@ This position is ideal for someone with strong work ethics, attention to detail,
     ],
     icon: FaUtensils,
     status: 'Open'
+  },
+  {
+    title: 'Digital Marketing Specialist (Russian Speaker)',
+    department: 'Marketing',
+    type: 'Full-time',
+    location: 'Dubai',
+    description: `We are looking for an experienced Digital Marketing Specialist (Russian Speaker) to assist in the planning, execution and optimization of our online marketing efforts. The promotion of products and services through digital channels is a complex procedure with great potential which becomes increasingly useful for companies such as ours.
+
+The ideal candidate will have a passion for all things marketing and technology. You will be well-versed in the concepts surrounding digital marketing and how the Internet can become a strong asset to securing growing revenue. You will be tech-savvy and intuitive with great ideas to reinforce our marketing campaign.
+
+Responsibilities include:
+• Assist in the formulation of strategies to build a lasting digital connection with consumers
+• Plan and monitor the ongoing company presence on social media (Twitter, Facebook etc.)
+• Launch optimized online adverts through Google AdWords, Facebook, etc., to increase company and brand awareness
+• Be actively involved in SEO efforts (keyword, image optimization etc.)
+• Prepare online newsletters and promotional emails and organize their distribution through various channels
+• Provide creative ideas for content marketing and update the website
+• Collaborate with designers to improve user experience
+• Measure performance of digital marketing efforts using a variety of Web analytics tools (Google Analytics, Web Trends etc.)
+• Acquire insight in online marketing trends and keep strategies up-to-date
+• Maintain partnerships with media agencies and vendors
+
+This role offers an exciting opportunity to grow our brand presence and digital footprint in a competitive market. Fluency in Russian is essential to help us expand into new market segments.`,
+    requirements: [
+      'Proven experience as Digital Marketing Executive or similar role',
+      'Excellent understanding of digital marketing concepts and best practices',
+      'Experience with B2C social media, Google Adwords, email campaigns and SEO/SEM',
+      'Working knowledge of ad serving tools',
+      'Perfect knowledge of web analytics tools',
+      'Skills and experience in creative content writing',
+      'Analytical mindset and critical thinking',
+      'Excellent communication and interpersonal skills',
+      'Fluency in Russian and English'
+    ],
+    icon: FaChartLine,
+    status: 'Open'
   }
 ]
 
@@ -189,6 +225,22 @@ const getFirstParagraph = (description: string) => {
   }
   return description;
 };
+
+// Helper function to limit requirements to 4 items
+const getLimitedRequirements = (requirements: string[]) => {
+  return requirements.slice(0, 4);
+};
+
+// Sort positions: Open first, then by assumed recency (newest positions at top)
+const sortedPositions = [...positions].sort((a, b) => {
+  // First sort by status (Open positions first)
+  if (a.status === 'Open' && b.status !== 'Open') return -1;
+  if (a.status !== 'Open' && b.status === 'Open') return 1;
+  
+  // If both have same status, assume most recent positions are at the end of the array
+  // This will make Digital Marketing and Steward appear at the top
+  return positions.indexOf(b) - positions.indexOf(a);
+});
 
 export default function Career() {
   const [selectedPosition, setSelectedPosition] = useState('')
@@ -238,7 +290,7 @@ export default function Career() {
           {/* Job Listings - Simple Line Separators */}
           <div className="mb-20">
             <div>
-              {positions.map((position, index) => (
+              {sortedPositions.map((position, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
@@ -307,7 +359,7 @@ export default function Career() {
                           Requirements
                         </h4>
                         <ul className="space-y-2">
-                          {position.requirements.map((req, idx) => (
+                          {getLimitedRequirements(position.requirements).map((req, idx) => (
                             <li key={idx} className="flex items-start gap-2 text-gray-600 text-sm">
                               <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary/60 flex-shrink-0" />
                               <span>{req}</span>
