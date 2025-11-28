@@ -51,7 +51,7 @@ export default function Navbar() {
     { href: '/', text: 'Home', icon: <FaHome className="text-primary text-xl" /> },
     { href: '/about', text: 'About', icon: <FaInfoCircle className="text-primary text-xl" /> },
     { href: '/services', text: 'Services', icon: <FaUtensils className="text-primary text-xl" /> },
-    { href: 'https://order.chefirinauae.com/', text: 'Menu', onClick: handleMenuClick, icon: <FaBook className="text-primary text-xl" /> },
+    { href: 'https://order.chefirina.kitchen/', text: 'Menu', onClick: handleMenuClick, icon: <FaBook className="text-primary text-xl" /> },
     { href: '/career', text: 'Career', icon: <FaUserTie className="text-primary text-xl" /> },
     { href: '/contact', text: 'Contact', icon: <FaPhoneAlt className="text-primary text-xl" /> },
   ]

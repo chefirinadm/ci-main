@@ -7,7 +7,7 @@ export default function useMenuRedirect() {
     if (e) e.preventDefault();
     setShowRedirectModal(true);
     setTimeout(() => {
-      window.location.href = 'https://order.chefirinauae.com/';
+      window.location.href = 'https://order.chefirina.kitchen/';
     }, 2000);
   }, []);
 

@@ -144,8 +144,8 @@ export default function Footer() {
                 className="flex items-center gap-3"
               >
                 <FaWhatsapp className="text-xl" />
-                <a href="tel:+971585430016" className="hover:text-gray-300">
-                  +971 58 543 0016
+                <a href="tel:+971501163782" className="hover:text-gray-300">
+                  +971 50 116 3782
                 </a>
               </motion.div>
             </div>
