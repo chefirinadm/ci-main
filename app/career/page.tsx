@@ -35,7 +35,7 @@ This role offers an exciting opportunity to shape our company culture and contri
       'Excellent interpersonal and conflict resolution skills'
     ],
     icon: FaUserTie,
-    status: 'Open'
+    status: 'Closed'
   },
   {
     title: 'Accounts Executive',
@@ -64,7 +64,7 @@ The ideal candidate will have strong analytical skills, attention to detail, and
       'Knowledge of UAE tax regulations and financial reporting standards'
     ],
     icon: FaCalculator,
-    status: 'Open'
+    status: 'Closed'
   },
   {
     title: 'Dispatcher',
@@ -93,7 +93,7 @@ The ideal candidate will thrive in a fast-paced environment, possess excellent m
       'Strong knowledge of Dubai roads and areas'
     ],
     icon: FaUsers,
-    status: 'Open'
+    status: 'Closed'
   },
   {
     title: 'Sushi Chef',
@@ -130,7 +130,7 @@ The ideal candidate will thrive in a fast-paced environment, possess excellent m
     department: 'Logistics',
     type: 'Full-time',
     location: 'Dubai',
-    description: 'Join our motorcycle delivery team to provide fast and efficient delivery service to our customers.',
+    description: 'Join our motorcycle delivery team to provide fast and efficient delivery service to our customers. We currently have 2 open positions available.',
     requirements: [
       'Valid UAE motorcycle license',
       'Previous experience in food delivery',
@@ -168,7 +168,7 @@ This position is ideal for someone with strong work ethics, attention to detail,
       'Basic understanding of kitchen operations and food safety'
     ],
     icon: FaUtensils,
-    status: 'Open'
+    status: 'Closed'
   },
   {
     title: 'Digital Marketing Specialist (Russian Speaker)',
@@ -204,7 +204,7 @@ This role offers an exciting opportunity to grow our brand presence and digital 
       'Fluency in Russian and English'
     ],
     icon: FaChartLine,
-    status: 'Open'
+    status: 'Closed'
   }
 ]
 
