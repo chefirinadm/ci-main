@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { FaStar, FaStarHalf } from 'react-icons/fa'
 import { TbX } from 'react-icons/tb'
 import { useState, useEffect } from 'react'
+import RestaurantGuruBadge from '../components/RestaurantGuruBadge'
 
 const screenshotReviews = [
   {
@@ -373,6 +374,8 @@ export default function PlatformReviews() {
             <PlatformCard key={index + 3} platform={platform} index={index + 3} />
           ))}
         </div>
+
+        <RestaurantGuruBadge />
 
         <ScreenshotReviewCards />
       </div>
