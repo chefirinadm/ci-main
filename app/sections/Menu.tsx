@@ -218,18 +218,33 @@ export default function Menu() {
                 ))}
               </div>
 
-              {/* Updated Explore Full Menu Button */}
-              <motion.button
-                onClick={handleMenuClick}
-                whileHover={{ 
-                  scale: 1.05,
-                  boxShadow: "0 20px 40px -15px rgba(30, 30, 75, 0.25)"
-                }}
-                whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 bg-primary text-white rounded-full font-semibold"
-              >
-                Explore Full Menu
-              </motion.button>
+              {/* Primary CTAs */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <motion.a
+                  href="https://order.chefirina.kitchen/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{
+                    scale: 1.05,
+                    boxShadow: "0 20px 40px -15px rgba(30, 30, 75, 0.25)"
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-8 py-4 bg-primary text-white rounded-full font-semibold text-center w-full sm:w-auto"
+                >
+                  Order Now
+                </motion.a>
+                <motion.a
+                  href="https://wa.me/971501163782"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-8 py-4 bg-white text-primary rounded-full font-semibold text-center w-full sm:w-auto
+                    border border-primary/20 hover:border-primary/40 hover:bg-primary/5 transition-all"
+                >
+                  Book Catering
+                </motion.a>
+              </div>
             </div>
           </div>
         </div>

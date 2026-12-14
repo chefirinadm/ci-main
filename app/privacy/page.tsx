@@ -50,8 +50,8 @@ const sections = [
     title: 'Contact Us',
     content: `For any privacy-related questions or concerns, please contact us at:
     Email: info@chefirinauae.com
-    Phone: +971 58 551 9990
-    Address: Al Barsha South 3, Dubai, UAE`
+    Phone: +971 50 116 3782
+    Address: Chef Irina's Kitchen, Dubai, UAE`
   }
 ]
 

@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { HiArrowRight } from 'react-icons/hi'
 
@@ -11,35 +12,29 @@ const services = [
     icon: '🚚',
     title: 'Food Delivery',
     description: 'Enjoy the convenience of our food delivery services, bringing the flavors of Chef Irina Restaurant right to your doorstep. Our carefully crafted menus ensure a delightful experience, whether you\'re in the office or at home.',
+    slug: '/services/food-delivery',
     images: [
-      '/images/services/food-delivery/talabat.jpg',
       '/images/services/food-delivery/deliveroo.jpg',
-      '/images/services/food-delivery/careem.webp',
-      '/images/services/food-delivery/noon-Food.jpg',
     ]
   },
   {
     id: 2,
     icon: '🍽️',
-    title: 'Private Events',
+    title: 'Event Catering',
     description: 'Let us cater your special occasions with our exceptional service and delectable menu options. Perfect for corporate events, private parties, and celebrations.',
+    slug: '/services/event-catering',
     images: [
-      '/images/services/private-events/private-1.jpg',
-      '/images/services/private-events/private-2.webp',
       '/images/services/private-events/private-3.webp',
-      '/images/services/private-events/private-4.jpg',
     ]
   },
   {
     id: 3,
     icon: '👨‍🍳',
-    title: 'Personal Chef',
-    description: 'Experience the luxury of having a personal chef prepare exquisite meals in your home. Perfect for intimate dinners and special occasions.',
+    title: 'Private Chef',
+    description: 'Experience the luxury of having a private chef prepare exquisite meals in your home. Perfect for intimate dinners and special occasions.',
+    slug: '/services/private-chef',
     images: [
-      '/images/services/personal-chef/chef-at-the-pass.webp',
-      '/images/services/personal-chef/chef-services.webp',
-      '/images/services/personal-chef/hotel-chef.webp',
-      '/images/services/personal-chef/platting-4282016_1280.webp',
+      '/images/services/personal-chef/private-chef.jpg',
     ]
   },
   {
@@ -47,10 +42,8 @@ const services = [
     icon: '🏢',
     title: 'Corporate Catering',
     description: 'Elevate your business meetings and events with our professional catering services. We ensure quality and punctuality for all corporate functions.',
+    slug: '/services/corporate-catering',
     images: [
-      '/images/services/corporate-catering/catering-1.webp',
-      '/images/services/corporate-catering/catering-2.webp',
-      '/images/services/corporate-catering/catering-3.webp',
       '/images/services/corporate-catering/catering-4.png',
     ]
   }
@@ -161,18 +154,20 @@ export default function Services() {
                     <p className="text-gray-600 mb-6 leading-relaxed">
                       {services[activeService].description}
                     </p>
-                    <motion.button
+                    <motion.div whileHover={{ x: 5 }}>
+                    <Link
+                      href={services[activeService].slug}
                       className="inline-flex items-center gap-2 text-primary font-semibold"
-                      whileHover={{ x: 5 }}
                     >
-                      Contact us 
+                      Read more
                       <motion.span
                         animate={{ x: [0, 5, 0] }}
                         transition={{ duration: 1.5, repeat: Infinity }}
                       >
                         <HiArrowRight className="text-xl" />
                       </motion.span>
-                    </motion.button>
+                    </Link>
+                    </motion.div>
                   </div>
                 </motion.div>
               </motion.div>
@@ -227,70 +222,24 @@ export default function Services() {
             </div>
           </div>
 
-          {/* Right Content - Image Grid */}
-          <div className="relative grid grid-cols-2 gap-2 h-[500px]">
-            {services[activeService].images.map((image, index) => (
-              <motion.div
-                key={`${activeService}-${index}`}
-                className="relative rounded-xl overflow-hidden"
-                initial={{ 
-                  opacity: 0,
-                  y: 20,
-                  scale: 0.95
-                }}
-                animate={{ 
-                  opacity: 1,
-                  y: 0,
-                  scale: index === activeService % 4 ? 1 : 0.92,
-                  boxShadow: index === activeService % 4 
-                    ? '0 25px 50px -12px rgba(0, 0, 0, 0.25)' 
-                    : 'none'
-                }}
-                transition={{ 
-                  duration: 0.6,
-                  ease: [0.43, 0.13, 0.23, 0.96],
-                  delay: index * 0.1
-                }}
-              >
-                <Image
-                  src={image}
-                  alt={`Service image ${index + 1}`}
-                  fill
-                  className={`object-cover transition-all duration-700 ease-out ${
-                    index === activeService % 4 ? 'scale-105' : 'scale-100'
-                  }`}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  priority={index === 0}
-                />
-
-                {/* Darker overlay for inactive images */}
-                <motion.div
-                  className="absolute inset-0 bg-black"
-                  initial={{ opacity: 0 }}
-                  animate={{ 
-                    opacity: index === activeService % 4 ? 0 : 0.4
-                  }}
-                  transition={{ 
-                    duration: 0.8,
-                    ease: "easeInOut"
-                  }}
-                />
-
-                {/* Enhanced active image effect */}
-                {index === activeService % 4 && (
-                  <motion.div
-                    className="absolute inset-0"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.5 }}
-                    style={{
-                      background: 'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.2) 100%)'
-                    }}
-                  />
-                )}
-              </motion.div>
-            ))}
-          </div>
+          {/* Right Content - Single Service Image */}
+          <motion.div
+            key={`service-image-${activeService}`}
+            className="relative h-[500px] rounded-xl overflow-hidden"
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.6, ease: [0.43, 0.13, 0.23, 0.96] }}
+          >
+            <Image
+              src={services[activeService].images[0]}
+              alt={`${services[activeService].title} image`}
+              fill
+              className="object-cover transition-all duration-700 ease-out scale-105"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20" />
+          </motion.div>
         </div>
       </div>
     </section>

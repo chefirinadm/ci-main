@@ -135,25 +135,27 @@ export default function Taste() {
               ))}
             </motion.div>
 
-            {/* View Full Menu Button */}
+            {/* Primary CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.5 }}
-              className="text-center mt-10"
+              className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
             >
-              <motion.button
-                onClick={handleMenuClick}
+              <motion.a
+                href="https://order.chefirina.kitchen/"
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ 
                   scale: 1.05,
                   boxShadow: "0 20px 40px -15px rgba(30, 30, 75, 0.25)"
                 }}
                 whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center gap-3 px-8 py-4 bg-primary text-white rounded-full
-                  hover:bg-primary/90 transition-all duration-300 text-lg font-medium group"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-primary text-white rounded-full
+                  hover:bg-primary/90 transition-all duration-300 text-lg font-medium group w-full sm:w-auto"
               >
-                <span>View Full Menu</span>
+                <span>Order Now</span>
                 <motion.span
                   animate={{ x: [0, 5, 0] }}
                   transition={{
@@ -165,7 +167,21 @@ export default function Taste() {
                 >
                   →
                 </motion.span>
-              </motion.button>
+              </motion.a>
+
+              <motion.a
+                href="https://wa.me/971501163782"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-primary rounded-full
+                  border border-primary/20 hover:border-primary/40 hover:bg-primary/5 transition-all duration-300
+                  text-lg font-medium group w-full sm:w-auto"
+              >
+                <span>Book Catering</span>
+                <span className="transform transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </motion.a>
             </motion.div>
           </div>
         </div>

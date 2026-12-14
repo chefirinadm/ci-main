@@ -8,8 +8,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about',
     '/contact',
     '/services',
+    '/services/event-catering',
+    '/services/private-chef',
+    '/services/food-delivery',
+    '/services/corporate-catering',
     '/career',
     '/terms',
+    '/privacy',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

@@ -10,28 +10,24 @@ const bestSellers = [
     description: "Traditional Russian beetroot soup with tender beef, served with fresh sour cream and herbs",
     image: "/images/food/best-sellers/01_Borsh_soup.jpg",
     category: "Soups",
-    price: "38 AED"
   },
   {
     title: "Beef Stroganoff with Mashed Potatoes",
     description: "Tender strips of beef in a rich mushroom cream sauce, served with creamy mashed potatoes",
     image: "/images/food/best-sellers/02_Beef_Stroganoff_with_mashed_potatoes.jpg",
     category: "Main Course",
-    price: "45 AED"
   },
   {
     title: "Beef Tongue",
     description: "Delicate beef tongue with creamy mushroom sauce, served with roasted potatoes",
     image: "/images/food/best-sellers/03_Beef_Tongue.jpg",
     category: "Specialties",
-    price: "46 AED"
   },
   {
     title: "Chicken Kiev",
     description: "Classic breaded chicken cutlet filled with herb butter, served with roasted vegetables",
     image: "/images/food/best-sellers/04_Chicken_Kiev.jpg",
     category: "Main Course",
-    price: "42 AED"
   }
 ]
 
@@ -114,25 +110,19 @@ export default function BestSellers() {
                     {item.description}
                   </p>
 
-                  <div className="flex items-center justify-between">
-                    <span className="text-xl font-bold group-hover:translate-x-2 
-                      transition-all duration-300">
-                      {item.price}
-                    </span>
-                    <div className="inline-flex items-center gap-2 text-white transform 
-                      transition-all duration-300 group-hover:translate-x-2">
-                      <span className="text-sm font-medium">Order Now</span>
-                      <motion.span
-                        animate={{ x: [0, 5, 0] }}
-                        transition={{
-                          duration: 1.5,
-                          repeat: Infinity,
-                          ease: "easeInOut"
-                        }}
-                      >
-                        →
-                      </motion.span>
-                    </div>
+                  <div className="inline-flex items-center gap-2 text-white transform 
+                    transition-all duration-300 group-hover:translate-x-2">
+                    <span className="text-sm font-medium">Order Now</span>
+                    <motion.span
+                      animate={{ x: [0, 5, 0] }}
+                      transition={{
+                        duration: 1.5,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                    >
+                      →
+                    </motion.span>
                   </div>
                 </div>
 

@@ -1,6 +1,4 @@
-'use client'
 import PageBanner from '../components/PageBanner'
-import { motion } from 'framer-motion'
 
 const sections = [
   {
@@ -76,7 +74,7 @@ Any purchase, dispute or claim arising out of or in connection with this website
   },
   {
     title: 'Contact Information',
-    content: `For inquiries, please contact us at info@chefirinaue.com. Our phone number is +971 58 551 9590.
+    content: `For inquiries, please contact us at info@chefirinauae.com. Our phone number is +971 50 116 3782.
 
 Your use of our website indicates acceptance of these Terms and Conditions. We appreciate your interest in Chef Irina Restaurant LLC.`
   }
@@ -90,42 +88,29 @@ export default function Terms() {
         image="/images/food/02_Crapes_With_Beef_Tounge&creamy_Mushroom_3pcs.JPG"
         hideOverlay={false}
         hideText={false}
+        disableMotion={true}
       />
 
       <section className="py-20 bg-white">
         <div className="container-custom max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="prose prose-lg max-w-none"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-12"
-            >
+          <div className="prose prose-lg max-w-none">
+            <div className="text-center mb-12">
               <h1 className="text-4xl font-bold text-primary">Chef Irina Restaurant LLC Terms & Conditions</h1>
               <p className="text-xl text-gray-600 mt-4">
                 Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
               </p>
-            </motion.div>
+            </div>
 
             {sections.map((section, index) => (
-              <motion.div
+              <div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
                 className="mb-12 bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow"
               >
                 <h2 className="text-2xl font-bold text-primary mb-4">{section.title}</h2>
                 <div className="text-gray-600 whitespace-pre-line leading-relaxed">{section.content}</div>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
     </main>
