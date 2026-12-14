@@ -43,7 +43,7 @@ const locations = [
 export default function Hero() {
   const controls = useAnimation()
   const [currentIndex, setCurrentIndex] = useState(0)
-  const { showRedirectModal, setShowRedirectModal, handleMenuClick } = useMenuRedirect()
+  const { showRedirectModal, setShowRedirectModal } = useMenuRedirect()
 
   useEffect(() => {
     controls.start({
@@ -61,7 +61,7 @@ export default function Hero() {
   }, [controls])
 
   return (
-    <section id="home" className="relative min-h-[calc(100vh-80px)] flex items-center overflow-hidden">
+    <section id="home" className="relative min-h-[85vh] md:min-h-[calc(90vh-80px)] flex items-center overflow-hidden">
       {/* Video Background */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-black/40 z-10"></div>
@@ -215,75 +215,49 @@ export default function Hero() {
                     ))}
                   </div>
 
-                  {/* View Menu Button */}
-                  <div className="flex justify-center md:justify-start">
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.6, duration: 0.8 }}
+                  {/* Primary CTAs */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.6, duration: 0.8 }}
+                    className="flex flex-col sm:flex-row justify-center md:justify-start gap-3 sm:gap-4"
+                  >
+                    <motion.a
+                      href="https://order.chefirina.kitchen/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{
+                        scale: 1.05,
+                        boxShadow: "0 20px 40px -15px rgba(30, 30, 75, 0.25)"
+                      }}
+                      whileTap={{ scale: 0.95 }}
+                      className="group relative inline-flex items-center justify-center gap-2 bg-primary text-white px-6 md:px-8 py-3 md:py-4 rounded-full 
+                                transition-all cursor-pointer select-none text-sm sm:text-base md:text-lg w-full sm:w-auto"
                     >
-                      <motion.a
-                        href="https://arjan.chef-irina.com/"
-                        onClick={handleMenuClick}
-                        whileHover={{ 
-                          scale: 1.05,
-                          boxShadow: "0 20px 40px -15px rgba(30, 30, 75, 0.25)"
-                        }}
-                        whileTap={{ scale: 0.95 }}
-                        className="group relative inline-flex items-center gap-1.5 sm:gap-2 md:gap-3 bg-primary text-white px-4 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-4 rounded-full 
-                                  transition-all cursor-pointer select-none text-sm sm:text-base md:text-lg"
+                      <span className="font-semibold">Order Now</span>
+                      <motion.span
+                        animate={{ x: [0, 4, 0] }}
+                        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                        className="text-xl leading-none"
                       >
-                        {/* Button content */}
-                        <div className="relative z-10 flex items-center gap-3">
-                          <span className="font-semibold text-lg">View menu</span>
-                          
-                          {/* Arrow icon */}
-                          <motion.div
-                            animate={{ x: [0, 4, 0] }}
-                            transition={{
-                              duration: 1.5,
-                              repeat: Infinity,
-                              ease: "easeInOut"
-                            }}
-                          >
-                            <svg 
-                              width="24" 
-                              height="24" 
-                              viewBox="0 0 24 24" 
-                              fill="none" 
-                              xmlns="http://www.w3.org/2000/svg"
-                              className="transform group-hover:translate-x-1 transition-transform duration-200"
-                            >
-                              <path 
-                                d="M5 12H19M19 12L12 5M19 12L12 19" 
-                                stroke="currentColor" 
-                                strokeWidth="2.5" 
-                                strokeLinecap="round" 
-                                strokeLinejoin="round"
-                              />
-                            </svg>
-                          </motion.div>
-                        </div>
+                        →
+                      </motion.span>
+                    </motion.a>
 
-                        {/* Button effects */}
-                        <div className="absolute inset-0 overflow-hidden rounded-full z-0">
-                          <motion.div
-                            className="w-[200%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-45 absolute"
-                            animate={{ x: ['-100%', '100%'] }}
-                            transition={{
-                              duration: 2.5,
-                              repeat: Infinity,
-                              ease: "easeInOut",
-                              repeatDelay: 0.5
-                            }}
-                          />
-                        </div>
-                        <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 
-                                      transition-opacity duration-300 bg-gradient-to-r from-white/0 
-                                      via-white/10 to-white/0 z-0" />
-                      </motion.a>
-                    </motion.div>
-                  </div>
+                    <motion.a
+                      href="https://wa.me/971501163782"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="group inline-flex items-center justify-center gap-2 bg-white text-primary px-6 md:px-8 py-3 md:py-4 rounded-full
+                                border border-white/60 hover:border-white/80 hover:bg-white/95 transition-all
+                                text-sm sm:text-base md:text-lg font-semibold w-full sm:w-auto"
+                    >
+                      <span>Book Catering</span>
+                      <span className="text-xl leading-none group-hover:translate-x-1 transition-transform duration-200">→</span>
+                    </motion.a>
+                  </motion.div>
                 </motion.div>
               </AnimatePresence>
             </div>

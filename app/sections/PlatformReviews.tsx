@@ -1,8 +1,24 @@
 'use client'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import { FaStar, FaStarHalf } from 'react-icons/fa'
-import { useState } from 'react'
+import { TbX } from 'react-icons/tb'
+import { useState, useEffect } from 'react'
+
+const screenshotReviews = [
+  {
+    src: '/images/reviews/review1.jpeg',
+    alt: 'Customer review screenshot 1',
+  },
+  {
+    src: '/images/reviews/review2.jpeg',
+    alt: 'Customer review screenshot 2',
+  },
+  {
+    src: '/images/reviews/review3.jpeg',
+    alt: 'Customer review screenshot 3',
+  },
+] as const
 
 const platforms = [
   {
@@ -208,6 +224,117 @@ const PlatformCard = ({ platform, index }: { platform: any, index: number }) => 
   )
 }
 
+function ScreenshotReviewCards() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+
+  useEffect(() => {
+    if (openIndex === null) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenIndex(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [openIndex])
+
+  const openItem = openIndex !== null ? screenshotReviews[openIndex] : null
+
+  return (
+    <>
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="text-center mt-16 mb-10"
+      >
+        <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary mb-4">
+          What customers are saying
+        </h3>
+        <p className="text-sm sm:text-base text-gray-600 text-center max-w-2xl mx-auto">
+          What they said about us.
+        </p>
+      </motion.div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        {screenshotReviews.map((item, index) => (
+          <motion.button
+            key={item.src}
+            type="button"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.08 }}
+            onClick={() => setOpenIndex(index)}
+            className="group relative block w-full overflow-hidden rounded-xl shadow-md ring-1 ring-black/5 hover:shadow-lg hover:ring-primary/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-all"
+          >
+            <div className="relative aspect-[4/3] w-full bg-gray-100">
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                sizes="(max-width: 640px) 100vw, 33vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <span className="absolute bottom-3 left-3 right-3 text-white text-sm font-medium drop-shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+                View full image
+              </span>
+            </div>
+          </motion.button>
+        ))}
+      </div>
+
+      <AnimatePresence>
+        {openItem && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Full review image"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+            onClick={() => setOpenIndex(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ type: 'spring', damping: 26, stiffness: 320 }}
+              className="relative max-w-[min(100%,56rem)] max-h-[min(90vh,100%)] w-full"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setOpenIndex(null)}
+                className="absolute -top-2 -right-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-gray-800 shadow-lg hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                aria-label="Close"
+              >
+                <TbX className="h-5 w-5" />
+              </button>
+              <div className="relative w-full rounded-lg overflow-hidden bg-black/20 shadow-2xl">
+                <Image
+                  src={openItem.src}
+                  alt={openItem.alt}
+                  width={1200}
+                  height={1600}
+                  className="w-full h-auto max-h-[85vh] object-contain"
+                  sizes="(max-width: 896px) 100vw, 896px"
+                  priority
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  )
+}
+
 export default function PlatformReviews() {
   return (
     <section className="py-20 bg-gray-50">
@@ -246,6 +373,8 @@ export default function PlatformReviews() {
             <PlatformCard key={index + 3} platform={platform} index={index + 3} />
           ))}
         </div>
+
+        <ScreenshotReviewCards />
       </div>
     </section>
   )

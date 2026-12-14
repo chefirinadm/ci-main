@@ -10,7 +10,8 @@ const quickLinks = [
   { name: 'About us', href: '/about' },
   { name: 'Career', href: '/career' },
   { name: 'Contact us', href: '/contact' },
-  { name: 'Terms & Conditions', href: '/terms' }
+  { name: 'Terms & Conditions', href: '/terms' },
+  { name: 'Privacy Policy', href: '/privacy' }
 ]
 
 const socialLinks = [
@@ -131,8 +132,8 @@ export default function Footer() {
                 className="flex items-center gap-3"
               >
                 <FaPhone className="text-xl" />
-                <a href="tel:+971585519590" className="hover:text-gray-300">
-                  +971 58 551 9590
+                <a href="tel:+971501163782" className="hover:text-gray-300">
+                  +971 50 116 3782
                 </a>
               </motion.div>
 
@@ -144,7 +145,12 @@ export default function Footer() {
                 className="flex items-center gap-3"
               >
                 <FaWhatsapp className="text-xl" />
-                <a href="tel:+971501163782" className="hover:text-gray-300">
+                <a
+                  href="https://wa.me/971501163782"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-gray-300"
+                >
                   +971 50 116 3782
                 </a>
               </motion.div>

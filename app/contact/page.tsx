@@ -8,7 +8,8 @@ const contactInfo = [
   {
     icon: FaPhone,
     title: 'Phone Number',
-    details: ['+971 58 551 9990'],
+    details: ['+971 50 116 3782'],
+    href: 'tel:+971501163782',
     color: 'text-[#4285F4]',
     bgColor: 'bg-[#4285F4]',
     cardBg: 'bg-blue-50',
@@ -20,6 +21,7 @@ const contactInfo = [
     icon: FaEnvelope,
     title: 'Email Address',
     details: ['info@chefirinauae.com'],
+    href: 'mailto:info@chefirinauae.com',
     color: 'text-[#34A853]',
     bgColor: 'bg-[#34A853]',
     cardBg: 'bg-green-50',
@@ -30,7 +32,8 @@ const contactInfo = [
   {
     icon: FaMapMarkerAlt,
     title: 'Location',
-    details: ['Al Barsha South 3', 'Dubai, UAE'],
+    details: ["Chef Irina's Kitchen", 'Dubai, UAE'],
+    href: 'https://www.google.com/maps/place/?q=place_id:ChIJH8RfD5tlXz4RZ6NbQs7c9CI',
     color: 'text-[#EA4335]',
     bgColor: 'bg-[#EA4335]',
     cardBg: 'bg-red-50',
@@ -98,18 +101,31 @@ export default function Contact() {
                   group-hover:translate-x-1">
                   {item.title}
                 </h3>
-                {item.details.map((detail, idx) => (
-                  <p 
-                    key={idx} 
-                    className={`text-gray-600 transition-all duration-500
-                      ${item.icon === FaPhone || item.icon === FaEnvelope
-                        ? `hover:${item.color} cursor-pointer group-hover:translate-x-1`
-                        : 'group-hover:translate-x-1'
-                      }`}
-                  >
-                    {detail}
-                  </p>
-                ))}
+                {item.details.map((detail, idx) => {
+                  const isLinkable = Boolean(item.href)
+                  const isExternal = item.href?.startsWith('http')
+                  const detailClass = `text-gray-600 transition-all duration-500 ${
+                    isLinkable
+                      ? `hover:${item.color} cursor-pointer group-hover:translate-x-1`
+                      : 'group-hover:translate-x-1'
+                  }`
+
+                  return isLinkable ? (
+                    <a
+                      key={idx}
+                      href={item.href}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                      className={detailClass}
+                    >
+                      {detail}
+                    </a>
+                  ) : (
+                    <p key={idx} className={detailClass}>
+                      {detail}
+                    </p>
+                  )
+                })}
               </motion.div>
             ))}
           </div>

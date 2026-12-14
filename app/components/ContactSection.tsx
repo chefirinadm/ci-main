@@ -1,25 +1,40 @@
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiSend, FiChevronDown } from 'react-icons/fi';
 
 interface ContactSectionProps {
   showHeader?: boolean;
   hideMap?: boolean;
+  prefillSubject?: string;
 }
 
-export default function ContactSection({ showHeader = true, hideMap = false }: ContactSectionProps) {
+export default function ContactSection({
+  showHeader = true,
+  hideMap = false,
+  prefillSubject,
+}: ContactSectionProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [selectedSubject, setSelectedSubject] = useState('');
   const [isSubjectOpen, setIsSubjectOpen] = useState(false);
 
   const subjects = [
+    "Event Catering",
+    "Private Chef",
+    "Food Delivery",
+    "Corporate Catering",
     "Business Lunch",
     "Meeting",
-    "Other"
-  ];
+    "Other",
+  ]
+
+  useEffect(() => {
+    if (prefillSubject) {
+      setSelectedSubject(prefillSubject)
+    }
+  }, [prefillSubject])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -92,7 +107,7 @@ Message: ${formData.get('message')}
         )}
 
         <div className={`${!hideMap ? 'grid grid-cols-1 lg:grid-cols-2 gap-12' : ''}`}>
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form id="form" onSubmit={handleSubmit} className="space-y-4">
             {/* First Row */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* First Name */}
@@ -262,7 +277,7 @@ Message: ${formData.get('message')}
           {!hideMap && (
             <div className="h-[400px] rounded-xl overflow-hidden">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.205433836017!2d55.24317281137693!3d25.06102533710928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f437d94f055a1%3A0x258d8d52694cdf45!2sChef%20Irina%20Restaurant!5e0!3m2!1sen!2sae!4v1736600141462!5m2!1sen!2sae"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d741.6973903315609!2d55.37394094561603!3d25.112709136908546!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f659b0f5fc41b%3A0x22f4dcce425ba367!2sChef%20Irina%27s%20Kitchen!5e0!3m2!1sen!2sae!4v1774606953845!5m2!1sen!2sae"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}

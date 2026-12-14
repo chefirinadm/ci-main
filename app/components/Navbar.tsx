@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation'
 import useMenuRedirect from '../hooks/useMenuRedirect'
 import RedirectModal from './RedirectModal'
 import { RiMenu3Line, RiCloseLine } from 'react-icons/ri'
-import { FaPhone, FaMapMarkerAlt, FaEnvelope, FaHome, FaInfoCircle, FaUtensils, FaBook, FaUserTie, FaPhoneAlt, FaFacebookF, FaInstagram, FaTiktok, FaLinkedin } from 'react-icons/fa'
+import { FaPhone, FaMapMarkerAlt, FaEnvelope, FaHome, FaInfoCircle, FaUtensils, FaBook, FaUserTie, FaPhoneAlt, FaFacebookF, FaInstagram, FaTiktok, FaLinkedin, FaWhatsapp } from 'react-icons/fa'
 import { IoLocationSharp } from 'react-icons/io5'
 
 interface MenuItem {
@@ -23,7 +23,7 @@ interface MenuItem {
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { showRedirectModal, setShowRedirectModal, handleMenuClick } = useMenuRedirect()
+  const { showRedirectModal, setShowRedirectModal } = useMenuRedirect()
   const pathname = usePathname()
 
   useEffect(() => {
@@ -51,13 +51,14 @@ export default function Navbar() {
     { href: '/', text: 'Home', icon: <FaHome className="text-primary text-xl" /> },
     { href: '/about', text: 'About', icon: <FaInfoCircle className="text-primary text-xl" /> },
     { href: '/services', text: 'Services', icon: <FaUtensils className="text-primary text-xl" /> },
-    { href: 'https://order.chefirina.kitchen/', text: 'Menu', onClick: handleMenuClick, icon: <FaBook className="text-primary text-xl" /> },
+    { href: 'https://order.chefirina.kitchen/', text: 'Menu', icon: <FaBook className="text-primary text-xl" />, target: '_blank', rel: 'noopener noreferrer' },
     { href: '/career', text: 'Career', icon: <FaUserTie className="text-primary text-xl" /> },
     { href: '/contact', text: 'Contact', icon: <FaPhoneAlt className="text-primary text-xl" /> },
   ]
 
   const contactInfo = [
-    { icon: <FaPhone className="text-primary" />, text: '+971 58 551 9590', href: 'tel:+971585519590' },
+    { icon: <FaPhone className="text-primary" />, text: '+971 50 116 3782', href: 'tel:+971501163782' },
+    { icon: <FaWhatsapp className="text-primary" />, text: '+971 50 116 3782', href: 'https://wa.me/971501163782' },
     { icon: <IoLocationSharp className="text-primary" />, text: 'Business Bay, Dubai', href: 'https://maps.app.goo.gl/JjnvLTygQhc7qS7t6' },
     { icon: <FaEnvelope className="text-primary" />, text: 'info@chefirinauae.com', href: 'mailto:info@chefirinauae.com' },
   ]
@@ -110,11 +111,23 @@ export default function Navbar() {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
-            <div className="text-primary font-medium flex items-center gap-2 mr-6 group">
-              <div className="flex items-center gap-2 hover:scale-105 transition-transform">
+            <div className="text-primary font-medium flex items-center gap-4 mr-6">
+              <div className="flex items-center gap-2 hover:scale-105 transition-transform group">
                 <FaPhone className="text-lg group-hover:rotate-12 transition-transform" />
-                <a href="tel:+971585519590" className="hover:text-primary/80 transition-colors relative">
-                  +971 58 551 9590
+                <a href="tel:+971501163782" className="hover:text-primary/80 transition-colors relative">
+                  Call Us
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+                </a>
+              </div>
+              <div className="flex items-center gap-2 hover:scale-105 transition-transform group">
+                <FaWhatsapp className="text-lg group-hover:rotate-12 transition-transform" />
+                <a
+                  href="https://wa.me/971501163782"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary/80 transition-colors relative"
+                >
+                  WhatsApp
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
                 </a>
               </div>
@@ -276,6 +289,8 @@ export default function Navbar() {
                         <motion.a
                           key={index}
                           href={info.href}
+                          target={info.href.startsWith('http') ? '_blank' : undefined}
+                          rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           transition={{ delay: 0.3 + (index * 0.1) }}

@@ -76,10 +76,10 @@ export default function Contact() {
                 <div>
                   <h3 className="font-semibold text-[#1E1E4B]">Phone Number</h3>
                   <a 
-                    href="tel:+971585519990" 
+                    href="tel:+971501163782" 
                     className="text-gray-600 hover:text-orange-500 transition-colors"
                   >
-                    +971 58 551 9990
+                    +971 50 116 3782
                   </a>
                 </div>
               </div>
@@ -116,7 +116,7 @@ export default function Contact() {
                 <div>
                   <h3 className="font-semibold text-[#1E1E4B]">Location</h3>
                   <p className="text-gray-600">
-                    Business Bay, Dubai<br />
+                    Chef Irina&apos;s Kitchen, Dubai<br />
                     United Arab Emirates
                   </p>
                 </div>

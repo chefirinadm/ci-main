@@ -46,9 +46,8 @@ export default function About() {
           "Prepare for an unforgettable exploration of global cuisine at Chef Irina Restaurant LLC. Positioned at the pulsating core of Al Barsha South 3, Dubai, we are committed to transporting our patrons on an exciting and diverse culinary journey that bridges continents right from their tables."
         ]}
         button={{
-          text: "View our menu",
-          href: "https://arjan.chef-irina.com/",
-          onClick: handleMenuClick
+          text: "Order Now",
+          href: "https://order.chefirina.kitchen/",
         }}
         className="text-center"
         fullWidth={true}
@@ -63,18 +62,30 @@ export default function About() {
               <p className="text-gray-600 text-base sm:text-lg mb-6">
                 Step inside the gastronomic universe of Chef Irina Restaurant, where each dish is a carefully crafted narrative of flavours, harmoniously blending the world's diverse culinary traditions. Our epicurean haven is not just a restaurant but a gateway into an intricate dance of tastes from various corners of the globe.
               </p>
-              <div className="flex justify-center md:justify-end">
-                <motion.button
-                  onClick={handleMenuClick}
-                  className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
+              <div className="flex flex-col sm:flex-row justify-center md:justify-end gap-3">
+                <motion.a
+                  href="https://order.chefirina.kitchen/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <span className="text-sm sm:text-base">View our menu</span>
+                  <span className="text-sm sm:text-base">Order Now</span>
                   <svg className="ml-2 w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
-                </motion.button>
+                </motion.a>
+                <motion.a
+                  href="https://wa.me/971501163782"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-white text-primary rounded-full border border-primary/20 hover:border-primary/40 hover:bg-primary/5 transition-colors"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <span className="text-sm sm:text-base">Book Catering</span>
+                </motion.a>
               </div>
             </motion.div>
             <motion.div className="order-1 md:order-2 px-4 sm:px-8 md:px-0">
@@ -102,18 +113,30 @@ export default function About() {
               <p className="text-gray-600 text-base sm:text-lg mb-6">
                 Feel the homely embrace of Slavic comfort food as we guide you through the endearing hearths of Slavic homes. The star here is our delicious pierogi, with each dough pocket enveloping a delightful story of heritage and tradition. Allow our comforting Slavic flavors to transport you back in time, evoking a sense of nostalgia with each mouthful.
               </p>
-              <div className="flex justify-center md:justify-start">
-                <motion.button
-                  onClick={handleMenuClick}
-                  className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
+              <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-3">
+                <motion.a
+                  href="https://order.chefirina.kitchen/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <span className="text-sm sm:text-base">View our menu</span>
+                  <span className="text-sm sm:text-base">Order Now</span>
                   <svg className="ml-2 w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
-                </motion.button>
+                </motion.a>
+                <motion.a
+                  href="https://wa.me/971501163782"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-white text-primary rounded-full border border-primary/20 hover:border-primary/40 hover:bg-primary/5 transition-colors"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <span className="text-sm sm:text-base">Book Catering</span>
+                </motion.a>
               </div>
             </motion.div>
           </div>
@@ -129,18 +152,30 @@ export default function About() {
               <p className="text-gray-600 text-base sm:text-lg mb-6">
                 Discover the nuanced artistry of Japan's culinary heritage with our finely crafted sushi. Each roll is a symphony of balance and perfection, combining fresh ingredients in an elegant showcase of taste and visual delight. Allow our sushi to guide you through Japan's rich gastronomic tapestry, each piece an embodiment of the profound respect for ingredients and technique.
               </p>
-              <div className="flex justify-center md:justify-end">
-                <motion.button
-                  onClick={handleMenuClick}
-                  className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
+              <div className="flex flex-col sm:flex-row justify-center md:justify-end gap-3">
+                <motion.a
+                  href="https://order.chefirina.kitchen/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <span className="text-sm sm:text-base">View our menu</span>
+                  <span className="text-sm sm:text-base">Order Now</span>
                   <svg className="ml-2 w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
-                </motion.button>
+                </motion.a>
+                <motion.a
+                  href="https://wa.me/971501163782"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-white text-primary rounded-full border border-primary/20 hover:border-primary/40 hover:bg-primary/5 transition-colors"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <span className="text-sm sm:text-base">Book Catering</span>
+                </motion.a>
               </div>
             </motion.div>
             <motion.div className="order-1 md:order-2 px-4 sm:px-8 md:px-0">
@@ -168,18 +203,30 @@ export default function About() {
               <p className="text-gray-600 text-base sm:text-lg mb-6">
                 We invite you to journey through the fabled Silk Road with our Central Asian specialties. Experience a sensory adventure with our succulent lamb skewers, their robust flavours narrating the captivating tales of ancient spice routes. Each mouthful is a delightful exploration of the vivid flavours and cultural richness that has traversed this historic trade route.
               </p>
-              <div className="flex justify-center md:justify-start">
-                <motion.button
-                  onClick={handleMenuClick}
-                  className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
+              <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-3">
+                <motion.a
+                  href="https://order.chefirina.kitchen/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <span className="text-sm sm:text-base">View our menu</span>
+                  <span className="text-sm sm:text-base">Order Now</span>
                   <svg className="ml-2 w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
-                </motion.button>
+                </motion.a>
+                <motion.a
+                  href="https://wa.me/971501163782"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-white text-primary rounded-full border border-primary/20 hover:border-primary/40 hover:bg-primary/5 transition-colors"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <span className="text-sm sm:text-base">Book Catering</span>
+                </motion.a>
               </div>
             </motion.div>
           </div>
@@ -195,18 +242,30 @@ export default function About() {
               <p className="text-gray-600 text-base sm:text-lg mb-6">
                 At Chef Irina Restaurant, we are passionate about turning your special occasions into unforgettable culinary spectacles. Be it a joyous birthday, a romantic wedding, intellectual corporate gatherings or intimate family dinners, we promise to create a bespoke gastronomic adventure that delights and impresses. Each of our carefully curated dishes is a testament to our passion for food and our dedication to making your events memorable.
               </p>
-              <div className="flex justify-center md:justify-end">
-                <motion.button
-                  onClick={handleMenuClick}
-                  className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
+              <div className="flex flex-col sm:flex-row justify-center md:justify-end gap-3">
+                <motion.a
+                  href="https://order.chefirina.kitchen/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <span className="text-sm sm:text-base">View our menu</span>
+                  <span className="text-sm sm:text-base">Order Now</span>
                   <svg className="ml-2 w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
-                </motion.button>
+                </motion.a>
+                <motion.a
+                  href="https://wa.me/971501163782"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-white text-primary rounded-full border border-primary/20 hover:border-primary/40 hover:bg-primary/5 transition-colors"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <span className="text-sm sm:text-base">Book Catering</span>
+                </motion.a>
               </div>
             </motion.div>
             <motion.div className="order-1 md:order-2 px-4 sm:px-8 md:px-0">

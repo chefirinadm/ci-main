@@ -263,7 +263,7 @@ export default function Career() {
     <main>
       <PageBanner
         title="Join Our Team"
-        image="/images/about/chef1.jpg"
+        image="/images/services/chef-irina-dso.jpg"
         subtitle="Build Your Career with Chef Irina Restaurant"
         hideOverlay={false}
         hideText={false}

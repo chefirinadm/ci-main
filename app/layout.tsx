@@ -3,6 +3,7 @@ import { Titillium_Web } from 'next/font/google'
 import './globals.css'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import WhatsAppBubble from './components/WhatsAppBubble'
 import Script from 'next/script'
 
 const titilliumWeb = Titillium_Web({
@@ -13,6 +14,13 @@ const titilliumWeb = Titillium_Web({
   fallback: ['system-ui', 'arial'],
   adjustFontFallback: true,
 })
+
+/** GA4 measurement ID — override via NEXT_PUBLIC_GA_MEASUREMENT_ID if needed */
+const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? 'G-D712LNPGMC'
+
+/** Google Tag Manager container — other tags (e.g. Ads, Meta) live here */
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? 'GTM-T7L4D6J6'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.chefirinauae.com'),
@@ -76,15 +84,27 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <meta name="google-site-verification" content="Qg_xeyClTs-lSChazM8DjjMMxLsVyHZFjEswJU85rlQ" />
-        {/* Google Tag Manager */}
+        {/* Google Tag Manager — container for tags (avoid duplicating this GA4 ID inside GTM or pageviews may double-count) */}
         <Script id="google-tag-manager" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T7L4D6J6');`}
+})(window,document,'script','dataLayer','${GTM_ID}');`}
         </Script>
-        {/* End Google Tag Manager */}
+        {/* Google Analytics (GA4) — direct gtag install */}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}');
+          `}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -134,12 +154,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </head>
       <body className={titilliumWeb.className}>
         {/* Google Tag Manager (noscript) */}
-        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7L4D6J6"
-height="0" width="0" style={{display:"none",visibility:"hidden"}}></iframe></noscript>
-        {/* End Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         <Navbar />
         {children}
         <Footer />
+        <WhatsAppBubble />
       </body>
     </html>
   )
