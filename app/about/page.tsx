@@ -55,7 +55,7 @@ export default function About() {
               <p>{"Step inside the gastronomic universe of Chef Irina Restaurant, where each dish is a carefully crafted narrative of flavours, harmoniously blending the world's diverse culinary traditions. Our epicurean haven is not just a restaurant but a gateway into an intricate dance of tastes from various corners of the globe."}</p>
               <Buttons />
             </div>
-            <div className="shot"><Image src={`${ART}/chef.jpg`} alt="A chef finishing a plate in the Chef Irina kitchen" width={440} height={254} sizes="(max-width: 760px) 100vw, 560px" priority /></div>
+            <div className="shot clip"><video src="/videos/about-kitchen.mp4" autoPlay muted loop playsInline controls preload="metadata" aria-label="Video from the Chef Irina kitchen" /></div>
           </div>
         </section>
 
