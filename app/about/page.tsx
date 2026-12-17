@@ -55,7 +55,11 @@ export default function About() {
               <p>{"Step inside the gastronomic universe of Chef Irina Restaurant, where each dish is a carefully crafted narrative of flavours, harmoniously blending the world's diverse culinary traditions. Our epicurean haven is not just a restaurant but a gateway into an intricate dance of tastes from various corners of the globe."}</p>
               <Buttons />
             </div>
-            <div className="shot clip"><video src="/videos/about-kitchen.mp4" autoPlay muted loop playsInline controls preload="metadata" aria-label="Video from the Chef Irina kitchen" /></div>
+            <div className="clips">
+              {['about-kitchen', 'about-second'].map(name => (
+                <div className="shot clip" key={name}><video src={`/videos/${name}.mp4`} autoPlay muted loop playsInline preload="auto" disablePictureInPicture aria-label="Video from Chef Irina restaurant" /></div>
+              ))}
+            </div>
           </div>
         </section>
 
