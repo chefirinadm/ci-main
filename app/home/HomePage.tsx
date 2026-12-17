@@ -15,6 +15,7 @@ const arvo = Arvo({ subsets: ['latin'], weight: ['400', '700'], variable: '--fon
 const IMG = '/home/img'
 const VID = '/home/videos'
 const whatsapp = (text: string) => `https://wa.me/971501163782?text=${encodeURIComponent(text)}`
+const ORDER_URL = 'https://order.chefirina.kitchen/'
 const BOOK = whatsapp("Hi Chef Irina, I'd like to book catering.")
 const ORDER = whatsapp("Hi Chef Irina, I'd like to place an order.")
 
@@ -97,11 +98,11 @@ const Chevron = () => (
   </svg>
 )
 
-function NavItems({ active }: { active?: boolean }) {
+function NavItems({ active, onOrder }: { active?: boolean; onOrder: React.MouseEventHandler }) {
   return (
     <>
       <li><a className={active ? 'active' : undefined} href="#top">Home</a></li>
-      <li><a href="#food">Menu <Chevron /></a></li>
+      <li><a href={ORDER_URL} onClick={onOrder}>Menu <Chevron /></a></li>
       <li><a href="#story">Our Story</a></li>
       <li><Link href="/career">Career</Link></li>
       <li><Link href="/contact">Contact</Link></li>
@@ -110,7 +111,7 @@ function NavItems({ active }: { active?: boolean }) {
 }
 
 /** Header "Order Online": the cart drives across and each letter hops up to let it pass */
-function CartButton() {
+function CartButton({ onOrder }: { onOrder: React.MouseEventHandler }) {
   const ref = useRef<HTMLAnchorElement>(null)
   const label = 'Order Online'
 
@@ -147,7 +148,7 @@ function CartButton() {
   }, [])
 
   return (
-    <a ref={ref} className="btn btn-solid cart-run" href="#order" aria-label={label}>
+    <a ref={ref} className="btn btn-solid cart-run" href={ORDER_URL} onClick={onOrder} aria-label={label}>
       <CartIcon />
       <span aria-hidden="true">
         {Array.from(label).map((c, i) => (
@@ -244,8 +245,8 @@ export default function HomePage() {
         <nav className={navOpen ? 'nav open' : 'nav'}>
           <a className="logo" href="#top" aria-label="Chef Irina home"><img src={`${IMG}/logo.png`} alt="Chef Irina – Feed Everyone, Est. 2023" /></a>
           <button className="nav-toggle" aria-label="Toggle menu" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}><span /><span /><span /></button>
-          <ul className="nav-links" onClick={() => setNavOpen(false)}><NavItems active /></ul>
-          <a className="btn btn-solid nav-cta" href="#order"><CartIcon />Order Online</a>
+          <ul className="nav-links" onClick={() => setNavOpen(false)}><NavItems active onOrder={handleMenuClick} /></ul>
+          <a className="btn btn-solid nav-cta" href={ORDER_URL} onClick={handleMenuClick}><CartIcon />Order Online</a>
         </nav>
 
         <div className="hero-copy" id="top">
@@ -256,7 +257,7 @@ export default function HomePage() {
           </h1>
           <p>Authentic Slavic, Uzbek, Mediterranean and Japanese cuisine, crafted with love by Chef Irina.</p>
           <div className="hero-btns">
-            <CartButton />
+            <CartButton onOrder={handleMenuClick} />
             <a className="btn btn-outline" href={BOOK} target="_blank" rel="noopener">Book Catering <span aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -344,7 +345,7 @@ export default function HomePage() {
             </div>
           )}
           <div className="menu-cta">
-            <a className="btn btn-solid" href="#order"><CartIcon />Order Online</a>
+            <a className="btn btn-solid" href={ORDER_URL} onClick={handleMenuClick}><CartIcon />Order Online</a>
             <a className="btn btn-outline" href={BOOK} target="_blank" rel="noopener">Book Catering <span aria-hidden="true">→</span></a>
           </div>
         </section>
@@ -353,7 +354,7 @@ export default function HomePage() {
           <h2 className="title"><span>Chef Irina’s Signature Dishes</span></h2>
           <div className="sig-grid">
             {signature.map(([image, name]) => (
-              <a className="dish" key={image} href="https://order.chefirina.kitchen/" onClick={handleMenuClick}>
+              <a className="dish" key={image} href={ORDER_URL} onClick={handleMenuClick}>
                 <img src={`${IMG}/${image}.jpg`} alt={name} /><strong>{name}</strong><span>Order Now →</span>
               </a>
             ))}
@@ -415,7 +416,7 @@ export default function HomePage() {
             <h2>Good Food. Great Moments.</h2>
             <p>Make your next meal special.</p>
             <div className="cta-btns">
-              <a className="btn btn-solid" href="#order"><CartIcon />Order Online</a>
+              <a className="btn btn-solid" href={ORDER_URL} onClick={handleMenuClick}><CartIcon />Order Online</a>
               <a className="btn btn-light" href={BOOK} target="_blank" rel="noopener">
                 <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.7-1.2A9 9 0 1012 3z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
@@ -436,7 +437,7 @@ export default function HomePage() {
       <footer className="footer" id="contact">
         <a className="logo" href="#top"><img src={`${IMG}/logo.png`} alt="Chef Irina" /></a>
         <ul className="f-links">
-          <NavItems />
+          <NavItems onOrder={handleMenuClick} />
           <li><Link href="/privacy">Privacy</Link></li>
           <li><Link href="/terms">Terms</Link></li>
         </ul>
