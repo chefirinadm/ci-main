@@ -7,7 +7,8 @@ export async function POST(request: Request) {
   try {
     const { name, email, subject, message } = await request.json();
 
-    const data = await resend.emails.send({
+    // Resend reports a rejected email in `error` instead of throwing
+    const { data, error } = await resend.emails.send({
       from: 'Chef Irina <onboarding@resend.dev>',
       to: ['info@chefirinauae.com'], // Replace with your email
       subject: `New Contact: ${subject}`,
@@ -21,9 +22,14 @@ export async function POST(request: Request) {
       `,
     });
 
+    if (error) {
+      console.error('Resend rejected the email:', error);
+      return NextResponse.json({ success: false, error: error.message }, { status: 502 });
+    }
+
     return NextResponse.json({ success: true, data });
   } catch (error) {
     console.error('Error sending email:', error);
-    return NextResponse.json({ success: false, error: (error as Error).message });
+    return NextResponse.json({ success: false, error: (error as Error).message }, { status: 500 });
   }
 } 

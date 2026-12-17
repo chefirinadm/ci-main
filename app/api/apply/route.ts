@@ -92,7 +92,7 @@ export async function POST(request: Request) {
     `;
 
     // Prepare email data exactly like your Postman format
-    const data = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: 'Chef Irina <onboarding@resend.dev>',
       to: ['info@chefirinauae.com', 'y.briand@chefirinadm.com'],
       subject: `Job Application: ${position}`,
@@ -104,6 +104,16 @@ export async function POST(request: Request) {
         },
       ] : undefined
     });
+
+    // Resend reports a rejected email in `error` instead of throwing
+    if (error) {
+      console.error('Resend rejected the application:', error);
+      return NextResponse.json({
+        success: false,
+        error: error.message,
+        details: 'Failed to send application. Please try again or contact support.'
+      }, { status: 502 });
+    }
 
     // Log the response from Resend
     console.log('Resend API response:', data);
@@ -121,6 +131,6 @@ export async function POST(request: Request) {
       success: false, 
       error: (error as Error).message,
       details: 'Failed to send application. Please try again or contact support.'
-    });
+    }, { status: 500 });
   }
 } 

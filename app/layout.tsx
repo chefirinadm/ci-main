@@ -4,6 +4,7 @@ import './globals.css'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import WhatsAppBubble from './components/WhatsAppBubble'
+import HideOnHome from './components/HideOnHome'
 import Script from 'next/script'
 
 const titilliumWeb = Titillium_Web({
@@ -163,10 +164,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             title="Google Tag Manager"
           />
         </noscript>
-        <Navbar />
+        <HideOnHome><Navbar /></HideOnHome>
         {children}
-        <Footer />
-        <WhatsAppBubble />
+        <HideOnHome>
+          <Footer />
+          <WhatsAppBubble />
+        </HideOnHome>
       </body>
     </html>
   )
