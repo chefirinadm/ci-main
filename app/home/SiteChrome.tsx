@@ -28,7 +28,7 @@ export function NavItems({ page }: { page: 'home' | 'career' | 'footer' }) {
     <>
       <li>{onHome ? <a className={page === 'home' ? 'active' : undefined} href="#top">Home</a> : <Link href="/">Home</Link>}</li>
       <li><a {...ORDER_LINK}>Menu <Chevron /></a></li>
-      <li>{onHome ? <a href="#story">Our Story</a> : <Link href="/#story">Our Story</Link>}</li>
+      <li>{onHome ? <a href="#story">Our Story</a> : <Link href="/about">About</Link>}</li>
       <li><Link className={page === 'career' ? 'active' : undefined} href="/career">Career</Link></li>
       <li><Link href="/contact">Contact</Link></li>
     </>
