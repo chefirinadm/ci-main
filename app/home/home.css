@@ -485,3 +485,9 @@ html:has(.ci-home){scroll-behavior:smooth}
 .ci-home .video{flex-basis:clamp(142px,20vw,206px)}
 @media (max-width:760px){ .ci-home .video{flex-basis:45%} }
 .ci-home .nav-links a{font-size:14px;font-weight:700}
+
+/* trust row: delivery apps and services as two rows of two, to fill the space */
+.ci-home .agg{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;align-items:start;gap:22px 56px}
+.ci-home .services{display:grid;grid-template-columns:repeat(2,90px);justify-content:center;gap:20px 40px}
+.ci-home .services li{width:auto}
+@media (min-width:981px){ .ci-home .trust{grid-template-columns:repeat(3,1fr)} }
