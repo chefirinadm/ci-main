@@ -23,10 +23,6 @@
 .ci-home .row-copy p{font-size:14.5px;line-height:1.75;margin:14px 0 22px}
 .ci-home .row-btns{display:flex;flex-wrap:wrap;gap:14px}
 
-/* customer reviews: theme fonts and the floral ornament above each heading */
-.about-reviews h2,.about-reviews h3{font-family:var(--font-spartan),"Century Gothic",sans-serif;padding-top:30px;background:url(/home/img/gzf-divider.png) top center/150px auto no-repeat}
-.about-reviews p,.about-reviews span{font-family:var(--font-arvo),Georgia,serif}
-
 @media (max-width:760px){
   .ci-home .row{padding:36px 6vw}
   .ci-home .row-inner{grid-template-columns:1fr;gap:34px}

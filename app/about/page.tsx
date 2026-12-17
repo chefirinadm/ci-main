@@ -3,8 +3,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { FaBars, FaTimes } from 'react-icons/fa'
-import PlatformReviews from '../sections/PlatformReviews'
 import { CartIcon, IMG, NavItems, ORDER_LINK, SiteFooter, fontVars } from '../home/SiteChrome'
+import TrustSection from '../home/TrustSection'
 import '../home/home.css'
 import './about.css'
 
@@ -81,14 +81,9 @@ export default function About() {
             </div>
           </section>
         ))}
-      </div>
 
-      {/* outside the wrapper so the reviews keep their own layout */}
-      <div className={`about-reviews ${fontVars}`}>
-        <PlatformReviews />
-      </div>
+        <TrustSection />
 
-      <div className={`ci-home about ${fontVars}`}>
         <SiteFooter page="about" />
       </div>
     </main>
