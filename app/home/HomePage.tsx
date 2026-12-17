@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Arvo, League_Spartan } from 'next/font/google'
 import RestaurantGuruBadge from '../components/RestaurantGuruBadge'
-import ContactSection from '../components/ContactSection'
 import './home.css'
 
 const spartan = League_Spartan({ subsets: ['latin'], variable: '--font-spartan', display: 'swap' })
@@ -413,12 +412,7 @@ export default function HomePage() {
           </div>
         </section>
       </main>
-      </div>
 
-      {/* Outside .ci-home, so the sample's styles do not change the form */}
-      <ContactSection />
-
-      <div className={`ci-home ${spartan.variable} ${arvo.variable}`}>
       <footer className="footer" id="contact">
         <a className="logo" href="#top"><img src={`${IMG}/logo.png`} alt="Chef Irina" /></a>
         <ul className="f-links">
