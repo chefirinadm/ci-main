@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FaBars, FaTimes } from 'react-icons/fa'
 import { GiCookingPot, GiSushis, GiDumpling } from 'react-icons/gi'
 import { CartIcon, IMG, NavItems, ORDER_LINK, SiteFooter, fontVars } from '../home/SiteChrome'
@@ -23,6 +23,27 @@ function Buttons() {
     <div className="about-btns">
       <a className="btn btn-solid" {...ORDER_LINK}><CartIcon />Order Now</a>
       <a className="btn btn-outline" href={WHATSAPP} target="_blank" rel="noopener noreferrer">Book Catering <span aria-hidden="true">→</span></a>
+    </div>
+  )
+}
+
+const eventPhotos = [1, 2, 3].map(n => `/images/about/events/${n}.jpg`)
+
+/* cross-fades through the photos in order, every 4 seconds */
+function Slideshow() {
+  const [current, setCurrent] = useState(0)
+  useEffect(() => {
+    const timer = setInterval(() => setCurrent(i => (i + 1) % eventPhotos.length), 4000)
+    return () => clearInterval(timer)
+  }, [])
+
+  return (
+    <div className="shot slides">
+      <div className="slides-view">
+        {eventPhotos.map((src, i) => (
+          <Image key={src} src={src} alt={`The Chef Irina team in the kitchen, photo ${i + 1} of ${eventPhotos.length}`} aria-hidden={i !== current} className={i === current ? 'on' : undefined} fill sizes="(max-width: 760px) 100vw, 420px" />
+        ))}
+      </div>
     </div>
   )
 }
@@ -77,7 +98,7 @@ export default function About() {
 
         <section className="events-block">
           <div className="split">
-            <div className="shot"><Image src={`${ART}/restaurant.jpg`} alt="A table set with flowers in the dining room" width={424} height={207} sizes="(max-width: 760px) 100vw, 560px" /></div>
+            <Slideshow />
             <div className="split-copy">
               <h2 className="mark">Celebratory cuisine: Your event, our culinary canvas</h2>
               <p>{'At Chef Irina Restaurant, we are passionate about turning your special occasions into unforgettable culinary spectacles. Be it a joyous birthday, a romantic wedding, intellectual corporate gatherings or intimate family dinners, we promise to create a bespoke gastronomic adventure that delights and impresses. Each of our carefully curated dishes is a testament to our passion for food and our dedication to making your events memorable.'}</p>

@@ -17,6 +17,10 @@
 /* phone videos: keep their upright shape so nothing is cut off */
 .ci-home .clips{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:600px;justify-self:center}
 .ci-home .clip video{display:block;width:100%;aspect-ratio:9/16;border-radius:15px;object-fit:cover}
+.ci-home .slides{width:100%;max-width:420px;justify-self:center}
+.ci-home .slides-view{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:15px}
+.ci-home .slides-view img{object-fit:cover;opacity:0;transition:opacity .8s ease}
+.ci-home .slides-view img.on{opacity:1}
 .ci-home .about-btns{display:flex;flex-wrap:wrap;gap:14px}
 .ci-home .story-block::after,.ci-home .events-block::after{content:"";position:absolute;right:0;bottom:0;pointer-events:none;background:right bottom/contain no-repeat;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(135deg,transparent 8%,#000 45%);mask-image:linear-gradient(135deg,transparent 8%,#000 45%)}
 .ci-home .story-block::after{width:88px;height:290px;background-image:url(/images/about/design/story-flowers.jpg)}
