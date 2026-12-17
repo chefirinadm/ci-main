@@ -1,0 +1,60 @@
+/* Career page: same look as the home page (home.css), plus the job list. */
+.ci-home.career .hero-photo{inset:0 0 0 auto;width:64%;height:100%;aspect-ratio:auto;max-width:none;background:url(/images/about/career2.jpeg) center 35%/cover no-repeat}
+.ci-home.career .hero-photo::before{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.75) 10%,rgba(255,255,255,0) 34%)}
+.ci-home.career .hero-copy{padding-top:34px;padding-bottom:110px}
+.ci-home.career .hero-copy h1{font-weight:700;color:var(--red)}
+.ci-home.career .nav-toggle svg{width:22px;height:22px;color:var(--ink)}
+
+.ci-home .openings{max-width:1240px;margin:0 auto;padding:34px 4vw 56px}
+.ci-home .openings .title{margin-bottom:10px}
+.ci-home .lead{text-align:center;max-width:520px;margin:0 auto 24px;font-size:15px}
+.ci-home .filters{display:grid;grid-template-columns:1fr 1fr 1.6fr auto;gap:14px;background:var(--cream-2);border-radius:14px;padding:16px;margin-bottom:26px}
+.ci-home .filters select,.ci-home .filters .search{height:42px;border:1px solid rgba(27,25,77,.12);border-radius:999px;background:#fff;padding:0 16px;font:14px var(--body);color:var(--ink);width:100%;min-width:0}
+.ci-home .filters .search{display:flex;align-items:center;gap:10px}
+.ci-home .filters input{border:0;outline:0;background:none;width:100%;min-width:0;font:inherit;color:inherit}
+.ci-home .filters .search:focus-within{outline:2px solid var(--red);outline-offset:2px}
+.ci-home .filters .btn{border:0;cursor:pointer;justify-content:center;padding:0 34px}
+
+.ci-home .columns{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
+.ci-home .jobs{display:grid;gap:16px}
+.ci-home .job{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:20px;align-items:center;background:#fff;border:1px solid rgba(27,25,77,.08);border-radius:14px;padding:14px;box-shadow:0 8px 24px rgba(27,25,77,.09)}
+.ci-home .job-photo{position:relative;align-self:center;height:150px;border-radius:10px;overflow:hidden;background:var(--cream-2)}
+.ci-home .job-photo img{object-fit:cover}
+.ci-home .job h3{font-size:20px;font-weight:700;line-height:1.25}
+.ci-home .job h4{font-size:13px;font-weight:700;margin:10px 0 3px}
+.ci-home .job p,.ci-home .reqs{font-size:12.5px;line-height:1.55}
+.ci-home .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:6px;font-size:12px}
+.ci-home .meta span{display:inline-flex;align-items:center;gap:6px}
+.ci-home .status{font-weight:700;border-radius:999px;padding:2px 10px}
+.ci-home .status.open{background:#dcfce7;color:#15803d}
+.ci-home .status.closed{background:#fee2e2;color:#b91c1c}
+.ci-home .more{display:inline-flex;align-items:center;gap:6px;margin-top:6px;border:0;background:none;padding:0;cursor:pointer;font:700 12.5px var(--head);color:var(--red);text-decoration:underline}
+.ci-home .reqs li{position:relative;padding-left:12px}
+.ci-home .reqs li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.ci-home .apply{border:0;cursor:pointer;justify-content:center;min-width:150px}
+.ci-home .apply:disabled{background:#eceef5;color:#6b6f8f;box-shadow:none;cursor:not-allowed;transform:none}
+.ci-home .none{text-align:center;padding:40px 16px;background:var(--cream-2);border-radius:14px}
+
+.ci-home .perks{position:sticky;top:16px;background:var(--cream-2) url(/home/img/gzf-ourstory-hd.png) right bottom/100% auto no-repeat;border-radius:14px;padding:22px 18px 210px}
+.ci-home .perks h2{font-size:22px;font-weight:700;text-align:center;margin-bottom:18px}
+.ci-home .perks ul{display:grid;gap:16px}
+.ci-home .perks li{display:flex;align-items:center;gap:12px;font:600 14px/1.35 var(--head)}
+.ci-home .perks i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#dbe3fa;font-style:normal}
+.ci-home .perks svg{width:18px;height:18px}
+
+@media (max-width:980px){
+  .ci-home .columns{grid-template-columns:1fr}
+  .ci-home .perks{position:static;background-size:240px auto;padding-bottom:170px}
+  .ci-home .perks ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ci-home .job{grid-template-columns:150px minmax(0,1fr)}
+  .ci-home .apply{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .ci-home.career .hero-photo{inset:auto 0 0 0;width:auto;height:250px;background-position:center}
+  .ci-home.career .hero-photo::before{background:linear-gradient(#fff 0%,rgba(255,255,255,0) 30%)}
+  .ci-home.career .hero-copy{padding-bottom:260px}
+  .ci-home .filters{grid-template-columns:1fr}
+  .ci-home .job{grid-template-columns:1fr}
+  .ci-home .job-photo{height:180px}
+  .ci-home .perks ul{grid-template-columns:1fr}
+}

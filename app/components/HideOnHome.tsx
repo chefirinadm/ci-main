@@ -1,7 +1,8 @@
 'use client'
 import { usePathname } from 'next/navigation'
 
-/** The home page brings its own header, footer and WhatsApp button */
-export default function HideOnHome({ children }: { children: React.ReactNode }) {
-  return usePathname() === '/' ? null : <>{children}</>
+/** Pages that bring their own design hide the shared pieces: the home page always, others if listed in `also` */
+export default function HideOnHome({ children, also = [] }: { children: React.ReactNode; also?: string[] }) {
+  const path = usePathname()
+  return path === '/' || also.includes(path) ? null : <>{children}</>
 }

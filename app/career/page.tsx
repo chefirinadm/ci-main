@@ -1,12 +1,13 @@
 'use client'
-import PageBanner from '../components/PageBanner'
-import { motion } from 'framer-motion'
-import { FaUtensils, FaUsers, FaTruck, FaChartLine, FaUserTie, FaCalculator, FaArrowRight } from 'react-icons/fa'
+import Link from 'next/link'
 import Image from 'next/image'
+import { useState } from 'react'
+import { FaUtensils, FaUsers, FaTruck, FaChartLine, FaUserTie, FaCalculator, FaArrowRight, FaBriefcase, FaMapMarkerAlt, FaRegClock, FaSearch, FaMoneyBillWave, FaHeartbeat, FaGraduationCap, FaGift, FaBars, FaTimes } from 'react-icons/fa'
 import JobApplicationSidebar from '../components/JobApplicationSidebar'
 import JobDetailSidebar from '../components/JobDetailSidebar'
-import { useState } from 'react'
-
+import { CartIcon, IMG, NavItems, ORDER_LINK, SiteFooter, fontVars } from '../home/SiteChrome'
+import '../home/home.css'
+import './career.css'
 const positions = [
   {
     title: 'HR Specialist',
@@ -242,11 +243,36 @@ const sortedPositions = [...positions].sort((a, b) => {
   return positions.indexOf(b) - positions.indexOf(a);
 });
 
+// card photo for each position, from the site's own pictures
+const photos: Record<string, string> = {
+  'Rider': '/images/services/food-delivery/deliveroo.jpg',
+  'Driver': '/images/services/food-delivery/deliveroo.jpg',
+  'Digital Marketing Specialist (Russian Speaker)': '/images/about/about.jpg',
+  'Steward': '/images/about/chef1.jpg',
+  'Sushi Chef': '/images/food/about-section/04_King_Prawns_Roll.jpg',
+  'Dispatcher': '/images/services/personal-chef/private-chef.jpg',
+  'Accounts Executive': '/images/services/chef-irina-dso.jpg',
+  'HR Specialist': '/images/about/career.jpeg',
+}
+
+// where to crop the wide pictures so the person stays in view
+const focus: Record<string, string> = { 'Rider': '30% 50%', 'Driver': '30% 50%', 'Digital Marketing Specialist (Russian Speaker)': '90% 30%' }
+
+// same order as the benefits list
+const benefitIcons = [FaMoneyBillWave, FaHeartbeat, FaGraduationCap, FaUtensils, FaGift, FaChartLine]
+
+const departments = Array.from(new Set(sortedPositions.map((p) => p.department)))
+const locations = Array.from(new Set(sortedPositions.map((p) => p.location)))
+
 export default function Career() {
   const [selectedPosition, setSelectedPosition] = useState('')
   const [showApplicationSidebar, setShowApplicationSidebar] = useState(false)
   const [selectedJobDetail, setSelectedJobDetail] = useState<typeof positions[0] | null>(null)
   const [showJobDetail, setShowJobDetail] = useState(false)
+  const [navOpen, setNavOpen] = useState(false)
+  const [department, setDepartment] = useState('')
+  const [location, setLocation] = useState('')
+  const [search, setSearch] = useState('')
 
   const handleApply = (position: string) => {
     setSelectedPosition(position)
@@ -259,161 +285,95 @@ export default function Career() {
     setShowJobDetail(true)
   }
 
+  const shown = sortedPositions.filter((p) =>
+    (!department || p.department === department) &&
+    (!location || p.location === location) &&
+    p.title.toLowerCase().includes(search.trim().toLowerCase())
+  )
+
   return (
     <main>
-      <PageBanner
-        title="Join Our Team"
-        image="/images/services/chef-irina-dso.jpg"
-        subtitle="Build Your Career with Chef Irina Restaurant"
-        hideOverlay={false}
-        hideText={false}
-        imagePosition="50% 30%"
-        imageScale={1.1}
-      />
+      {/* the side panels stay outside this wrapper so the page styles do not touch them */}
+      <div className={`ci-home career ${fontVars}`}>
+        <header className="hero" id="top">
+          <div className="hero-photo" aria-hidden="true" />
+          <nav className={navOpen ? 'nav open' : 'nav'}>
+            <Link className="logo" href="/" aria-label="Chef Irina home"><img src={`${IMG}/logo.png`} alt="Chef Irina – Feed Everyone, Est. 2023" /></Link>
+            <button className="nav-toggle" aria-label="Toggle menu" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>{navOpen ? <FaTimes /> : <FaBars />}</button>
+            <ul className="nav-links" onClick={() => setNavOpen(false)}><NavItems page="career" /></ul>
+            <a className="btn btn-solid nav-cta" {...ORDER_LINK}><CartIcon />Order Online</a>
+          </nav>
 
-      {/* Introduction Section */}
-      <section className="py-20 bg-white">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-5xl font-bold text-primary mb-4">Current Openings</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Join our team and be part of creating exceptional dining experiences. 
-              Check out our current job openings below.
-            </p>
-          </motion.div>
-
-          {/* Job Listings - Simple Line Separators */}
-          <div className="mb-20">
-            <div>
-              {sortedPositions.map((position, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  whileHover={{ 
-                    backgroundColor: "rgba(249, 250, 251, 0.8)",
-                    scale: 1.005,
-                    transition: { duration: 0.2 }
-                  }}
-                  className="border-b border-gray-200 last:border-0 py-8 px-4 md:px-8 transition-all duration-300"
-                >
-                  <div className="flex flex-col lg:flex-row lg:items-start gap-8">
-                    {/* Left side - Position info */}
-                    <div className="flex-1">
-                      {/* Title */}
-                      <h3 className="text-2xl sm:text-3xl font-bold text-primary mb-4">{position.title}</h3>
-                      
-                      {/* All badges together in one row */}
-                      <div className="flex flex-wrap gap-2 mb-6">
-                        <span className="px-3 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium">
-                          {position.department}
-                        </span>
-                        <span className="px-3 py-1.5 bg-gray-100 rounded-full text-sm text-gray-600 font-medium">
-                          {position.type}
-                        </span>
-                        <span className="px-3 py-1.5 bg-gray-100 rounded-full text-sm text-gray-600 font-medium">
-                          {position.location}
-                        </span>
-                        <span className={`px-3 py-1.5 rounded-full text-sm font-medium 
-                          ${position.status === 'Open' 
-                            ? 'bg-green-100 text-green-700 border border-green-200' 
-                            : 'bg-red-100 text-red-700 border border-red-200'
-                          }`}
-                        >
-                          {position.status}
-                        </span>
-                      </div>
-                      
-                      {/* First paragraph of description only */}
-                      <div className="mb-4">
-                        <h4 className="text-lg font-semibold text-gray-800 mb-3">Job Description</h4>
-                        <p className="text-gray-600 leading-relaxed">{getFirstParagraph(position.description)}</p>
-                      </div>
-
-                      {/* Read Full Description Link - Updated to green */}
-                      <button 
-                        onClick={() => handleViewJobDetail(position)}
-                        className="text-green-600 font-medium flex items-center hover:underline mb-6"
-                      >
-                        Read Full Description
-                        <FaArrowRight className="ml-2 text-xs" />
-                      </button>
-                    </div>
-
-                    {/* Vertical line separator */}
-                    <div className="hidden lg:block w-px bg-gray-200 self-stretch mx-2"></div>
-
-                    {/* Right side - Requirements and apply button */}
-                    <div className="lg:w-1/3 xl:w-1/4">
-                      {/* Requirements */}
-                      <div className="mb-5">
-                        <h4 className="font-semibold text-gray-900 flex items-center gap-2 mb-3">
-                          <span className="h-1 w-4 bg-primary rounded-full"></span>
-                          Requirements
-                        </h4>
-                        <ul className="space-y-2">
-                          {getLimitedRequirements(position.requirements).map((req, idx) => (
-                            <li key={idx} className="flex items-start gap-2 text-gray-600 text-sm">
-                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary/60 flex-shrink-0" />
-                              <span>{req}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Apply button */}
-                      <motion.button
-                        onClick={() => handleApply(position.title)}
-                        disabled={position.status === 'Closed'}
-                        whileHover={position.status === 'Open' ? { scale: 1.03 } : {}}
-                        whileTap={position.status === 'Open' ? { scale: 0.98 } : {}}
-                        className={`w-full px-5 py-2.5 rounded-lg font-medium transition-all ${
-                          position.status === 'Open'
-                            ? 'bg-primary text-white hover:bg-primary/90'
-                            : 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                        }`}
-                      >
-                        {position.status === 'Open' ? 'Apply Now' : 'Applications Closed'}
-                      </motion.button>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+          <div className="hero-copy">
+            <h1>Join Our Team</h1>
+            <p>Build Your Career with Chef Irina Restaurant</p>
+            <a className="btn btn-solid" href="#openings">Explore Career Opportunities <span aria-hidden="true">→</span></a>
           </div>
+        </header>
 
-          {/* Benefits Section - Updated for better mobile display */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center"
-          >
-            <h3 className="text-2xl sm:text-3xl font-bold text-primary mb-8">Benefits & Perks</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              {benefits.map((benefit, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="p-5 sm:p-8 bg-gradient-to-br from-white to-gray-50 rounded-xl hover:shadow-md transition-all duration-300 border border-gray-100 hover:border-primary/20"
-                >
-                  <p className="text-gray-700 font-medium text-base sm:text-lg">{benefit}</p>
-                </motion.div>
+        <section className="openings" id="openings">
+          <h2 className="title"><span>Current Openings</span></h2>
+          <p className="lead">Join our team and be part of creating exceptional dining experiences. Check out our current job openings below.</p>
+
+          <form className="filters" role="search" onSubmit={(e) => e.preventDefault()}>
+            <select aria-label="Department" value={department} onChange={(e) => setDepartment(e.target.value)}>
+              <option value="">All Departments</option>
+              {departments.map((d) => <option key={d}>{d}</option>)}
+            </select>
+            <select aria-label="Location" value={location} onChange={(e) => setLocation(e.target.value)}>
+              <option value="">All Locations</option>
+              {locations.map((l) => <option key={l}>{l}</option>)}
+            </select>
+            <label className="search">
+              <FaSearch aria-hidden="true" />
+              <input type="search" aria-label="Search positions" placeholder="Search positions..." value={search} onChange={(e) => setSearch(e.target.value)} />
+            </label>
+            <button type="submit" className="btn btn-solid">Search</button>
+          </form>
+
+          <div className="columns">
+            <ul className="jobs">
+              {shown.map((position) => (
+                <li className="job" key={position.title}>
+                  <div className="job-photo"><Image src={photos[position.title]} alt="" fill sizes="(max-width: 760px) 100vw, 320px" style={{ objectPosition: focus[position.title] }} /></div>
+                  <div className="job-info">
+                    <h3>{position.title}</h3>
+                    <div className="meta">
+                      <span><FaBriefcase aria-hidden="true" />{position.department}</span>
+                      <span><FaMapMarkerAlt aria-hidden="true" />{position.location}</span>
+                      <span><FaRegClock aria-hidden="true" />{position.type}</span>
+                      <span className={position.status === 'Open' ? 'status open' : 'status closed'}>{position.status}</span>
+                    </div>
+                    <h4>Job Description</h4>
+                    <p>{getFirstParagraph(position.description)}</p>
+                    <button type="button" className="more" onClick={() => handleViewJobDetail(position)}>Read Full Description <FaArrowRight aria-hidden="true" /></button>
+                    <h4>Requirements</h4>
+                    <ul className="reqs">
+                      {getLimitedRequirements(position.requirements).map((req) => <li key={req}>{req}</li>)}
+                    </ul>
+                  </div>
+                  <button type="button" className="btn btn-solid apply" disabled={position.status === 'Closed'} onClick={() => handleApply(position.title)}>
+                    {position.status === 'Open' ? <>Apply Now <span aria-hidden="true">→</span></> : 'Applications Closed'}
+                  </button>
+                </li>
               ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
+              {shown.length === 0 && <li className="none">No positions match your search.</li>}
+            </ul>
+
+            <aside className="perks">
+              <h2>Benefits &amp; Perks</h2>
+              <ul>
+                {benefits.map((benefit, i) => {
+                  const Icon = benefitIcons[i]
+                  return <li key={benefit}><i><Icon aria-hidden="true" /></i>{benefit}</li>
+                })}
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <SiteFooter page="career" />
+      </div>
 
       {/* Sidebars */}
       <JobApplicationSidebar
@@ -430,4 +390,4 @@ export default function Career() {
       />
     </main>
   )
-} 
+}
