@@ -1,35 +1,56 @@
-/* About page: same look as the home page (home.css). */
-.ci-home.about .hero{overflow:visible;padding-bottom:36px}
+/* About page, following the supplied design. Header, footer and buttons come from home.css. */
 .ci-home.about .nav-toggle svg{width:22px;height:22px;color:var(--ink)}
-.ci-home .banner{position:relative;z-index:2;max-width:1240px;margin:6px auto 0;padding:0 4vw}
-.ci-home .banner img{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px rgba(27,25,77,.22)}
-.ci-home .intro{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:30px 5vw 0;text-align:center}
-.ci-home .intro .title{font-size:clamp(28px,4vw,48px);line-height:1.15;margin-bottom:16px}
-.ci-home .intro .title::before,.ci-home .intro .title::after{display:none}
-.ci-home .intro p{font-size:15.5px;line-height:1.75;margin-bottom:22px}
-.ci-home.about .hero::after{display:none}
+.ci-home.about .hero-photo{inset:0 0 0 auto;width:62%;height:100%;aspect-ratio:auto;max-width:none;background:url(/images/about/design/hero.jpg) center/cover no-repeat}
+.ci-home.about .hero-photo::before{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.7) 12%,rgba(255,255,255,0) 36%)}
+.ci-home.about .hero-copy{padding-top:26px;padding-bottom:110px}
+.ci-home.about .hero-copy h1{font:700 clamp(38px,5vw,62px)/1.1 var(--head)}
+.ci-home.about .hero-copy p{font-size:clamp(16px,1.6vw,20px);margin:14px 0 0}
 
-.ci-home .row{padding:52px 5vw;background:#fff}
-.ci-home .row:nth-of-type(odd){background:var(--cream-2)}
-.ci-home .row-inner{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;max-width:1140px;margin:0 auto}
-.ci-home .row:nth-of-type(even) .frame{order:2}
-.ci-home .frame{position:relative;background:#fff;padding:10px;border-radius:18px;box-shadow:0 16px 36px rgba(27,25,77,.18)}
-.ci-home .frame::after{content:"";position:absolute;right:-22px;bottom:-22px;width:42%;aspect-ratio:1190/890;background:url(/home/img/gzf-ourstory-hd.png) center/contain no-repeat;pointer-events:none}
-.ci-home .row:nth-of-type(even) .frame::after{right:auto;left:-22px;transform:scaleX(-1)}
-.ci-home .photo{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden}
-.ci-home .photo img{object-fit:cover}
-.ci-home .row-copy h2{font:700 clamp(26px,3vw,38px)/1.2 var(--head);padding-top:28px;background:url(/home/img/gzf-divider.png) top left/110px auto no-repeat}
-.ci-home .row-copy h2 span{display:block}
-.ci-home .row-copy p{font-size:14.5px;line-height:1.75;margin:14px 0 22px}
-.ci-home .row-btns{display:flex;flex-wrap:wrap;gap:14px}
+.ci-home .mark{padding-top:30px;background:url(/home/img/gzf-divider.png) top left/120px auto no-repeat}
+.ci-home .story-block,.ci-home .events-block{position:relative;padding:44px 6vw}
+.ci-home .split{display:grid;grid-template-columns:1fr 1.15fr;gap:52px;align-items:center;max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.ci-home .events-block .split{grid-template-columns:1.15fr 1fr}
+.ci-home .split-copy h2{font:700 clamp(26px,3vw,38px)/1.2 var(--head)}
+.ci-home .split-copy p{font-size:14.5px;line-height:1.75;margin:14px 0 22px}
+.ci-home .shot{background:#fff;padding:6px;border-radius:20px;box-shadow:0 16px 36px rgba(27,25,77,.18)}
+.ci-home .shot img{width:100%;height:auto;border-radius:15px}
+.ci-home .about-btns{display:flex;flex-wrap:wrap;gap:14px}
+.ci-home .story-block::after,.ci-home .events-block::after{content:"";position:absolute;right:0;bottom:0;pointer-events:none;background:right bottom/contain no-repeat;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(135deg,transparent 8%,#000 45%);mask-image:linear-gradient(135deg,transparent 8%,#000 45%)}
+.ci-home .story-block::after{width:88px;height:290px;background-image:url(/images/about/design/story-flowers.jpg)}
+.ci-home .events-block::after{width:134px;height:152px;background-image:url(/images/about/design/restaurant-flowers.jpg)}
 
+.ci-home .cuisines{background:var(--cream-2);padding:46px 5vw}
+.ci-home .cuisines ul{display:grid;grid-template-columns:repeat(3,1fr);max-width:1180px;margin:0 auto}
+.ci-home .cuisines li{padding:4px 30px;text-align:center}
+.ci-home .cuisines li+li{border-left:1px solid rgba(27,25,77,.3)}
+.ci-home .cuisines svg{width:48px;height:48px;display:block;margin:0 auto 12px}
+.ci-home .cuisines h3{font:700 19px/1.3 var(--head);margin-bottom:10px}
+.ci-home .cuisines p{font-size:13.5px;line-height:1.7}
+
+.ci-home .journey{position:relative;text-align:center;padding:46px 220px 46px 400px;background:#eaf1fd;min-height:300px}
+.ci-home .journey::before,.ci-home .journey::after{content:"";position:absolute;bottom:0;pointer-events:none;background:center/contain no-repeat}
+.ci-home .journey::before{left:0;width:390px;aspect-ratio:362/196;background-image:url(/images/about/design/teapot.jpg);-webkit-mask-image:linear-gradient(transparent,#000 30%),linear-gradient(270deg,transparent,#000 18%);mask-image:linear-gradient(transparent,#000 30%),linear-gradient(270deg,transparent,#000 18%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.ci-home .journey::after{right:0;width:200px;aspect-ratio:188/196;background-image:url(/images/about/design/cta-flowers.jpg);-webkit-mask-image:linear-gradient(transparent,#000 35%),linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(transparent,#000 35%),linear-gradient(90deg,transparent,#000 35%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.ci-home .journey-copy{max-width:620px;margin:0 auto}
+.ci-home .journey h2{font:700 clamp(24px,2.8vw,34px)/1.25 var(--head)}
+.ci-home .journey p{font-size:14px;line-height:1.7;margin:12px 0 20px}
+.ci-home .journey .about-btns{justify-content:center}
+
+@media (max-width:1100px){
+  .ci-home .journey{padding:36px 6vw 210px}
+  .ci-home .journey::before{width:100%;max-width:390px}
+  .ci-home .journey::after{display:none}
+}
 @media (max-width:760px){
-  .ci-home .row{padding:36px 6vw}
-  .ci-home .row-inner{grid-template-columns:1fr;gap:34px}
-  .ci-home .row:nth-of-type(even) .frame{order:0}
-  .ci-home .row-copy{text-align:center}
-  .ci-home .row-copy h2{background-position:top center}
-  .ci-home .row-btns{justify-content:center}
-  .ci-home .frame::after{width:36%;right:-12px;bottom:-16px}
-  .ci-home .row:nth-of-type(even) .frame::after{left:-12px}
+  .ci-home.about .hero-photo{inset:auto 0 0 0;width:auto;height:220px}
+  .ci-home.about .hero-photo::before{background:linear-gradient(#fff 0%,rgba(255,255,255,0) 30%)}
+  .ci-home.about .hero-copy{padding-bottom:230px}
+  .ci-home .split,.ci-home .events-block .split{grid-template-columns:1fr;gap:28px}
+  .ci-home .split-copy{text-align:center}
+  .ci-home .split-copy .mark{background-position:top center}
+  .ci-home .about-btns{justify-content:center}
+  .ci-home .story-block::after,.ci-home .events-block::after{display:none}
+  .ci-home .cuisines ul{grid-template-columns:1fr;gap:30px}
+  .ci-home .cuisines li{padding:0}
+  .ci-home .cuisines li+li{border-left:0;border-top:1px solid rgba(27,25,77,.3);padding-top:30px}
 }
