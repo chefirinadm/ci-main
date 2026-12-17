@@ -164,9 +164,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             title="Google Tag Manager"
           />
         </noscript>
-        <HideOnHome also={['/career']}><Navbar /></HideOnHome>
+        <HideOnHome also={['/career', '/about']}><Navbar /></HideOnHome>
         {children}
-        <HideOnHome also={['/career']}><Footer /></HideOnHome>
+        <HideOnHome also={['/career', '/about']}><Footer /></HideOnHome>
         <HideOnHome><WhatsAppBubble /></HideOnHome>
       </body>
     </html>

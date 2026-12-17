@@ -22,25 +22,25 @@ const Chevron = () => (
 )
 
 /** `page` is where the menu is shown: it marks the current link and sets where the links point */
-export function NavItems({ page }: { page: 'home' | 'career' | 'footer' }) {
-  const onHome = page !== 'career'
+export function NavItems({ page }: { page: 'home' | 'career' | 'about' | 'footer' }) {
+  const onHome = page === 'home' || page === 'footer'
   return (
     <>
       <li>{onHome ? <a className={page === 'home' ? 'active' : undefined} href="#top">Home</a> : <Link href="/">Home</Link>}</li>
       <li><a {...ORDER_LINK}>Menu <Chevron /></a></li>
-      <li>{onHome ? <a href="#story">Our Story</a> : <Link href="/about">About</Link>}</li>
+      <li>{onHome ? <a href="#story">Our Story</a> : <Link className={page === 'about' ? 'active' : undefined} href="/about">About</Link>}</li>
       <li><Link className={page === 'career' ? 'active' : undefined} href="/career">Career</Link></li>
       <li><Link href="/contact">Contact</Link></li>
     </>
   )
 }
 
-export function SiteFooter({ page }: { page: 'home' | 'career' }) {
+export function SiteFooter({ page }: { page: 'home' | 'career' | 'about' }) {
   return (
       <footer className="footer" id="contact">
         <a className="logo" href="#top"><img src={`${IMG}/logo.png`} alt="Chef Irina" /></a>
         <ul className="f-links">
-          <NavItems page={page === 'home' ? 'footer' : 'career'} />
+          <NavItems page={page === 'home' ? 'footer' : page} />
           <li><Link href="/privacy">Privacy</Link></li>
           <li><Link href="/terms">Terms</Link></li>
         </ul>

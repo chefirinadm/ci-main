@@ -1,0 +1,39 @@
+/* About page: same look as the home page (home.css). */
+.ci-home.about .hero{overflow:visible;padding-bottom:36px}
+.ci-home.about .nav-toggle svg{width:22px;height:22px;color:var(--ink)}
+.ci-home .banner{position:relative;z-index:2;max-width:1240px;margin:6px auto 0;padding:0 4vw}
+.ci-home .banner img{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px rgba(27,25,77,.22)}
+.ci-home .intro{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:30px 5vw 0;text-align:center}
+.ci-home .intro .title{font-size:clamp(28px,4vw,48px);line-height:1.15;margin-bottom:16px}
+.ci-home .intro .title::before,.ci-home .intro .title::after{display:none}
+.ci-home .intro p{font-size:15.5px;line-height:1.75;margin-bottom:22px}
+.ci-home.about .hero::after{display:none}
+
+.ci-home .row{padding:52px 5vw;background:#fff}
+.ci-home .row:nth-of-type(odd){background:var(--cream-2)}
+.ci-home .row-inner{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;max-width:1140px;margin:0 auto}
+.ci-home .row:nth-of-type(even) .frame{order:2}
+.ci-home .frame{position:relative;background:#fff;padding:10px;border-radius:18px;box-shadow:0 16px 36px rgba(27,25,77,.18)}
+.ci-home .frame::after{content:"";position:absolute;right:-22px;bottom:-22px;width:42%;aspect-ratio:1190/890;background:url(/home/img/gzf-ourstory-hd.png) center/contain no-repeat;pointer-events:none}
+.ci-home .row:nth-of-type(even) .frame::after{right:auto;left:-22px;transform:scaleX(-1)}
+.ci-home .photo{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden}
+.ci-home .photo img{object-fit:cover}
+.ci-home .row-copy h2{font:700 clamp(26px,3vw,38px)/1.2 var(--head);padding-top:28px;background:url(/home/img/gzf-divider.png) top left/110px auto no-repeat}
+.ci-home .row-copy h2 span{display:block}
+.ci-home .row-copy p{font-size:14.5px;line-height:1.75;margin:14px 0 22px}
+.ci-home .row-btns{display:flex;flex-wrap:wrap;gap:14px}
+
+/* customer reviews: theme fonts and the floral ornament above each heading */
+.about-reviews h2,.about-reviews h3{font-family:var(--font-spartan),"Century Gothic",sans-serif;padding-top:30px;background:url(/home/img/gzf-divider.png) top center/150px auto no-repeat}
+.about-reviews p,.about-reviews span{font-family:var(--font-arvo),Georgia,serif}
+
+@media (max-width:760px){
+  .ci-home .row{padding:36px 6vw}
+  .ci-home .row-inner{grid-template-columns:1fr;gap:34px}
+  .ci-home .row:nth-of-type(even) .frame{order:0}
+  .ci-home .row-copy{text-align:center}
+  .ci-home .row-copy h2{background-position:top center}
+  .ci-home .row-btns{justify-content:center}
+  .ci-home .frame::after{width:36%;right:-12px;bottom:-16px}
+  .ci-home .row:nth-of-type(even) .frame::after{left:-12px}
+}
