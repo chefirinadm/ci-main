@@ -372,18 +372,6 @@ export default function HomePage() {
         <section className="trust" id="services">
           <div className="trust-col">
             <h2>Awards</h2>
-            <ul className="awards">
-              <li>
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-                  <g fill="none" stroke="#c9a15a" strokeWidth="2" strokeLinecap="round">
-                    <path d="M30 56C14 52 6 38 8 22M30 56c-9-3-14-10-14-19M8 22c4 0 7 2 8 6M16 37c3-1 6 0 8 3M11 30c-2 4-1 8 2 11" />
-                    <path d="M34 56c16-4 24-18 22-34M34 56c9-3 14-10 14-19M56 22c-4 0-7 2-8 6M48 37c-3-1-6 0-8 3M53 30c2 4 1 8-2 11" />
-                  </g>
-                  <path d="M32 18l3.5 7.4 8 1-5.9 5.6 1.5 8L32 36l-7.1 4 1.5-8-5.9-5.6 8-1z" fill="#d9b26a" stroke="#c9a15a" strokeWidth="1.5" strokeLinejoin="round" />
-                </svg>
-                <span>Best Restaurant<br />Dubai 2023</span>
-              </li>
-            </ul>
             <RestaurantGuruBadge />
           </div>
           <div className="trust-col mid">
