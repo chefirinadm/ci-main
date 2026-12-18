@@ -22,7 +22,7 @@ const Chevron = () => (
 )
 
 /** `page` is where the menu is shown: it marks the current link and sets where the links point */
-export function NavItems({ page }: { page: 'home' | 'career' | 'about' | 'footer' }) {
+export function NavItems({ page }: { page: 'home' | 'career' | 'about' | 'contact' | 'footer' }) {
   const onHome = page === 'home' || page === 'footer'
   return (
     <>
@@ -30,12 +30,12 @@ export function NavItems({ page }: { page: 'home' | 'career' | 'about' | 'footer
       <li><a {...ORDER_LINK}>Menu <Chevron /></a></li>
       <li>{onHome ? <a href="#story">Our Story</a> : <Link className={page === 'about' ? 'active' : undefined} href="/about">About</Link>}</li>
       <li><Link className={page === 'career' ? 'active' : undefined} href="/career">Career</Link></li>
-      <li><Link href="/contact">Contact</Link></li>
+      <li><Link className={page === 'contact' ? 'active' : undefined} href="/contact">Contact</Link></li>
     </>
   )
 }
 
-export function SiteFooter({ page }: { page: 'home' | 'career' | 'about' }) {
+export function SiteFooter({ page }: { page: 'home' | 'career' | 'about' | 'contact' }) {
   return (
       <footer className="footer" id="contact">
         <a className="logo" href="#top"><img src={`${IMG}/logo.png`} alt="Chef Irina" /></a>

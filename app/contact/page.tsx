@@ -1,139 +1,146 @@
 'use client'
-import PageBanner from '../components/PageBanner'
-import { motion } from 'framer-motion'
-import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaClock } from 'react-icons/fa'
-import ContactSection from '../components/ContactSection'
+import Link from 'next/link'
+import { useState } from 'react'
+import { FaBars, FaTimes } from 'react-icons/fa'
+import { CartIcon, IMG, NavItems, ORDER_LINK, SiteFooter, fontVars } from '../home/SiteChrome'
+import '../home/home.css'
+import './contact.css'
+
+const MAP_LINK = 'https://www.google.com/maps/place/?q=place_id:ChIJH8RfD5tlXz4RZ6NbQs7c9CI'
+const MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d741.6973903315609!2d55.37394094561603!3d25.112709136908546!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f659b0f5fc41b%3A0x22f4dcce425ba367!2sChef%20Irina%27s%20Kitchen!5e0!3m2!1sen!2sae!4v1774606953845!5m2!1sen!2sae'
+
+const subjects = ['Event Catering', 'Private Chef', 'Food Delivery', 'Corporate Catering', 'Business Lunch', 'Meeting', 'Other']
+
+const icons = {
+  phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" fill="currentColor" />,
+  mail: <path d="M3 6h18v12H3zM3 7l9 7 9-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />,
+  pin: <path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.800 12 21 12 21z M12 12a2.500 2.500 0 100-5 2.500 2.500 0 000 5z" fill="currentColor" fillRule="evenodd" />,
+  clock: <path d="M12 7v5l3.500 2M12 3a9 9 0 100 18 9 9 0 000-18z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />,
+}
 
 const contactInfo = [
-  {
-    icon: FaPhone,
-    title: 'Phone Number',
-    details: ['+971 50 116 3782'],
-    href: 'tel:+971501163782',
-    color: 'text-[#4285F4]',
-    bgColor: 'bg-[#4285F4]',
-    cardBg: 'bg-blue-50',
-    borderColor: 'border-blue-200',
-    shadowColor: 'shadow-blue-200',
-    delay: 0.1
-  },
-  {
-    icon: FaEnvelope,
-    title: 'Email Address',
-    details: ['info@chefirinauae.com'],
-    href: 'mailto:info@chefirinauae.com',
-    color: 'text-[#34A853]',
-    bgColor: 'bg-[#34A853]',
-    cardBg: 'bg-green-50',
-    borderColor: 'border-green-200',
-    shadowColor: 'shadow-green-200',
-    delay: 0.2
-  },
-  {
-    icon: FaMapMarkerAlt,
-    title: 'Location',
-    details: ["Chef Irina's Kitchen", 'Dubai, UAE'],
-    href: 'https://www.google.com/maps/place/?q=place_id:ChIJH8RfD5tlXz4RZ6NbQs7c9CI',
-    color: 'text-[#EA4335]',
-    bgColor: 'bg-[#EA4335]',
-    cardBg: 'bg-red-50',
-    borderColor: 'border-red-200',
-    shadowColor: 'shadow-red-200',
-    delay: 0.3
-  },
-  {
-    icon: FaClock,
-    title: 'Working Hours',
-    details: ['Mon - Sun: 11:00 AM - 11:00 PM'],
-    color: 'text-[#8957FF]',
-    bgColor: 'bg-[#8957FF]',
-    cardBg: 'bg-purple-50',
-    borderColor: 'border-purple-200',
-    shadowColor: 'shadow-purple-200',
-    delay: 0.4
-  }
+  { icon: icons.phone, title: 'Phone Number', lines: ['+971 50 116 3782'], href: 'tel:+971501163782' },
+  { icon: icons.mail, title: 'Email Address', lines: ['info@chefirinauae.com'], href: 'mailto:info@chefirinauae.com' },
+  { icon: icons.pin, title: 'Location', lines: ["Chef Irina's Kitchen", 'Dubai, UAE'], href: MAP_LINK },
+  { icon: icons.clock, title: 'Working Hours', lines: ['Mon - Sun: 11:00 AM - 11:00 PM'] },
 ]
 
+function ContactForm() {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const form = e.currentTarget
+    const data = new FormData(form)
+    setStatus('sending')
+    try {
+      const res = await fetch('/api/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: `${data.get('firstName')} ${data.get('lastName')}`,
+          email: data.get('email'),
+          subject: data.get('subject') || 'General Inquiry',
+          message: `\nPhone: ${data.get('phone')}\nMessage: ${data.get('message')}\n      `,
+        }),
+      })
+      const result = await res.json()
+      if (!result.success) throw new Error(result.error || 'Failed to send message')
+      form.reset()
+      setStatus('success')
+    } catch (error) {
+      console.error('Error sending message:', error)
+      setStatus('error')
+    }
+  }
+
+  return (
+    <form id="form" className="form-card" onSubmit={submit}>
+      <div className="field-row">
+        <input type="text" name="firstName" placeholder="First Name" aria-label="First Name" required />
+        <input type="text" name="lastName" placeholder="Last Name" aria-label="Last Name" required />
+      </div>
+      <div className="field-row">
+        <select name="subject" aria-label="Subject" defaultValue="">
+          <option value="" disabled>Select Subject</option>
+          {subjects.map(s => <option key={s} value={s}>{s}</option>)}
+        </select>
+        <input type="email" name="email" placeholder="Email address" aria-label="Email address" required />
+      </div>
+      <div className="phone-row">
+        <span className="dial" aria-hidden="true">🇦🇪 +971</span>
+        <input type="tel" name="phone" placeholder="Phone number" aria-label="Phone number (UAE +971)" required />
+      </div>
+      <textarea name="message" placeholder="Your message" aria-label="Your message" rows={4} required />
+      <button className="btn btn-solid send" type="submit" disabled={status === 'sending'}>
+        {status === 'sending' ? 'Sending...' : (
+          <>
+            Send message
+            <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2.500-7.500z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg>
+          </>
+        )}
+      </button>
+      {status === 'success' && <p className="notice ok" role="status">Message sent successfully! We&apos;ll get back to you soon.</p>}
+      {status === 'error' && <p className="notice bad" role="alert">Failed to send message. Please try again later.</p>}
+    </form>
+  )
+}
+
 export default function Contact() {
+  const [navOpen, setNavOpen] = useState(false)
+
   return (
     <main>
-      <PageBanner
-        title="Contact Us"
-        image="/images/about/contact.jpeg"
-        hideOverlay={false}
-        hideText={false}
-      />
+      <div className={`ci-home contact ${fontVars}`}>
+        <header className="hero" id="top">
+          <div className="hero-photo" aria-hidden="true" />
+          <nav className={navOpen ? 'nav open' : 'nav'}>
+            <Link className="logo" href="/" aria-label="Chef Irina home"><img src={`${IMG}/logo.png`} alt="Chef Irina – Feed Everyone, Est. 2023" /></Link>
+            <button className="nav-toggle" aria-label="Toggle menu" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>{navOpen ? <FaTimes /> : <FaBars />}</button>
+            <ul className="nav-links" onClick={() => setNavOpen(false)}><NavItems page="contact" /></ul>
+            <a className="btn btn-solid nav-cta" {...ORDER_LINK}><CartIcon />Order Online</a>
+          </nav>
 
-      {/* Contact Info Section */}
-      <section className="py-20 bg-white">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-5xl font-bold text-primary mb-4">Get in Touch</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Contact us to experience our menu, share your reviews, or inquire about our premium beef dishes
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-            {contactInfo.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: item.delay }}
-                className={`group relative ${item.cardBg} rounded-2xl p-8 border-2 ${item.borderColor}
-                  transition-all duration-500 hover:-translate-y-2 hover:${item.shadowColor} hover:shadow-lg`}
-              >
-                {/* Icon Container */}
-                <div className={`w-14 h-14 ${item.bgColor} rounded-2xl flex items-center justify-center mb-6
-                  transition-all duration-500 group-hover:scale-110 group-hover:rotate-[360deg]`}>
-                  <item.icon className="w-7 h-7 text-white" />
-                </div>
-
-                {/* Content */}
-                <h3 className="text-xl font-bold text-[#1E1E4B] mb-3 transition-all duration-500
-                  group-hover:translate-x-1">
-                  {item.title}
-                </h3>
-                {item.details.map((detail, idx) => {
-                  const isLinkable = Boolean(item.href)
-                  const isExternal = item.href?.startsWith('http')
-                  const detailClass = `text-gray-600 transition-all duration-500 ${
-                    isLinkable
-                      ? `hover:${item.color} cursor-pointer group-hover:translate-x-1`
-                      : 'group-hover:translate-x-1'
-                  }`
-
-                  return isLinkable ? (
-                    <a
-                      key={idx}
-                      href={item.href}
-                      target={isExternal ? '_blank' : undefined}
-                      rel={isExternal ? 'noopener noreferrer' : undefined}
-                      className={detailClass}
-                    >
-                      {detail}
-                    </a>
-                  ) : (
-                    <p key={idx} className={detailClass}>
-                      {detail}
-                    </p>
-                  )
-                })}
-              </motion.div>
-            ))}
+          <div className="hero-copy">
+            <h1 className="mark">Contact Us</h1>
           </div>
-        </div>
-      </section>
+        </header>
 
-      {/* Map Section */}
-      <ContactSection showHeader={false} hideMap={false} />
+        <section className="touch">
+          <div className="touch-head">
+            <h2 className="mark">Get in Touch</h2>
+            <p>Contact us to experience our menu, share your reviews, or inquire about our premium beef dishes</p>
+          </div>
+          <ul className="info-cards">
+            {contactInfo.map(({ icon, title, lines, href }) => {
+              const external = href?.startsWith('http')
+              const body = (
+                <>
+                  <span className="info-icon"><svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg></span>
+                  <h3>{title}</h3>
+                  {lines.map(line => <span className="line" key={line}>{line}</span>)}
+                </>
+              )
+              return (
+                <li key={title}>
+                  {href
+                    ? <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{body}</a>
+                    : <div className="info-static">{body}</div>}
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+
+        <section className="reach">
+          <ContactForm />
+          <div className="map-card">
+            <iframe src={MAP_EMBED} title="Chef Irina's Kitchen on Google Maps" loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" />
+          </div>
+        </section>
+
+        <SiteFooter page="contact" />
+      </div>
     </main>
   )
-} 
+}

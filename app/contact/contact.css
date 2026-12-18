@@ -1,0 +1,56 @@
+/* Contact page, following the supplied design. Header, footer and buttons come from home.css. */
+.ci-home.contact .nav-toggle svg{width:22px;height:22px;color:var(--ink)}
+.ci-home.contact .hero-photo{inset:0 0 auto auto;width:62%;height:calc(100% - 40px);aspect-ratio:auto;max-width:none;background:url(/images/about/design/contact-hero.jpg) center bottom/100% auto no-repeat}
+.ci-home.contact .hero-photo::before{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.7) 12%,rgba(255,255,255,0) 36%)}
+.ci-home.contact .hero-copy{padding-top:26px;padding-bottom:110px}
+.ci-home.contact .hero-copy h1{font:700 clamp(38px,5vw,62px)/1.1 var(--head)}
+
+.ci-home.contact .mark{padding-top:30px;background:url(/home/img/gzf-divider.png) top left/120px auto no-repeat}
+
+.ci-home.contact .touch{padding:44px 5vw 20px;max-width:1180px;margin:0 auto}
+.ci-home.contact .touch-head{text-align:center}
+.ci-home.contact .touch-head .mark{background-position:top center;font:700 clamp(28px,3.4vw,42px)/1.15 var(--head)}
+.ci-home.contact .touch-head p{max-width:640px;margin:10px auto 0;font-size:15px;line-height:1.6}
+
+.ci-home.contact .info-cards{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:34px}
+.ci-home.contact .info-cards a,.ci-home.contact .info-static{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;height:100%;padding:24px 16px 22px;background:#fff;border-radius:18px;box-shadow:0 10px 28px rgba(27,25,77,.12);transition:transform .25s,box-shadow .25s}
+.ci-home.contact .info-cards a:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(27,25,77,.18)}
+.ci-home.contact .info-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;margin-bottom:8px}
+.ci-home.contact .info-icon svg{width:22px;height:22px}
+.ci-home.contact .info-cards h3{font:700 17px/1.3 var(--head)}
+.ci-home.contact .info-cards .line{font-size:14px;line-height:1.5;display:block}
+
+.ci-home.contact .reach{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:stretch;max-width:1180px;margin:0 auto;padding:30px 5vw 60px}
+.ci-home.contact .form-card{display:flex;flex-direction:column;gap:14px;background:#fff;border-radius:22px;padding:30px;box-shadow:0 14px 36px rgba(27,25,77,.14)}
+.ci-home.contact .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ci-home.contact .form-card input,.ci-home.contact .form-card select,.ci-home.contact .form-card textarea{width:100%;font:400 15px var(--body);color:var(--ink);background:#fff;border:1px solid rgba(27,25,77,.25);border-radius:12px;padding:0 16px;height:52px;outline:none;transition:border-color .2s,box-shadow .2s}
+.ci-home.contact .form-card select{appearance:none;-webkit-appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.500l5 5 5-5' fill='none' stroke='%231B194D' stroke-width='1.800'/%3E%3C/svg%3E") right 16px center no-repeat}
+.ci-home.contact .form-card select:invalid{color:#6b6a8a}
+.ci-home.contact .form-card textarea{height:auto;min-height:130px;padding:14px 16px;resize:vertical}
+.ci-home.contact .form-card ::placeholder{color:#6b6a8a;opacity:1}
+.ci-home.contact .form-card input:focus,.ci-home.contact .form-card select:focus,.ci-home.contact .form-card textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(27,25,77,.15)}
+.ci-home.contact .phone-row{display:flex}
+.ci-home.contact .dial{display:flex;align-items:center;flex:none;padding:0 16px;height:52px;font-size:15px;border:1px solid rgba(27,25,77,.25);border-right:0;border-radius:12px 0 0 12px;background:#f4f6fd}
+.ci-home.contact .phone-row input{border-radius:0 12px 12px 0}
+.ci-home.contact .send{width:100%;height:52px;justify-content:center;gap:10px;font-size:16px;cursor:pointer;border:0}
+.ci-home.contact .send:disabled{opacity:.6;cursor:not-allowed}
+.ci-home.contact .notice{padding:12px 14px;border-radius:12px;text-align:center;font-size:14px}
+.ci-home.contact .notice.ok{background:#e9f7ee;color:#1d6b3a;border:1px solid #bfe5cc}
+.ci-home.contact .notice.bad{background:#fdecec;color:#a02525;border:1px solid #f3c2c2}
+
+.ci-home.contact .map-card iframe{width:100%;height:100%;min-height:408px;border:0;border-radius:17px;display:block}
+
+@media (max-width:1000px){
+  .ci-home.contact .info-cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+    .ci-home.contact .hero-photo{inset:auto 0 0 0;width:auto;height:200px}
+  .ci-home.contact .hero-photo::before{background:linear-gradient(#fff 0%,rgba(255,255,255,0) 30%)}
+  .ci-home.contact .hero-copy{padding-bottom:210px}
+  .ci-home.contact .reach{grid-template-columns:1fr}
+  .ci-home.contact .form-card{padding:22px 18px}
+  .ci-home.contact .field-row{grid-template-columns:1fr}
+  }
+@media (max-width:480px){
+  .ci-home.contact .info-cards{grid-template-columns:1fr}
+}
